@@ -66,17 +66,21 @@ This repository contains everything needed: the three cohorts in `dataset/`, and
 
 ### Setup
 
-You need Python 3.12 and [Ollama](https://ollama.com).
+You need Python 3.12 and [Ollama](https://ollama.com), and Ollama must be running. All commands are for a bash-style terminal: Terminal on macOS and Linux, **Git Bash** on Windows.
+
+Create and activate the virtual environment. This is the only step that differs between systems:
 
 ```bash
-# Windows (PowerShell)
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-
 # macOS / Linux
 python3.12 -m venv .venv
 source .venv/bin/activate
+
+# Windows (Git Bash)
+py -3.12 -m venv .venv
+source .venv/Scripts/activate
 ```
+
+Then, on every system:
 
 ```bash
 pip install -r requirements.txt
@@ -84,11 +88,16 @@ python -m nltk.downloader punkt_tab
 ollama pull qwen3.5:2b
 ```
 
+Activate the environment again (the `source` line) whenever you open a new terminal.
+
 `requirements.lock.txt` holds the exact versions we tested with. After setup, everything runs offline.
 
 ### Run
 
 ```bash
+# One patient, one trial: prints every step
+python try_one.py
+
 # Quick check: 2 patients, 3 trials each
 python run_experiment.py --cohort sigir --patients 2 --trials 3
 

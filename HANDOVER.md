@@ -95,6 +95,65 @@ python run_experiment.py --cohort trec_2021 --patients 20 --model medgemma-26b \
 - Keep the Mac awake during a run (`caffeinate -i python run_experiment.py ...`):
   the harness runs locally and pauses when the laptop sleeps.
 
+## Reproducing everything from scratch
+
+### Environment
+
+```bash
+uv venv --python 3.12 .venv            # or: python3.12 -m venv .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m nltk.downloader punkt_tab
+.venv/bin/python -m unittest discover tests
+```
+
+Versions used today: Python 3.12.15, openai 3.68.0, modal 1.7.0, vLLM 0.35.0
+(pinned in `modal_vllm.py`), llama.cpp build b13209 (image
+`ghcr.io/ggml-org/llama.cpp:server-cuda`, not pinned: it updates on every image
+rebuild), MedGemma GGUF `unsloth/medgemma-2-26B-A4B-it-GGUF`, file
+`UD-Q4_K_XL`, snapshot `355d36e8`.
+
+### Modal, in a workspace that has never run this
+
+```bash
+modal setup
+modal secret create trialgpt-vllm VLLM_API_KEY=$(openssl rand -hex 24)   # + HF_TOKEN=... for gated models
+echo "VLLM_API_KEY=<the same key>" > .env
+modal deploy modal_llamacpp.py   # prints the URL; first start downloads 17 GB (~5 min)
+modal deploy modal_vllm.py       # only for Qwen or other full-precision models
+```
+
+In the shared workspace all of this exists already: only `modal setup` and `.env`.
+Volumes (`trialgpt-gguf-cache`, `trialgpt-hf-cache`, `trialgpt-vllm-cache`) and the
+secret belong to the workspace, so everyone in it shares the cached weights.
+
+### Local model without Modal (slow: about 2 min per pair on an M1)
+
+Install Ollama (ollama.com, or unpack `ollama-darwin.tgz` from its GitHub releases),
+`ollama serve`, `ollama pull qwen3.5:2b`, then run without `--base-url`.
+
+### Every run so far, in order
+
+| Run | Command (after `set -a; . ./.env; set +a`) | Result |
+|---|---|---|
+| Qwen3.5-2B, local Ollama, smoke test | `run_experiment.py --cohort sigir --patients 2 --trials 3` | works; ~112 s per pair |
+| Qwen3.5-2B, Modal vLLM, 1 L4 | `... --cohort sigir --patients 10 --trials 20 --model Qwen/Qwen3.5-2B --base-url <vllm url>/v1 --workers 32` | NDCG@10 0.468, **39/200 pairs failed** (loops) |
+| MedGemma 26B, 4 L4 | same subset, `--model medgemma-26b --base-url <llamacpp url>/v1 --workers 32` | NDCG@10 0.557, 0 failed, ~3 s/pair |
+| **MedGemma 26B, 10 A10G (v0 baseline)** | `caffeinate -i python run_experiment.py --cohort trec_2021 --model medgemma-26b --base-url <llamacpp url>/v1 --workers 128 --name trec_2021_medgemma-26b_v0` | see top of this file |
+
+The SIGIR subset runs (10 patients × 20 trials) only compare models: subset scores
+are not comparable with full runs. They ran before the prompts moved to
+`prompts/trialgpt.toml` and are not saved in `benchmarks/`.
+
+### After a run
+
+```bash
+python scripts/export_benchmark.py <run name> --cohort trec_2021    # into benchmarks/
+python scripts/error_breakdown.py <run name> --cohort trec_2021
+python compare_runs.py <baseline run> <new run>                    # needs both in results/
+```
+
+Commit `benchmarks/<run>/` for runs the team should keep; `results/` stays local.
+
 ## Speed and cost (measured)
 
 - One pair = 3 calls (inclusion, exclusion, aggregation), about 940 output tokens.
@@ -109,6 +168,10 @@ python run_experiment.py --cohort trec_2021 --patients 20 --model medgemma-26b \
 - **Long trials.** 310 TREC 2021 pairs have more than 40 criteria in one call
   (up to 94). The answer then overflows the 8,192 tokens per request and the pair
   fails. Fix: send long criteria lists in chunks of about 20.
+- **GPUs can disappear mid-run.** On 12 Dec all copies stopped from 15:45 to 16:10
+  (cause unclear; possibly the workspace's spending limit or free credit). The
+  harness waits and continues once new copies start. Check Modal's usage page
+  before a long run.
 - **16 parallel requests per GPU run out of memory** (17 GB model + KV cache). Keep 8.
 - **Qwen3.5-2B loops** on about 1 in 5 pairs (repeats itself until the token cap).
   MedGemma does not. Not worth fixing: we use MedGemma.

@@ -47753,6 +47753,10 @@
    "score": -0.2857142857142857
   },
   {
+   "trial_id": "NCT01689987",
+   "score": -0.2857142857142857
+  },
+  {
    "trial_id": "NCT01998971",
    "score": -0.3
   },
@@ -47925,6 +47929,10 @@
    "score": -0.6
   },
   {
+   "trial_id": "NCT02545907",
+   "score": -0.6
+  },
+  {
    "trial_id": "NCT00166413",
    "score": -0.6071428571428572
   },
@@ -47937,6 +47945,10 @@
    "score": -0.625
   },
   {
+   "trial_id": "NCT01023880",
+   "score": -0.6333333333333334
+  },
+  {
    "trial_id": "NCT00028886",
    "score": -0.6341463414634146
   },
@@ -47947,6 +47959,10 @@
   {
    "trial_id": "NCT00566098",
    "score": -0.6458333333333333
+  },
+  {
+   "trial_id": "NCT00040937",
+   "score": -0.6590909090909092
   },
   {
    "trial_id": "NCT00577668",
@@ -48029,6 +48045,10 @@
    "score": -0.8135593220338984
   },
   {
+   "trial_id": "NCT00112827",
+   "score": -0.8148148148148149
+  },
+  {
    "trial_id": "NCT03836053",
    "score": -0.8461538461538461
   },
@@ -48043,6 +48063,10 @@
   {
    "trial_id": "NCT01731886",
    "score": -0.8571428571428572
+  },
+  {
+   "trial_id": "NCT00045136",
+   "score": -0.8679245283018868
   },
   {
    "trial_id": "NCT03328936",
@@ -48063,6 +48087,10 @@
   {
    "trial_id": "NCT01207765",
    "score": -0.8888888888888888
+  },
+  {
+   "trial_id": "NCT04115059",
+   "score": -0.9130434782608696
   },
   {
    "trial_id": "NCT00602641",
@@ -48261,8 +48289,16 @@
    "score": -1.5384615384615383
   },
   {
+   "trial_id": "NCT01858558",
+   "score": -1.5555555555555556
+  },
+  {
    "trial_id": "NCT01063907",
    "score": -1.5642857142857145
+  },
+  {
+   "trial_id": "NCT00003838",
+   "score": -1.5666666666666667
   },
   {
    "trial_id": "NCT04211571",
@@ -48401,6 +48437,10 @@
    "score": -1.7
   },
   {
+   "trial_id": "NCT03089411",
+   "score": -1.7
+  },
+  {
    "trial_id": "NCT01084837",
    "score": -1.7058823529411764
   },
@@ -48417,6 +48457,10 @@
    "score": -1.7142857142857144
   },
   {
+   "trial_id": "NCT04106700",
+   "score": -1.7142857142857144
+  },
+  {
    "trial_id": "NCT02833610",
    "score": -1.7222222222222223
   },
@@ -48426,6 +48470,10 @@
   },
   {
    "trial_id": "NCT00391157",
+   "score": -1.7272727272727273
+  },
+  {
+   "trial_id": "NCT01248455",
    "score": -1.7272727272727273
   },
   {
@@ -48471,6 +48519,10 @@
   {
    "trial_id": "NCT00531453",
    "score": -1.7647058823529411
+  },
+  {
+   "trial_id": "NCT02095834",
+   "score": -1.7692307692307692
   },
   {
    "trial_id": "NCT04176718",
@@ -48581,6 +48633,10 @@
    "score": -1.8260869565217392
   },
   {
+   "trial_id": "NCT01711528",
+   "score": -1.8323529411764705
+  },
+  {
    "trial_id": "NCT02112175",
    "score": -1.8333333333333335
   },
@@ -48597,8 +48653,16 @@
    "score": -1.8333333333333335
   },
   {
+   "trial_id": "NCT00320476",
+   "score": -1.8333333333333335
+  },
+  {
    "trial_id": "NCT00538824",
    "score": -1.8421052631578947
+  },
+  {
+   "trial_id": "NCT00083564",
+   "score": -1.8461538461538463
   },
   {
    "trial_id": "NCT01093196",
@@ -48641,6 +48705,14 @@
    "score": -1.875
   },
   {
+   "trial_id": "NCT02728102",
+   "score": -1.875
+  },
+  {
+   "trial_id": "NCT00689936",
+   "score": -1.88
+  },
+  {
    "trial_id": "NCT01329289",
    "score": -1.8928571428571428
   },
@@ -48667,6 +48739,10 @@
   {
    "trial_id": "NCT02244125",
    "score": -1.9298245614035088
+  },
+  {
+   "trial_id": "NCT01660997",
+   "score": -1.9310344827586206
   },
   {
    "trial_id": "NCT03100877",
@@ -48727,91 +48803,67 @@
   {
    "trial_id": "NCT03672318",
    "score": null
-  },
-  {
-   "trial_id": "NCT02728102",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01660997",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01711528",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00045136",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00083564",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00689936",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01248455",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01023880",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04115059",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02095834",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03089411",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00040937",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00003838",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02545907",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00112827",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00320476",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01858558",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01689987",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04106700",
-   "score": null
   }
  ],
  "trec-202169": [
+  {
+   "trial_id": "NCT01218646",
+   "score": 3.0
+  },
+  {
+   "trial_id": "NCT03328325",
+   "score": 3.0
+  },
+  {
+   "trial_id": "NCT00943878",
+   "score": 3.0
+  },
+  {
+   "trial_id": "NCT00397215",
+   "score": 3.0
+  },
+  {
+   "trial_id": "NCT00943631",
+   "score": 3.0
+  },
+  {
+   "trial_id": "NCT03799952",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT03035201",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT00988143",
+   "score": 2.8
+  },
+  {
+   "trial_id": "NCT00954798",
+   "score": 2.75
+  },
+  {
+   "trial_id": "NCT04327206",
+   "score": 2.6833333333333336
+  },
   {
    "trial_id": "NCT00894205",
    "score": 2.65
   },
   {
+   "trial_id": "NCT02297542",
+   "score": 2.55
+  },
+  {
+   "trial_id": "NCT03686514",
+   "score": 2.3714285714285714
+  },
+  {
    "trial_id": "NCT01206686",
+   "score": 2.3
+  },
+  {
+   "trial_id": "NCT04545034",
    "score": 2.3
   },
   {
@@ -48819,7 +48871,23 @@
    "score": 2.25
   },
   {
+   "trial_id": "NCT01561989",
+   "score": 2.15
+  },
+  {
+   "trial_id": "NCT00981734",
+   "score": 2.0
+  },
+  {
+   "trial_id": "NCT00950482",
+   "score": 1.85
+  },
+  {
    "trial_id": "NCT03454009",
+   "score": 1.8
+  },
+  {
+   "trial_id": "NCT02820974",
    "score": 1.8
   },
   {
@@ -48827,8 +48895,52 @@
    "score": 1.75
   },
   {
+   "trial_id": "NCT03734237",
+   "score": 1.65
+  },
+  {
+   "trial_id": "NCT00005768",
+   "score": 1.625
+  },
+  {
+   "trial_id": "NCT04097197",
+   "score": 1.5666666666666664
+  },
+  {
+   "trial_id": "NCT00884936",
+   "score": 1.45
+  },
+  {
+   "trial_id": "NCT02350660",
+   "score": 1.4
+  },
+  {
+   "trial_id": "NCT00142077",
+   "score": 1.3833333333333333
+  },
+  {
    "trial_id": "NCT00386113",
    "score": 1.3
+  },
+  {
+   "trial_id": "NCT04579588",
+   "score": 1.3
+  },
+  {
+   "trial_id": "NCT02394392",
+   "score": 1.3
+  },
+  {
+   "trial_id": "NCT01669928",
+   "score": 1.25
+  },
+  {
+   "trial_id": "NCT04832919",
+   "score": 1.1
+  },
+  {
+   "trial_id": "NCT00133783",
+   "score": 1.0428571428571427
   },
   {
    "trial_id": "NCT00537524",
@@ -48843,8 +48955,72 @@
    "score": 1.0
   },
   {
+   "trial_id": "NCT04405388",
+   "score": 0.9333333333333333
+  },
+  {
+   "trial_id": "NCT03578042",
+   "score": 0.6
+  },
+  {
+   "trial_id": "NCT04808232",
+   "score": 0.5846153846153846
+  },
+  {
+   "trial_id": "NCT00883272",
+   "score": 0.31666666666666665
+  },
+  {
    "trial_id": "NCT03529747",
    "score": 0.0
+  },
+  {
+   "trial_id": "NCT04536298",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01613885",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00950781",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01534273",
+   "score": -0.08333333333333337
+  },
+  {
+   "trial_id": "NCT02921997",
+   "score": -0.19999999999999996
+  },
+  {
+   "trial_id": "NCT00545025",
+   "score": -0.19999999999999996
+  },
+  {
+   "trial_id": "NCT03701061",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT00421239",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT03028974",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT00457509",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT01712984",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT00822627",
+   "score": -0.46666666666666673
   },
   {
    "trial_id": "NCT01191853",
@@ -48855,6 +49031,38 @@
    "score": -0.5
   },
   {
+   "trial_id": "NCT03743688",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT03700281",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04092959",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00966342",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT03315975",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00031720",
+   "score": -0.5454545454545454
+  },
+  {
+   "trial_id": "NCT02042196",
+   "score": -0.5642857142857143
+  },
+  {
+   "trial_id": "NCT00352872",
+   "score": -0.6
+  },
+  {
    "trial_id": "NCT03614975",
    "score": -0.6666666666666667
   },
@@ -48863,11 +49071,31 @@
    "score": -0.6666666666666667
   },
   {
+   "trial_id": "NCT03785886",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT03007797",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT00736281",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT01248208",
+   "score": -0.75
+  },
+  {
    "trial_id": "NCT00197678",
    "score": -1.0
   },
   {
    "trial_id": "NCT02156310",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03114150",
    "score": -1.0
   },
   {
@@ -48879,7 +49107,19 @@
    "score": -1.0
   },
   {
+   "trial_id": "NCT04093206",
+   "score": -1.0
+  },
+  {
    "trial_id": "NCT03205202",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02124889",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04724135",
    "score": -1.0
   },
   {
@@ -48887,4735 +49127,4739 @@
    "score": -1.0
   },
   {
+   "trial_id": "NCT00256685",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01273974",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03234764",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03984695",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02200276",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02878265",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01335490",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01928472",
+   "score": -1.25
+  },
+  {
    "trial_id": "NCT01906190",
    "score": -1.4
+  },
+  {
+   "trial_id": "NCT00626769",
+   "score": -1.6
   },
   {
    "trial_id": "NCT04353700",
    "score": -1.75
   },
   {
-   "trial_id": "NCT03114150",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01218646",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00031720",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00352872",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04579588",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00626769",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00133783",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04536298",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04832919",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02394392",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00981734",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02297542",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03785886",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03328325",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00988143",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04097197",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00943878",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04093206",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03743688",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04405388",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01534273",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03700281",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01669928",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02124889",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03701061",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00421239",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04545034",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04327206",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03007797",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03028974",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04724135",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00005768",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03799952",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00822627",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03686514",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00397215",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00256685",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00142077",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02350660",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03734237",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00457509",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01273974",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03234764",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00950482",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03578042",
-   "score": null
-  },
-  {
    "trial_id": "NCT03422809",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03984695",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04092959",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02820974",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02200276",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02042196",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01928472",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00884936",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02878265",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04808232",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01335490",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01613885",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00736281",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00950781",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00883272",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00966342",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03035201",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02921997",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00943631",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01712984",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01561989",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01248208",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00954798",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00545025",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03315975",
-   "score": null
+   "score": -1.75
   }
  ],
  "trec-202140": [
   {
-   "trial_id": "NCT01842048",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02797314",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04609709",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03859895",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01465399",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02616757",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00924196",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01567072",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00103740",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02385188",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00096213",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00301886",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04018287",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01289834",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00668200",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02274636",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03641482",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00424619",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03304184",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04547764",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03626246",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02552290",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00171964",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03410134",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03567369",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00615628",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01062230",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01791842",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02932501",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02358681",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03716128",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02831374",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02284841",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03483194",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04589819",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00409630",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00372710",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02748343",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02583737",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02739555",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01207193",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00334139",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00044122",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03900975",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03113994",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01674621",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02603042",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00391690",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03994172",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03812367",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00532077",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02561039",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00519155",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00147823",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00894075",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04546165",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00781261",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03014037",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03657303",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04584840",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00795483",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02567084",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00740129",
-   "score": null
-  },
-  {
    "trial_id": "NCT00403598",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04111250",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01852799",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00022841",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02011620",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01360099",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00114114",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04763187",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02622607",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03928730",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03713203",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00239629",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00051636",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04151147",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00439647",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03838991",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00747994",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02106455",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04361929",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00730210",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00159419",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02321280",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04308863",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04850547",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02853539",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00963417",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02237625",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01543659",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01353430",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00102908",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03710889",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04481841",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01489839",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04064437",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00176579",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03626779",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00172107",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04617600",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00426777",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01254929",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04626063",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00352846",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04728386",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01911819",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03124108",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00110214",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04650113",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00757757",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02429232",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00543023",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02677961",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT02802384",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04222452",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00995163",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01211392",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00088309",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03582319",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02708368",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00374751",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00774020",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00306046",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03188666",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02602431",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04141215",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01427244",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03040778",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00108394",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01459640",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01452516",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00392938",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00698347",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02390934",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02303340",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00480662",
-   "score": null
+   "score": 3.0
   },
   {
-   "trial_id": "NCT00663143",
-   "score": null
+   "trial_id": "NCT01211392",
+   "score": 2.7
   },
   {
-   "trial_id": "NCT00841152",
-   "score": null
+   "trial_id": "NCT00668200",
+   "score": 2.25
   },
   {
-   "trial_id": "NCT00712712",
-   "score": null
+   "trial_id": "NCT00103740",
+   "score": 2.2
   },
   {
-   "trial_id": "NCT04303026",
-   "score": null
+   "trial_id": "NCT00306046",
+   "score": 2.05
   },
   {
-   "trial_id": "NCT03580135",
-   "score": null
+   "trial_id": "NCT00747994",
+   "score": 1.75
   },
   {
-   "trial_id": "NCT02435329",
-   "score": null
+   "trial_id": "NCT00051636",
+   "score": 1.6500000000000001
+  },
+  {
+   "trial_id": "NCT01353430",
+   "score": 0.8941176470588237
+  },
+  {
+   "trial_id": "NCT02552290",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00774020",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT04111250",
+   "score": -0.2285714285714286
+  },
+  {
+   "trial_id": "NCT03812367",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT01852799",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT04018287",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT00795483",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT02708368",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT02932501",
+   "score": -0.4545454545454546
+  },
+  {
+   "trial_id": "NCT03859895",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02385188",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01207193",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00391690",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT03014037",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT03713203",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02853539",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04626063",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02677961",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00108394",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT03567369",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT01791842",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT00044122",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT00740129",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT02622607",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT01254929",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT04141215",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT01062230",
+   "score": -0.7
+  },
+  {
+   "trial_id": "NCT03641482",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT03483194",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT02561039",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT02321280",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT03040778",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT00374751",
+   "score": -0.7777777777777778
+  },
+  {
+   "trial_id": "NCT02390934",
+   "score": -0.8181818181818181
   },
   {
    "trial_id": "NCT00329797",
-   "score": null
+   "score": -0.8181818181818181
+  },
+  {
+   "trial_id": "NCT00894075",
+   "score": -0.8571428571428572
+  },
+  {
+   "trial_id": "NCT00924196",
+   "score": -0.875
+  },
+  {
+   "trial_id": "NCT03304184",
+   "score": -0.875
+  },
+  {
+   "trial_id": "NCT01360099",
+   "score": -0.875
+  },
+  {
+   "trial_id": "NCT00712712",
+   "score": -0.9166666666666666
+  },
+  {
+   "trial_id": "NCT00088309",
+   "score": -0.9210526315789473
+  },
+  {
+   "trial_id": "NCT00096213",
+   "score": -0.9696969696969697
+  },
+  {
+   "trial_id": "NCT01842048",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04609709",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00301886",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02274636",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04547764",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00615628",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02358681",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02284841",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02748343",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02583737",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00334139",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03900975",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00147823",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02567084",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00022841",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02106455",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00159419",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04308863",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04850547",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00963417",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00176579",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03626779",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00110214",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04650113",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00995163",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03582319",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01427244",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00392938",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00663143",
+   "score": -1.0
   },
   {
    "trial_id": "NCT00145886",
-   "score": null
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01465399",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT04222452",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT01567072",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04151147",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT03838991",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04064437",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00757757",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04589819",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT02739555",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT00519155",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT04481841",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT01911819",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT01452516",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT03113994",
+   "score": -1.625
+  },
+  {
+   "trial_id": "NCT02797314",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT02616757",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT00372710",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT00532077",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT00781261",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT00352846",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT03188666",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT02303340",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT01489839",
+   "score": -1.6875
+  },
+  {
+   "trial_id": "NCT03657303",
+   "score": -1.6923076923076923
+  },
+  {
+   "trial_id": "NCT02603042",
+   "score": -1.7
+  },
+  {
+   "trial_id": "NCT00426777",
+   "score": -1.7142857142857144
+  },
+  {
+   "trial_id": "NCT04303026",
+   "score": -1.7142857142857144
+  },
+  {
+   "trial_id": "NCT03410134",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03716128",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT00409630",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT04361929",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT00172107",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT04728386",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03580135",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT02429232",
+   "score": -1.7777777777777777
+  },
+  {
+   "trial_id": "NCT01289834",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT00171964",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT02831374",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT04546165",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT02011620",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT00239629",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT01543659",
+   "score": -1.85
+  },
+  {
+   "trial_id": "NCT02237625",
+   "score": -1.8571428571428572
+  },
+  {
+   "trial_id": "NCT03124108",
+   "score": -1.8571428571428572
+  },
+  {
+   "trial_id": "NCT00102908",
+   "score": -1.875
+  },
+  {
+   "trial_id": "NCT03710889",
+   "score": -1.8888888888888888
+  },
+  {
+   "trial_id": "NCT02435329",
+   "score": -1.9
+  },
+  {
+   "trial_id": "NCT00424619",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03626246",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01674621",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03994172",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04584840",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00114114",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04763187",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00439647",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00730210",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04617600",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00543023",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02602431",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01459640",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00698347",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00841152",
+   "score": -2.0
   }
  ],
  "trec-20217": [
   {
-   "trial_id": "NCT03201367",
-   "score": null
-  },
-  {
    "trial_id": "NCT03448770",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04125875",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03373123",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03184415",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02353039",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03460795",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01213927",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02628691",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01135628",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01667081",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02524262",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04301882",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01175538",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03513887",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04807803",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03453346",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00859053",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04823780",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02991612",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01041755",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03439982",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04191369",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03987893",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04191018",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02235311",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02356250",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02465645",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02371408",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04058327",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01383044",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04254822",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03388125",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03989973",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03158857",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01578811",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01283152",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02022137",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00164723",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02811887",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00040027",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01722578",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00450164",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03753438",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02825212",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01551966",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02826005",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03453580",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01370642",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03372499",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01019070",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03420144",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02226939",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00160940",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02446678",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04082780",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01055821",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04825977",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00331188",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02636647",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04771481",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03825848",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04123509",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04422223",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03322696",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02719119",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03416751",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01196507",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02150941",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04198259",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02158182",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04071353",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00687219",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04210297",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03777969",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03306498",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00886925",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02377141",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01851252",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00553423",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04538209",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03910413",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04073290",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01178372",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02638415",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03005444",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03883698",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02335580",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01701687",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02356679",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00165919",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01356121",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01190657",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02386007",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00004748",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04602663",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00375375",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03776955",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03155282",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02593799",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00772057",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00006164",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03458000",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03796598",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03911037",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03600714",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00734227",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03175731",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00534677",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04807023",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00896831",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01000779",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01097811",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02024347",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01560845",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00039962",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01188733",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04767945",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02740166",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02520817",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02782949",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01405560",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04639323",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01954524",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01426087",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00955500",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT02361593",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01218568",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04675775",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02527707",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02475122",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01931826",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00161915",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01847651",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04189705",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00004796",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01226797",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04074473",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01943318",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00047333",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00788918",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00055692",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04736836",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00911131",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02621372",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01483742",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00281502",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03493204",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03161106",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01751191",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00055445",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00312910",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04436601",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01473849",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03683121",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03212872",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04129554",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02311608",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01970748",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02119884",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04140591",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03687216",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02964195",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01943617",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04525833",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01923376",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00759109",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01831037",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04044248",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03513900",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00179413",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00043303",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01446666",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02695732",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03748563",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00740142",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00485290",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04543643",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03152188",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01134692",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04069286",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02643212",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00663182",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00475592",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01011010",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03729921",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00371943",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03778411",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03547895",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02464124",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01592578",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04244877",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00811967",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00587197",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02439567",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01370161",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03837444",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00777894",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00512941",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04588974",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01059396",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01572103",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02508623",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02319200",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04711122",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT02994485",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02597166",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01267669",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03624517",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02496078",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00076336",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02256046",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00301509",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02066649",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03144440",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00533910",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00293436",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04296513",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01687257",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02690376",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02649335",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01110447",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03944148",
-   "score": null
+   "score": 3.0
   },
   {
-   "trial_id": "NCT01405937",
-   "score": null
+   "trial_id": "NCT02235311",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT02022137",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT00450164",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT02826005",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT04602663",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT02621372",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT02119884",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT02256046",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT01283152",
+   "score": 2.85
+  },
+  {
+   "trial_id": "NCT01923376",
+   "score": 2.85
+  },
+  {
+   "trial_id": "NCT01722578",
+   "score": 2.8
+  },
+  {
+   "trial_id": "NCT00534677",
+   "score": 2.8
+  },
+  {
+   "trial_id": "NCT03729921",
+   "score": 2.8
+  },
+  {
+   "trial_id": "NCT03420144",
+   "score": 2.7
+  },
+  {
+   "trial_id": "NCT01218568",
+   "score": 2.7
+  },
+  {
+   "trial_id": "NCT02464124",
+   "score": 2.7
+  },
+  {
+   "trial_id": "NCT03911037",
+   "score": 2.6
+  },
+  {
+   "trial_id": "NCT04436601",
+   "score": 2.6
+  },
+  {
+   "trial_id": "NCT00886925",
+   "score": 2.55
+  },
+  {
+   "trial_id": "NCT02335580",
+   "score": 2.55
+  },
+  {
+   "trial_id": "NCT01572103",
+   "score": 2.55
+  },
+  {
+   "trial_id": "NCT03776955",
+   "score": 2.4833333333333334
+  },
+  {
+   "trial_id": "NCT01446666",
+   "score": 2.414285714285714
+  },
+  {
+   "trial_id": "NCT04736836",
+   "score": 2.3
+  },
+  {
+   "trial_id": "NCT00955500",
+   "score": 2.216666666666667
+  },
+  {
+   "trial_id": "NCT03796598",
+   "score": 2.1833333333333336
+  },
+  {
+   "trial_id": "NCT01954524",
+   "score": 2.132608695652174
+  },
+  {
+   "trial_id": "NCT03513900",
+   "score": 2.1
+  },
+  {
+   "trial_id": "NCT03152188",
+   "score": 2.1
+  },
+  {
+   "trial_id": "NCT03987893",
+   "score": 2.0
+  },
+  {
+   "trial_id": "NCT04538209",
+   "score": 1.9666666666666668
+  },
+  {
+   "trial_id": "NCT04254822",
+   "score": 1.85
+  },
+  {
+   "trial_id": "NCT02964195",
+   "score": 1.85
+  },
+  {
+   "trial_id": "NCT01041755",
+   "score": 1.8
+  },
+  {
+   "trial_id": "NCT03683121",
+   "score": 1.8
+  },
+  {
+   "trial_id": "NCT00161915",
+   "score": 1.75
+  },
+  {
+   "trial_id": "NCT00301509",
+   "score": 1.75
+  },
+  {
+   "trial_id": "NCT02690376",
+   "score": 1.75
+  },
+  {
+   "trial_id": "NCT02740166",
+   "score": 1.6166666666666667
+  },
+  {
+   "trial_id": "NCT04058327",
+   "score": 1.55
+  },
+  {
+   "trial_id": "NCT03910413",
+   "score": 1.55
+  },
+  {
+   "trial_id": "NCT00160940",
+   "score": 1.4285714285714286
+  },
+  {
+   "trial_id": "NCT04807023",
+   "score": 1.3454545454545455
+  },
+  {
+   "trial_id": "NCT00179413",
+   "score": 1.2625
   },
   {
    "trial_id": "NCT04155099",
-   "score": null
+   "score": 1.1833333333333336
+  },
+  {
+   "trial_id": "NCT03184415",
+   "score": 1.1833333333333333
+  },
+  {
+   "trial_id": "NCT02377141",
+   "score": 1.1833333333333333
+  },
+  {
+   "trial_id": "NCT03322696",
+   "score": 1.0
+  },
+  {
+   "trial_id": "NCT00734227",
+   "score": 0.9
+  },
+  {
+   "trial_id": "NCT02719119",
+   "score": 0.7166666666666667
+  },
+  {
+   "trial_id": "NCT01847651",
+   "score": 0.55
+  },
+  {
+   "trial_id": "NCT01831037",
+   "score": 0.3222222222222223
+  },
+  {
+   "trial_id": "NCT04123509",
+   "score": 0.30000000000000004
+  },
+  {
+   "trial_id": "NCT02356250",
+   "score": 0.25
+  },
+  {
+   "trial_id": "NCT03372499",
+   "score": 0.25
+  },
+  {
+   "trial_id": "NCT01370161",
+   "score": 0.2
+  },
+  {
+   "trial_id": "NCT04082780",
+   "score": 0.14444444444444438
+  },
+  {
+   "trial_id": "NCT01592578",
+   "score": 0.11666666666666664
+  },
+  {
+   "trial_id": "NCT00006164",
+   "score": 0.050000000000000044
+  },
+  {
+   "trial_id": "NCT03493204",
+   "score": 0.04999999999999999
+  },
+  {
+   "trial_id": "NCT04543643",
+   "score": 0.03333333333333338
+  },
+  {
+   "trial_id": "NCT03624517",
+   "score": 5.551115123125783e-17
+  },
+  {
+   "trial_id": "NCT00859053",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02465645",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01383044",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01019070",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03883698",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00375375",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00772057",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03175731",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01426087",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT04675775",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00312910",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03212872",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03687216",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00587197",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02508623",
+   "score": -0.04999999999999996
+  },
+  {
+   "trial_id": "NCT01970748",
+   "score": -0.04999999999999999
+  },
+  {
+   "trial_id": "NCT01267669",
+   "score": -0.13333333333333336
+  },
+  {
+   "trial_id": "NCT04189705",
+   "score": -0.15000000000000002
+  },
+  {
+   "trial_id": "NCT02597166",
+   "score": -0.15000000000000002
+  },
+  {
+   "trial_id": "NCT02319200",
+   "score": -0.16363636363636364
+  },
+  {
+   "trial_id": "NCT02593799",
+   "score": -0.19999999999999996
+  },
+  {
+   "trial_id": "NCT01059396",
+   "score": -0.2
+  },
+  {
+   "trial_id": "NCT00331188",
+   "score": -0.2285714285714286
+  },
+  {
+   "trial_id": "NCT02636647",
+   "score": -0.2285714285714286
+  },
+  {
+   "trial_id": "NCT04807803",
+   "score": -0.3
+  },
+  {
+   "trial_id": "NCT03513887",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT03158857",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT01851252",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT02638415",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT01190657",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT03155282",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT00004796",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT03161106",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT04044248",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT03778411",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT01687257",
+   "score": -0.38333333333333336
+  },
+  {
+   "trial_id": "NCT04301882",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT04210297",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT00740142",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT03825848",
+   "score": -0.41666666666666674
+  },
+  {
+   "trial_id": "NCT00047333",
+   "score": -0.4651162790697675
+  },
+  {
+   "trial_id": "NCT01188733",
+   "score": -0.46666666666666673
+  },
+  {
+   "trial_id": "NCT02353039",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02991612",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04191018",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT03989973",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01578811",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02811887",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04771481",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02356679",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02386007",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01226797",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00281502",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01473849",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02695732",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04711122",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00533910",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01178372",
+   "score": -0.55
+  },
+  {
+   "trial_id": "NCT00055445",
+   "score": -0.5555555555555556
+  },
+  {
+   "trial_id": "NCT00759109",
+   "score": -0.5789473684210527
+  },
+  {
+   "trial_id": "NCT02150941",
+   "score": -0.6
+  },
+  {
+   "trial_id": "NCT04073290",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT00165919",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT00043303",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT03547895",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT02649335",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT02825212",
+   "score": -0.6979591836734693
+  },
+  {
+   "trial_id": "NCT03439982",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT01551966",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT01560845",
+   "score": -0.8333333333333334
+  },
+  {
+   "trial_id": "NCT03005444",
+   "score": -0.8461538461538461
+  },
+  {
+   "trial_id": "NCT00004748",
+   "score": -0.875
+  },
+  {
+   "trial_id": "NCT00777894",
+   "score": -0.8888888888888888
+  },
+  {
+   "trial_id": "NCT02782949",
+   "score": -0.9285714285714286
+  },
+  {
+   "trial_id": "NCT01011010",
+   "score": -0.967741935483871
+  },
+  {
+   "trial_id": "NCT00293436",
+   "score": -0.9824561403508771
+  },
+  {
+   "trial_id": "NCT01667081",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01175538",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02158182",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04071353",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03458000",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02475122",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01751191",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02311608",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00485290",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02066649",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03144440",
+   "score": -1.0
   },
   {
    "trial_id": "NCT00820781",
-   "score": null
+   "score": -1.0
   },
   {
-   "trial_id": "NCT01465516",
-   "score": null
+   "trial_id": "NCT01943617",
+   "score": -1.1666666666666665
   },
   {
-   "trial_id": "NCT04365868",
-   "score": null
+   "trial_id": "NCT00911131",
+   "score": -1.2
+  },
+  {
+   "trial_id": "NCT04191369",
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT01701687",
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT02024347",
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT01134692",
+   "score": -1.25
   },
   {
    "trial_id": "NCT01773538",
-   "score": null
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT03373123",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT04140591",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT00371943",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT04296513",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT02439567",
+   "score": -1.35
+  },
+  {
+   "trial_id": "NCT01213927",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT04198259",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT02643212",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT03837444",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT04125875",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00553423",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00788918",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01483742",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04069286",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01465516",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00164723",
+   "score": -1.5454545454545454
+  },
+  {
+   "trial_id": "NCT03460795",
+   "score": -1.5555555555555556
+  },
+  {
+   "trial_id": "NCT03416751",
+   "score": -1.5714285714285714
+  },
+  {
+   "trial_id": "NCT02371408",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT03777969",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT02527707",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT00663182",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT03453346",
+   "score": -1.625
+  },
+  {
+   "trial_id": "NCT02226939",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT01356121",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT01931826",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT04244877",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT00076336",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT02628691",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT00040027",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03600714",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT00039962",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT01405560",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT01405937",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03753438",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT04365868",
+   "score": -1.9090909090909092
+  },
+  {
+   "trial_id": "NCT00687219",
+   "score": -1.9411764705882353
+  },
+  {
+   "trial_id": "NCT03201367",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02524262",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04823780",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03388125",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01370642",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02446678",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01055821",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01196507",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00896831",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01000779",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02520817",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00055692",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04129554",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00811967",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02496078",
+   "score": -2.0
   }
  ],
  "trec-202149": [
   {
-   "trial_id": "NCT00174187",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00013546",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04806854",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04786873",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00207935",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00163215",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00734279",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02380235",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00743730",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00830141",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01775813",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00206375",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00263445",
-   "score": null
-  },
-  {
    "trial_id": "NCT03672617",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02353091",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02967822",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01518062",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00029159",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01469117",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04433936",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02562911",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01604161",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02912065",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03892798",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04226586",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01502124",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02338609",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02461303",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01875640",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02250456",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02839031",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01062568",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03029429",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02431416",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00222963",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001246",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03185702",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00097526",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01430845",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00190658",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00468338",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01678261",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02595255",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00025870",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01428245",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001190",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00443144",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02616562",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02973061",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03287193",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03206567",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00004274",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01813630",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00710307",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001221",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00840944",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00065273",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02879747",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00097513",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03450135",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00608556",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01604395",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02854956",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02124070",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00494169",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00005112",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT02523989",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01731028",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03084120",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02805816",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01746862",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00870220",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04244123",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00660010",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00562705",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03181230",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02713945",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00250250",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01166152",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00266656",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02583646",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03249480",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02908958",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04122820",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03353129",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00191113",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00453245",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00420654",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01322165",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04551170",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01342146",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00134745",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001343",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02686931",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04155944",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03986021",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001521",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00355030",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04751136",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04614337",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00837616",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01832753",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02042170",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01563926",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00691223",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00004793",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03102554",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02155933",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02018172",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04537390",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01428089",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT02160717",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02920515",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00600808",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01734486",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03440697",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01500447",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03411850",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001754",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00088153",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03189160",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00235599",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03381300",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00006334",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01710696",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01419249",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03257566",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00234247",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02512354",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00102258",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00121875",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00140998",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01934270",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01438034",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01882153",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00873678",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00624949",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00825617",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00097552",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03005561",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02638922",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00004365",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01944475",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001639",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01410045",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01520467",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00234533",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01678274",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03812913",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01613573",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01687842",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04798690",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02389803",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01066052",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001181",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01283958",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03459651",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001253",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01367834",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00625001",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03130972",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02314676",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04398667",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00004275",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00406926",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01365351",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02792894",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01901666",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00738205",
-   "score": null
+   "score": 3.0
   },
   {
-   "trial_id": "NCT01248416",
-   "score": null
+   "trial_id": "NCT02686931",
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT04244123",
+   "score": 2.85
+  },
+  {
+   "trial_id": "NCT01500447",
+   "score": 2.8
+  },
+  {
+   "trial_id": "NCT00006334",
+   "score": 2.75
+  },
+  {
+   "trial_id": "NCT01428245",
+   "score": 2.7
+  },
+  {
+   "trial_id": "NCT00004793",
+   "score": 2.7
+  },
+  {
+   "trial_id": "NCT00870220",
+   "score": 2.6666666666666665
+  },
+  {
+   "trial_id": "NCT00029159",
+   "score": 2.5
+  },
+  {
+   "trial_id": "NCT01710696",
+   "score": 2.5
+  },
+  {
+   "trial_id": "NCT00097552",
+   "score": 2.4166666666666665
+  },
+  {
+   "trial_id": "NCT00443144",
+   "score": 2.25
+  },
+  {
+   "trial_id": "NCT02792894",
+   "score": 2.216666666666667
+  },
+  {
+   "trial_id": "NCT03287193",
+   "score": 2.0166666666666666
+  },
+  {
+   "trial_id": "NCT04798690",
+   "score": 2.0
+  },
+  {
+   "trial_id": "NCT01734486",
+   "score": 1.9
+  },
+  {
+   "trial_id": "NCT01518062",
+   "score": 1.85
+  },
+  {
+   "trial_id": "NCT03381300",
+   "score": 1.8333333333333335
+  },
+  {
+   "trial_id": "NCT03130972",
+   "score": 1.75
+  },
+  {
+   "trial_id": "NCT00163215",
+   "score": 1.6333333333333333
+  },
+  {
+   "trial_id": "NCT00004275",
+   "score": 1.5
+  },
+  {
+   "trial_id": "NCT00001246",
+   "score": 1.4
+  },
+  {
+   "trial_id": "NCT00468338",
+   "score": 1.3
+  },
+  {
+   "trial_id": "NCT00001754",
+   "score": 1.1333333333333333
+  },
+  {
+   "trial_id": "NCT00266656",
+   "score": 1.05
+  },
+  {
+   "trial_id": "NCT03353129",
+   "score": 0.9833333333333332
+  },
+  {
+   "trial_id": "NCT00494169",
+   "score": 0.8333333333333333
+  },
+  {
+   "trial_id": "NCT01062568",
+   "score": 0.7
+  },
+  {
+   "trial_id": "NCT00004274",
+   "score": 0.3333333333333333
+  },
+  {
+   "trial_id": "NCT00453245",
+   "score": 0.3
+  },
+  {
+   "trial_id": "NCT02912065",
+   "score": 0.16666666666666666
+  },
+  {
+   "trial_id": "NCT00001343",
+   "score": 0.09999999999999998
+  },
+  {
+   "trial_id": "NCT01813630",
+   "score": 0.050000000000000044
+  },
+  {
+   "trial_id": "NCT00174187",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00734279",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00263445",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02973061",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01166152",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02155933",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00140998",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01934270",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01367834",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02018172",
+   "score": -0.005555555555555536
+  },
+  {
+   "trial_id": "NCT01775813",
+   "score": -0.04999999999999999
+  },
+  {
+   "trial_id": "NCT00190658",
+   "score": -0.04999999999999999
+  },
+  {
+   "trial_id": "NCT00001221",
+   "score": -0.04999999999999999
+  },
+  {
+   "trial_id": "NCT02879747",
+   "score": -0.04999999999999999
+  },
+  {
+   "trial_id": "NCT02583646",
+   "score": -0.19999999999999996
+  },
+  {
+   "trial_id": "NCT00001639",
+   "score": -0.2272727272727273
+  },
+  {
+   "trial_id": "NCT04786873",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT02854956",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT00235599",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT00207935",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT00191113",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT01832753",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT00121875",
+   "score": -0.46666666666666673
+  },
+  {
+   "trial_id": "NCT02967822",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04122820",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00420654",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01428089",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01066052",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT03459651",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00837616",
+   "score": -0.5166666666666667
+  },
+  {
+   "trial_id": "NCT00097513",
+   "score": -0.6
+  },
+  {
+   "trial_id": "NCT00065273",
+   "score": -0.6000000000000001
+  },
+  {
+   "trial_id": "NCT02805816",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT04551170",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT00001521",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT04751136",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT02042170",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT01687842",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT01882153",
+   "score": -0.6923076923076923
+  },
+  {
+   "trial_id": "NCT01469117",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT02562911",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT02250456",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT00001190",
+   "score": -0.8
+  },
+  {
+   "trial_id": "NCT01419249",
+   "score": -0.8
+  },
+  {
+   "trial_id": "NCT03005561",
+   "score": -0.8
+  },
+  {
+   "trial_id": "NCT02124070",
+   "score": -0.8666666666666667
+  },
+  {
+   "trial_id": "NCT00600808",
+   "score": -0.9
+  },
+  {
+   "trial_id": "NCT03892798",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02461303",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03029429",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00097526",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01430845",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01678261",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03206567",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00608556",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00005112",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03084120",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00660010",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04155944",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00691223",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03102554",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03440697",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03411850",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00234247",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02512354",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02638922",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00004365",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01944475",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01520467",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01613573",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00001181",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01283958",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01901666",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03986021",
+   "score": -1.2
+  },
+  {
+   "trial_id": "NCT03181230",
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT03189160",
+   "score": -1.375
+  },
+  {
+   "trial_id": "NCT00206375",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT00710307",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT00562705",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT04226586",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01502124",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT02338609",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT02595255",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00624949",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT03812913",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00001253",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04537390",
+   "score": -1.5714285714285714
   },
   {
    "trial_id": "NCT02397200",
-   "score": null
+   "score": -1.5714285714285714
+  },
+  {
+   "trial_id": "NCT01342146",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT01875640",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT02431416",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT01746862",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT00406926",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT02353091",
+   "score": -1.7142857142857144
+  },
+  {
+   "trial_id": "NCT02920515",
+   "score": -1.7142857142857144
+  },
+  {
+   "trial_id": "NCT02380235",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT00743730",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT02839031",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT00840944",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03450135",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT02713945",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03249480",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT02908958",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT00355030",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT02314676",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT04398667",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT04614337",
+   "score": -1.7777777777777777
+  },
+  {
+   "trial_id": "NCT02616562",
+   "score": -1.7857142857142856
+  },
+  {
+   "trial_id": "NCT04806854",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT01438034",
+   "score": -1.8125
+  },
+  {
+   "trial_id": "NCT02389803",
+   "score": -1.8571428571428572
+  },
+  {
+   "trial_id": "NCT00873678",
+   "score": -1.875
+  },
+  {
+   "trial_id": "NCT00013546",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00830141",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04433936",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00222963",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00088153",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03257566",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00102258",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01678274",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01248416",
+   "score": -2.0
   }
  ],
  "trec-20219": [
   {
-   "trial_id": "NCT04517058",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01273129",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02410889",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04642105",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04737837",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01194661",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04221282",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02369471",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03105700",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04164056",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01320670",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00101933",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03321240",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00419874",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02765113",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01735032",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00407797",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04325282",
-   "score": null
-  },
-  {
    "trial_id": "NCT00013845",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02660255",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02089243",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03313362",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01915381",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03076645",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02696044",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04419272",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03376087",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01159431",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04153175",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00266604",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04377425",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03643016",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00188500",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02721394",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02136849",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03478982",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02339376",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00744731",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02166801",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02804230",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00698581",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01867554",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00344877",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00395694",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01244724",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01432821",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02836405",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02469844",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01028456",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02497443",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03532516",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04771065",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00194870",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00165828",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01566500",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01954121",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01663545",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00598923",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02131467",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02268578",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01140867",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00215215",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00251251",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02866240",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02687711",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03278210",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02477839",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04376671",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00419094",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00056576",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04436692",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00706160",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02726919",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02705768",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT02911025",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04617418",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00717431",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04257604",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03643471",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00859794",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02099773",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04211233",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03268824",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00459329",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00236847",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03247764",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02844465",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04274179",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03586089",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02625090",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02276053",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04526418",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00552045",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00347152",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00085683",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02170077",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00030199",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02501941",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00277368",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01521754",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04858841",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00510783",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00021866",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02486081",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00465517",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00160550",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03900468",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00376766",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02752373",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00982787",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01662453",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03159351",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03636958",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03531008",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04106284",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03876093",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00851331",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03179891",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00659958",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00515619",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03590197",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04344626",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03655366",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04004702",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04642573",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02954107",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01261325",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01392768",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00071305",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03050931",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00231556",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01125241",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00152503",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00524134",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03517423",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04102254",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00297349",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03941613",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02869698",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03059329",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02408523",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04559919",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03796520",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03490487",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00415376",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03404128",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00042159",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01184417",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00047957",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03738072",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00699283",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04171934",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03097809",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00195052",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00048490",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04193891",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03283371",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00610558",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00175825",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01393743",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00500994",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03373383",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04383522",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00236860",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03478852",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04425148",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04156464",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02913742",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01311440",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02311829",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02365610",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00264810",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04357912",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02371200",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01374204",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00150774",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03200769",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02876289",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03265925",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03457961",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01769092",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01762215",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01090934",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02424123",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04054453",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03870308",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00520741",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03786744",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03163719",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01545518",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01431963",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02862808",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02299115",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00152451",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02970396",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03871842",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00405145",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00026637",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03074279",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04569708",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03497871",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00203333",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00175929",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03417297",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04728438",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01850498",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01910129",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01652963",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04252846",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04732052",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00040326",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04770337",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00500799",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00282854",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01281956",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02564952",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00367432",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04513860",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00439387",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03054961",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04457492",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03059381",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001666",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02899611",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03739840",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01054599",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03547050",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02791724",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01496612",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04061707",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00537940",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04308252",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02126774",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02495844",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03038191",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03583957",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02132507",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01673282",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01745952",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04028596",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01284556",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00302991",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00236873",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03868293",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00215592",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02513992",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00566046",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02098759",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02657135",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02889627",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03154307",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04810832",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01978470",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04132063",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04496310",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02573272",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03484039",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03025906",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03244345",
-   "score": null
+   "score": 3.0
   },
   {
-   "trial_id": "NCT04158531",
-   "score": null
+   "trial_id": "NCT01273129",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT02639325",
-   "score": null
+   "trial_id": "NCT00407797",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT04727892",
-   "score": null
+   "trial_id": "NCT03313362",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT01855178",
-   "score": null
+   "trial_id": "NCT03796520",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT02332447",
-   "score": null
+   "trial_id": "NCT04171934",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT03054285",
-   "score": null
+   "trial_id": "NCT03163719",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT03013348",
-   "score": null
+   "trial_id": "NCT02970396",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT02261753",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02952456",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02721069",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04398667",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03169751",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00216567",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00431457",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03318237",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02569970",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01214707",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04647825",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02535091",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02885207",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04696133",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02403843",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01098162",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03946618",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02757547",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04796597",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00236730",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00486239",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04311242",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03369522",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01991041",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02465970",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04529954",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00044252",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03657056",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04553354",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03999164",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01891890",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02900755",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00931619",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04095026",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00067431",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02746614",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001325",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01126307",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02408627",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00871377",
-   "score": null
+   "trial_id": "NCT00405145",
+   "score": 2.9
   },
   {
    "trial_id": "NCT01563627",
-   "score": null
+   "score": 2.9
   },
   {
-   "trial_id": "NCT00860145",
-   "score": null
+   "trial_id": "NCT00297349",
+   "score": 2.8
   },
   {
-   "trial_id": "NCT02820740",
-   "score": null
+   "trial_id": "NCT01850498",
+   "score": 2.725
   },
   {
-   "trial_id": "NCT01533649",
-   "score": null
+   "trial_id": "NCT04526418",
+   "score": 2.657142857142857
   },
   {
-   "trial_id": "NCT02603640",
-   "score": null
+   "trial_id": "NCT04377425",
+   "score": 2.6
+  },
+  {
+   "trial_id": "NCT01673282",
+   "score": 2.6
+  },
+  {
+   "trial_id": "NCT03169751",
+   "score": 2.6
+  },
+  {
+   "trial_id": "NCT01735032",
+   "score": 2.55
+  },
+  {
+   "trial_id": "NCT00231556",
+   "score": 2.466666666666667
+  },
+  {
+   "trial_id": "NCT00266604",
+   "score": 2.45
+  },
+  {
+   "trial_id": "NCT03583957",
+   "score": 2.3666666666666667
+  },
+  {
+   "trial_id": "NCT02657135",
+   "score": 2.3666666666666667
+  },
+  {
+   "trial_id": "NCT00175825",
+   "score": 2.35
+  },
+  {
+   "trial_id": "NCT04252846",
+   "score": 2.3
+  },
+  {
+   "trial_id": "NCT03484039",
+   "score": 2.3
+  },
+  {
+   "trial_id": "NCT04517058",
+   "score": 2.216666666666667
+  },
+  {
+   "trial_id": "NCT01090934",
+   "score": 2.216666666666667
+  },
+  {
+   "trial_id": "NCT02573272",
+   "score": 2.1500000000000004
+  },
+  {
+   "trial_id": "NCT00515619",
+   "score": 2.15
+  },
+  {
+   "trial_id": "NCT00071305",
+   "score": 2.1
+  },
+  {
+   "trial_id": "NCT00101933",
+   "score": 1.95
+  },
+  {
+   "trial_id": "NCT00566046",
+   "score": 1.9166666666666665
+  },
+  {
+   "trial_id": "NCT02371200",
+   "score": 1.8714285714285714
+  },
+  {
+   "trial_id": "NCT00175929",
+   "score": 1.85
+  },
+  {
+   "trial_id": "NCT04647825",
+   "score": 1.85
+  },
+  {
+   "trial_id": "NCT02752373",
+   "score": 1.675
+  },
+  {
+   "trial_id": "NCT02089243",
+   "score": 1.65
+  },
+  {
+   "trial_id": "NCT00698581",
+   "score": 1.6
+  },
+  {
+   "trial_id": "NCT00510783",
+   "score": 1.5833333333333333
+  },
+  {
+   "trial_id": "NCT01762215",
+   "score": 1.5666666666666667
+  },
+  {
+   "trial_id": "NCT03050931",
+   "score": 1.5666666666666664
+  },
+  {
+   "trial_id": "NCT00699283",
+   "score": 1.55
+  },
+  {
+   "trial_id": "NCT04193891",
+   "score": 1.4666666666666668
+  },
+  {
+   "trial_id": "NCT03369522",
+   "score": 1.45
+  },
+  {
+   "trial_id": "NCT02791724",
+   "score": 1.425
+  },
+  {
+   "trial_id": "NCT04383522",
+   "score": 1.4
+  },
+  {
+   "trial_id": "NCT00215215",
+   "score": 1.375
+  },
+  {
+   "trial_id": "NCT00188500",
+   "score": 1.35
+  },
+  {
+   "trial_id": "NCT04257604",
+   "score": 1.3
+  },
+  {
+   "trial_id": "NCT01098162",
+   "score": 1.25
+  },
+  {
+   "trial_id": "NCT00486239",
+   "score": 1.2142857142857144
+  },
+  {
+   "trial_id": "NCT03871842",
+   "score": 1.2
+  },
+  {
+   "trial_id": "NCT00026637",
+   "score": 1.1714285714285715
+  },
+  {
+   "trial_id": "NCT02136849",
+   "score": 1.1
+  },
+  {
+   "trial_id": "NCT00524134",
+   "score": 1.0
+  },
+  {
+   "trial_id": "NCT02913742",
+   "score": 1.0
+  },
+  {
+   "trial_id": "NCT01855178",
+   "score": 1.0
+  },
+  {
+   "trial_id": "NCT04153175",
+   "score": 0.9
+  },
+  {
+   "trial_id": "NCT00859794",
+   "score": 0.9
+  },
+  {
+   "trial_id": "NCT02403843",
+   "score": 0.8999999999999999
+  },
+  {
+   "trial_id": "NCT02339376",
+   "score": 0.85
+  },
+  {
+   "trial_id": "NCT03025906",
+   "score": 0.85
+  },
+  {
+   "trial_id": "NCT00251251",
+   "score": 0.4
   },
   {
    "trial_id": "NCT03629743",
-   "score": null
+   "score": 0.3333333333333333
+  },
+  {
+   "trial_id": "NCT03097809",
+   "score": 0.3
+  },
+  {
+   "trial_id": "NCT02900755",
+   "score": 0.2833333333333334
+  },
+  {
+   "trial_id": "NCT00439387",
+   "score": 0.25
+  },
+  {
+   "trial_id": "NCT04553354",
+   "score": 0.2
+  },
+  {
+   "trial_id": "NCT02625090",
+   "score": 0.16666666666666666
+  },
+  {
+   "trial_id": "NCT02862808",
+   "score": 0.15000000000000002
+  },
+  {
+   "trial_id": "NCT01978470",
+   "score": 0.11666666666666664
+  },
+  {
+   "trial_id": "NCT01769092",
+   "score": 0.1071428571428571
+  },
+  {
+   "trial_id": "NCT00215592",
+   "score": 0.04999999999999999
+  },
+  {
+   "trial_id": "NCT01320670",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03376087",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02469844",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03268824",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03247764",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT04106284",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT04102254",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00610558",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT04054453",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00203333",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03038191",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02952456",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00001325",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00860145",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02569970",
+   "score": -0.04999999999999999
+  },
+  {
+   "trial_id": "NCT00419094",
+   "score": -0.08333333333333337
+  },
+  {
+   "trial_id": "NCT00459329",
+   "score": -0.08333333333333337
+  },
+  {
+   "trial_id": "NCT02408627",
+   "score": -0.09999999999999998
   },
   {
    "trial_id": "NCT04202159",
-   "score": null
+   "score": -0.14999999999999997
+  },
+  {
+   "trial_id": "NCT04737837",
+   "score": -0.15000000000000002
+  },
+  {
+   "trial_id": "NCT00001666",
+   "score": -0.18461538461538457
+  },
+  {
+   "trial_id": "NCT02410889",
+   "score": -0.19999999999999996
+  },
+  {
+   "trial_id": "NCT01028456",
+   "score": -0.21666666666666673
+  },
+  {
+   "trial_id": "NCT02603640",
+   "score": -0.21666666666666673
+  },
+  {
+   "trial_id": "NCT00744731",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT02268578",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT03265925",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT02497443",
+   "score": -0.3
+  },
+  {
+   "trial_id": "NCT01521754",
+   "score": -0.3
+  },
+  {
+   "trial_id": "NCT03457961",
+   "score": -0.3
+  },
+  {
+   "trial_id": "NCT02132507",
+   "score": -0.30000000000000004
+  },
+  {
+   "trial_id": "NCT04211233",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT00347152",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT00376766",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT03059381",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT03013348",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT02746614",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT00395694",
+   "score": -0.35
+  },
+  {
+   "trial_id": "NCT01244724",
+   "score": -0.35
+  },
+  {
+   "trial_id": "NCT03643471",
+   "score": -0.35
+  },
+  {
+   "trial_id": "NCT00537940",
+   "score": -0.375
+  },
+  {
+   "trial_id": "NCT02687711",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT03278210",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT02501941",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT02332447",
+   "score": -0.4
+  },
+  {
+   "trial_id": "NCT01745952",
+   "score": -0.41666666666666674
+  },
+  {
+   "trial_id": "NCT03497871",
+   "score": -0.4642857142857143
+  },
+  {
+   "trial_id": "NCT00717431",
+   "score": -0.46666666666666673
+  },
+  {
+   "trial_id": "NCT04810832",
+   "score": -0.46666666666666673
+  },
+  {
+   "trial_id": "NCT04617418",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT03179891",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02869698",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02876289",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01910129",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04513860",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01054599",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02513992",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00236730",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01991041",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01159431",
+   "score": -0.525
+  },
+  {
+   "trial_id": "NCT00236860",
+   "score": -0.55
+  },
+  {
+   "trial_id": "NCT02844465",
+   "score": -0.5555555555555556
+  },
+  {
+   "trial_id": "NCT02660255",
+   "score": -0.5714285714285714
+  },
+  {
+   "trial_id": "NCT01496612",
+   "score": -0.5714285714285714
+  },
+  {
+   "trial_id": "NCT02369471",
+   "score": -0.5833333333333334
+  },
+  {
+   "trial_id": "NCT00236847",
+   "score": -0.6
+  },
+  {
+   "trial_id": "NCT04357912",
+   "score": -0.6
+  },
+  {
+   "trial_id": "NCT01374204",
+   "score": -0.6
+  },
+  {
+   "trial_id": "NCT00431457",
+   "score": -0.625
+  },
+  {
+   "trial_id": "NCT02099773",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT02276053",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT04132063",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT00056576",
+   "score": -0.7
+  },
+  {
+   "trial_id": "NCT02126774",
+   "score": -0.7
+  },
+  {
+   "trial_id": "NCT03636958",
+   "score": -0.7142857142857143
+  },
+  {
+   "trial_id": "NCT02311829",
+   "score": -0.7142857142857143
+  },
+  {
+   "trial_id": "NCT02365610",
+   "score": -0.7391304347826086
+  },
+  {
+   "trial_id": "NCT04642105",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT02696044",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT04771065",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT00021866",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT00520741",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT03054961",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT02721394",
+   "score": -0.8
+  },
+  {
+   "trial_id": "NCT00236873",
+   "score": -0.8
+  },
+  {
+   "trial_id": "NCT02954107",
+   "score": -0.8333333333333334
+  },
+  {
+   "trial_id": "NCT00040326",
+   "score": -0.9090909090909091
+  },
+  {
+   "trial_id": "NCT00282854",
+   "score": -0.9411764705882353
+  },
+  {
+   "trial_id": "NCT01915381",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03076645",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03643016",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02166801",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00194870",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04436692",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00277368",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02486081",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01662453",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04344626",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03655366",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04004702",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03517423",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02408523",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00415376",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03404128",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01184417",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00047957",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03738072",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00195052",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01393743",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03870308",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03074279",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04728438",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00367432",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00302991",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02098759",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04727892",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02261753",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03318237",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00871377",
+   "score": -1.1
+  },
+  {
+   "trial_id": "NCT02465970",
+   "score": -1.125
+  },
+  {
+   "trial_id": "NCT00152451",
+   "score": -1.1333333333333335
+  },
+  {
+   "trial_id": "NCT01663545",
+   "score": -1.2
+  },
+  {
+   "trial_id": "NCT00552045",
+   "score": -1.2
+  },
+  {
+   "trial_id": "NCT02804230",
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT00500994",
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT04732052",
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT01214707",
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT04095026",
+   "score": -1.25
+  },
+  {
+   "trial_id": "NCT02721069",
+   "score": -1.2857142857142856
+  },
+  {
+   "trial_id": "NCT00067431",
+   "score": -1.2857142857142856
+  },
+  {
+   "trial_id": "NCT02170077",
+   "score": -1.3
+  },
+  {
+   "trial_id": "NCT01392768",
+   "score": -1.3
+  },
+  {
+   "trial_id": "NCT04419272",
+   "score": -1.3214285714285714
+  },
+  {
+   "trial_id": "NCT02866240",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT03590197",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT00152503",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT00048490",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT02424123",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT01545518",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT01431963",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT02705768",
+   "score": -1.35
+  },
+  {
+   "trial_id": "NCT04398667",
+   "score": -1.35
+  },
+  {
+   "trial_id": "NCT02757547",
+   "score": -1.35
+  },
+  {
+   "trial_id": "NCT00165828",
+   "score": -1.375
+  },
+  {
+   "trial_id": "NCT04221282",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT01891890",
+   "score": -1.4166666666666665
+  },
+  {
+   "trial_id": "NCT00344877",
+   "score": -1.4444444444444444
+  },
+  {
+   "trial_id": "NCT00264810",
+   "score": -1.4625
+  },
+  {
+   "trial_id": "NCT03321240",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT02765113",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT03532516",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00598923",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT02726919",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00030199",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00982787",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01125241",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04308252",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01284556",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT02889627",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT02535091",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04311242",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00931619",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01126307",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT03105700",
+   "score": -1.5714285714285714
+  },
+  {
+   "trial_id": "NCT03531008",
+   "score": -1.5714285714285714
+  },
+  {
+   "trial_id": "NCT00706160",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT04770337",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT04796597",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT00465517",
+   "score": -1.6153846153846154
+  },
+  {
+   "trial_id": "NCT03900468",
+   "score": -1.625
+  },
+  {
+   "trial_id": "NCT01311440",
+   "score": -1.625
+  },
+  {
+   "trial_id": "NCT04529954",
+   "score": -1.625
+  },
+  {
+   "trial_id": "NCT02885207",
+   "score": -1.6428571428571428
+  },
+  {
+   "trial_id": "NCT03283371",
+   "score": -1.65
+  },
+  {
+   "trial_id": "NCT03739840",
+   "score": -1.65
+  },
+  {
+   "trial_id": "NCT04164056",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT03478982",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT03200769",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT02899611",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT04061707",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT03941613",
+   "score": -1.6923076923076923
+  },
+  {
+   "trial_id": "NCT01281956",
+   "score": -1.7142857142857144
+  },
+  {
+   "trial_id": "NCT00216567",
+   "score": -1.7142857142857144
+  },
+  {
+   "trial_id": "NCT02836405",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT01140867",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT04376671",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03373383",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03786744",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT04569708",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03868293",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03154307",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT04158531",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT02639325",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT00044252",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03417297",
+   "score": -1.7692307692307692
+  },
+  {
+   "trial_id": "NCT01533649",
+   "score": -1.7777777777777777
+  },
+  {
+   "trial_id": "NCT03946618",
+   "score": -1.7894736842105263
+  },
+  {
+   "trial_id": "NCT04274179",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT00085683",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT03876093",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT02820740",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT00160550",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT00150774",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT01261325",
+   "score": -1.8571428571428572
+  },
+  {
+   "trial_id": "NCT02495844",
+   "score": -1.8571428571428572
+  },
+  {
+   "trial_id": "NCT03657056",
+   "score": -1.8571428571428572
+  },
+  {
+   "trial_id": "NCT03999164",
+   "score": -1.8571428571428572
+  },
+  {
+   "trial_id": "NCT04425148",
+   "score": -1.875
+  },
+  {
+   "trial_id": "NCT01194661",
+   "score": -1.9473684210526316
+  },
+  {
+   "trial_id": "NCT00419874",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04325282",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01432821",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01954121",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02131467",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02477839",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03586089",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04858841",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03159351",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00851331",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00659958",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04642573",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03490487",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00042159",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04156464",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02299115",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00500799",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02564952",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04457492",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03547050",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03054285",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04696133",
+   "score": -2.0
   }
  ],
  "trec-202119": [
   {
-   "trial_id": "NCT02188147",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00746564",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00005243",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03662802",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01594112",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01814228",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00517023",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01272674",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02324920",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01114269",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01940081",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04246450",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01045668",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02137278",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00001960",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00919373",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02710669",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01546207",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04065802",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01700244",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02641431",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03022552",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03583320",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01668290",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03453645",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03997201",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03588286",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01402804",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03147027",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04554160",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00825435",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03453931",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00382928",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00180362",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02971163",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03929341",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01934660",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01539161",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00524862",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01509534",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00717106",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02466633",
-   "score": null
-  },
-  {
    "trial_id": "NCT02099721",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02614235",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04229589",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01906775",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01084239",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02500732",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02799693",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02005172",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02104583",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01798277",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04124237",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03903744",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02647749",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03304847",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03360227",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02781207",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04691089",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04798768",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02848781",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03119571",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01581034",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03734562",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00279279",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00764985",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00120094",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01400334",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02786940",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00708786",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04755101",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02009982",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04392193",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT02083016",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01272713",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02683174",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01003262",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02954666",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04607265",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04595942",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00295204",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02587494",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04831125",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01011647",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02344277",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01802398",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02031484",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04264455",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01423994",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03974412",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01097330",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03906812",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00187187",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00300625",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04808596",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04140019",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04043312",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02830360",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04765943",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00035451",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01062126",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00765713",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00005202",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03531502",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04092985",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01382953",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04512911",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00176176",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03494751",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03658759",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT00617578",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02919618",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01396226",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00000502",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04642963",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01557842",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03079414",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04537104",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02030418",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00000531",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02780947",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03819504",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04747353",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02952781",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02130765",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02562638",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02427828",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01548352",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01013714",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01725568",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04533425",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03992677",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01946776",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00035477",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01570361",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01406990",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00457340",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04632394",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02882139",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03172507",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03862989",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01685047",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04573257",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00236158",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04520347",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00487279",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01463358",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02126631",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00170261",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT04000412",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01916070",
-   "score": null
+   "score": 3.0
   },
   {
-   "trial_id": "NCT00232297",
-   "score": null
+   "trial_id": "NCT00005243",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT02982473",
-   "score": null
+   "trial_id": "NCT03662802",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT03065647",
-   "score": null
+   "trial_id": "NCT01700244",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT03876652",
-   "score": null
+   "trial_id": "NCT00180362",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT04763629",
-   "score": null
+   "trial_id": "NCT00717106",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT03601832",
-   "score": null
+   "trial_id": "NCT02799693",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT00303511",
-   "score": null
+   "trial_id": "NCT02848781",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT00412607",
-   "score": null
+   "trial_id": "NCT04092985",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT03592810",
-   "score": null
+   "trial_id": "NCT00000502",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT03376087",
-   "score": null
+   "trial_id": "NCT02030418",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT04852497",
-   "score": null
+   "trial_id": "NCT02952781",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT04832542",
-   "score": null
+   "trial_id": "NCT01725568",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT03106701",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00292825",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02931760",
-   "score": null
+   "trial_id": "NCT00170261",
+   "score": 2.9
   },
   {
    "trial_id": "NCT02051972",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03543345",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00161005",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02961127",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03324308",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03523286",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04529941",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00292032",
-   "score": null
+   "score": 2.9
   },
   {
    "trial_id": "NCT04559945",
-   "score": null
+   "score": 2.9
+  },
+  {
+   "trial_id": "NCT02780947",
+   "score": 2.8
+  },
+  {
+   "trial_id": "NCT02961127",
+   "score": 2.8
+  },
+  {
+   "trial_id": "NCT00382928",
+   "score": 2.7
+  },
+  {
+   "trial_id": "NCT02130765",
+   "score": 2.533333333333333
+  },
+  {
+   "trial_id": "NCT04632394",
+   "score": 2.5142857142857142
+  },
+  {
+   "trial_id": "NCT04512911",
+   "score": 2.5
+  },
+  {
+   "trial_id": "NCT02647749",
+   "score": 2.4
+  },
+  {
+   "trial_id": "NCT02919618",
+   "score": 2.3692307692307693
+  },
+  {
+   "trial_id": "NCT01798277",
+   "score": 2.3666666666666667
+  },
+  {
+   "trial_id": "NCT04798768",
+   "score": 2.35
+  },
+  {
+   "trial_id": "NCT03494751",
+   "score": 2.05
+  },
+  {
+   "trial_id": "NCT00295204",
+   "score": 1.95
+  },
+  {
+   "trial_id": "NCT01685047",
+   "score": 1.9
+  },
+  {
+   "trial_id": "NCT01045668",
+   "score": 1.85
+  },
+  {
+   "trial_id": "NCT01097330",
+   "score": 1.8
+  },
+  {
+   "trial_id": "NCT00708786",
+   "score": 1.7888888888888888
+  },
+  {
+   "trial_id": "NCT03360227",
+   "score": 1.6833333333333333
+  },
+  {
+   "trial_id": "NCT02031484",
+   "score": 1.65
+  },
+  {
+   "trial_id": "NCT02126631",
+   "score": 1.65
+  },
+  {
+   "trial_id": "NCT04747353",
+   "score": 1.6181818181818182
+  },
+  {
+   "trial_id": "NCT00236158",
+   "score": 1.6
+  },
+  {
+   "trial_id": "NCT01557842",
+   "score": 1.5555555555555556
+  },
+  {
+   "trial_id": "NCT04852497",
+   "score": 1.55
+  },
+  {
+   "trial_id": "NCT01382953",
+   "score": 1.5
+  },
+  {
+   "trial_id": "NCT02931760",
+   "score": 1.45
+  },
+  {
+   "trial_id": "NCT02982473",
+   "score": 1.4
+  },
+  {
+   "trial_id": "NCT00746564",
+   "score": 1.2999999999999998
+  },
+  {
+   "trial_id": "NCT02954666",
+   "score": 1.25
+  },
+  {
+   "trial_id": "NCT04831125",
+   "score": 1.15
+  },
+  {
+   "trial_id": "NCT02466633",
+   "score": 1.0
+  },
+  {
+   "trial_id": "NCT03531502",
+   "score": 1.0
+  },
+  {
+   "trial_id": "NCT03588286",
+   "score": 0.85
+  },
+  {
+   "trial_id": "NCT00765713",
+   "score": 0.7833333333333333
+  },
+  {
+   "trial_id": "NCT00000531",
+   "score": 0.75
+  },
+  {
+   "trial_id": "NCT04043312",
+   "score": 0.7
+  },
+  {
+   "trial_id": "NCT00412607",
+   "score": 0.6944444444444444
+  },
+  {
+   "trial_id": "NCT03997201",
+   "score": 0.6833333333333333
+  },
+  {
+   "trial_id": "NCT03119571",
+   "score": 0.55
+  },
+  {
+   "trial_id": "NCT00176176",
+   "score": 0.55
+  },
+  {
+   "trial_id": "NCT03079414",
+   "score": 0.55
+  },
+  {
+   "trial_id": "NCT04229589",
+   "score": 0.5
+  },
+  {
+   "trial_id": "NCT03453645",
+   "score": 0.11666666666666664
+  },
+  {
+   "trial_id": "NCT04642963",
+   "score": 0.09999999999999998
+  },
+  {
+   "trial_id": "NCT03304847",
+   "score": 0.01428571428571429
+  },
+  {
+   "trial_id": "NCT01668290",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02781207",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02683174",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01802398",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02562638",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03172507",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT04763629",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03324308",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01546207",
+   "score": -0.04999999999999999
+  },
+  {
+   "trial_id": "NCT03065647",
+   "score": -0.04999999999999999
+  },
+  {
+   "trial_id": "NCT03601832",
+   "score": -0.05555555555555558
+  },
+  {
+   "trial_id": "NCT01013714",
+   "score": -0.08333333333333337
+  },
+  {
+   "trial_id": "NCT01062126",
+   "score": -0.15000000000000002
+  },
+  {
+   "trial_id": "NCT01084239",
+   "score": -0.16666666666666663
+  },
+  {
+   "trial_id": "NCT03734562",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT01003262",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT04264455",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT03974412",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT03819504",
+   "score": -0.3
+  },
+  {
+   "trial_id": "NCT02641431",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT02971163",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT02500732",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT04808596",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT02882139",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT04065802",
+   "score": -0.35000000000000003
+  },
+  {
+   "trial_id": "NCT01581034",
+   "score": -0.3714285714285714
+  },
+  {
+   "trial_id": "NCT04392193",
+   "score": -0.4142857142857143
+  },
+  {
+   "trial_id": "NCT00919373",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00524862",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02005172",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01011647",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04573257",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04832542",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02830360",
+   "score": -0.5142857142857142
+  },
+  {
+   "trial_id": "NCT01940081",
+   "score": -0.5714285714285714
+  },
+  {
+   "trial_id": "NCT04533425",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT00457340",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT02344277",
+   "score": -0.7142857142857143
+  },
+  {
+   "trial_id": "NCT01570361",
+   "score": -0.7142857142857143
+  },
+  {
+   "trial_id": "NCT01594112",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT01400334",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT01406990",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT03523286",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT04124237",
+   "score": -0.7823529411764706
+  },
+  {
+   "trial_id": "NCT01114269",
+   "score": -0.8666666666666667
+  },
+  {
+   "trial_id": "NCT03022552",
+   "score": -0.875
+  },
+  {
+   "trial_id": "NCT02710669",
+   "score": -0.9166666666666666
+  },
+  {
+   "trial_id": "NCT00001960",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03453931",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02104583",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04691089",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04755101",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04607265",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02587494",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00035451",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04537104",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02427828",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03992677",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00035477",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00232297",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03106701",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00292032",
+   "score": -1.05
+  },
+  {
+   "trial_id": "NCT01423994",
+   "score": -1.2
+  },
+  {
+   "trial_id": "NCT02614235",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT02009982",
+   "score": -1.375
+  },
+  {
+   "trial_id": "NCT01814228",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT04140019",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT00187187",
+   "score": -1.425
+  },
+  {
+   "trial_id": "NCT01934660",
+   "score": -1.4500000000000002
+  },
+  {
+   "trial_id": "NCT00487279",
+   "score": -1.4545454545454546
+  },
+  {
+   "trial_id": "NCT02188147",
+   "score": -1.4666666666666668
+  },
+  {
+   "trial_id": "NCT04246450",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01402804",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT02786940",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01272713",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04595942",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01463358",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01539161",
+   "score": -1.5714285714285714
+  },
+  {
+   "trial_id": "NCT00517023",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT00120094",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT01396226",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT03929341",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT01906775",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT01946776",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT00303511",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT03592810",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT03147027",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT04765943",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT01272674",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT02324920",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT03876652",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT00161005",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT03903744",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT00292825",
+   "score": -1.8333333333333335
+  },
+  {
+   "trial_id": "NCT00825435",
+   "score": -1.8571428571428572
+  },
+  {
+   "trial_id": "NCT04529941",
+   "score": -1.8571428571428572
+  },
+  {
+   "trial_id": "NCT04554160",
+   "score": -1.9166666666666665
+  },
+  {
+   "trial_id": "NCT02137278",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03583320",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01509534",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT00279279",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03906812",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03658759",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03376087",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03543345",
+   "score": -2.0
   }
  ],
  "trec-202118": [
   {
-   "trial_id": "NCT03028753",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00077012",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00978991",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04363970",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01309529",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00037154",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02676544",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02687308",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02904759",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03394651",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02634619",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02509975",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03065855",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01575678",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03109925",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02591381",
-   "score": null
-  },
-  {
    "trial_id": "NCT02321670",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03339076",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04751149",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02505919",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03713411",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00224120",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03395522",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04147793",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02822924",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02006303",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04070898",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00804557",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02922647",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02074644",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02753920",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04103450",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03328000",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03572348",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT01982136",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02401581",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02206243",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04143399",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02245555",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03833752",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03817216",
-   "score": null
+   "score": 3.0
   },
   {
    "trial_id": "NCT03061344",
-   "score": null
+   "score": 3.0
   },
   {
-   "trial_id": "NCT01810068",
-   "score": null
+   "trial_id": "NCT04551417",
+   "score": 3.0
   },
   {
-   "trial_id": "NCT04796740",
-   "score": null
+   "trial_id": "NCT01196572",
+   "score": 3.0
   },
   {
-   "trial_id": "NCT01924988",
-   "score": null
+   "trial_id": "NCT02245529",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT01175382",
-   "score": null
+   "trial_id": "NCT01388348",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT01286727",
-   "score": null
+   "trial_id": "NCT03521648",
+   "score": 2.9
   },
   {
-   "trial_id": "NCT02031653",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01508767",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03468387",
-   "score": null
+   "trial_id": "NCT00978991",
+   "score": 2.8
   },
   {
    "trial_id": "NCT04285528",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04650347",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00527605",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03912558",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01435954",
-   "score": null
+   "score": 2.8
   },
   {
    "trial_id": "NCT04715971",
-   "score": null
+   "score": 2.3666666666666667
   },
   {
-   "trial_id": "NCT00918528",
-   "score": null
+   "trial_id": "NCT02634619",
+   "score": 2.3
   },
   {
-   "trial_id": "NCT00790231",
-   "score": null
+   "trial_id": "NCT02245555",
+   "score": 1.7
   },
   {
-   "trial_id": "NCT02243540",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01952912",
-   "score": null
+   "trial_id": "NCT03603015",
+   "score": 1.4
   },
   {
    "trial_id": "NCT03397784",
-   "score": null
+   "score": 1.0
   },
   {
-   "trial_id": "NCT03258658",
-   "score": null
+   "trial_id": "NCT00883220",
+   "score": 0.85
+  },
+  {
+   "trial_id": "NCT00077012",
+   "score": 0.5
+  },
+  {
+   "trial_id": "NCT01003886",
+   "score": 0.4
   },
   {
    "trial_id": "NCT02948842",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03499964",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00252941",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03843073",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03410069",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02011308",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03503175",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00224107",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01220362",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04340934",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03609476",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03405285",
-   "score": null
+   "score": 0.27142857142857135
   },
   {
    "trial_id": "NCT00270504",
+   "score": 0.07500000000000001
+  },
+  {
+   "trial_id": "NCT03410069",
+   "score": 0.011538461538461608
+  },
+  {
+   "trial_id": "NCT00224120",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02006303",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00804557",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02753920",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03833752",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT00224107",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT04340934",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03609476",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01812928",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01597791",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT04129645",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT03609580",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02130843",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01705444",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT02533687",
+   "score": 0.0
+  },
+  {
+   "trial_id": "NCT01465594",
+   "score": -0.03333333333333338
+  },
+  {
+   "trial_id": "NCT03269604",
+   "score": -0.04999999999999999
+  },
+  {
+   "trial_id": "NCT02886143",
+   "score": -0.15000000000000002
+  },
+  {
+   "trial_id": "NCT03394651",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT03339076",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT00468026",
+   "score": -0.25
+  },
+  {
+   "trial_id": "NCT03028753",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT02505919",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT04796740",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT02346500",
+   "score": -0.33333333333333337
+  },
+  {
+   "trial_id": "NCT02822924",
+   "score": -0.4285714285714286
+  },
+  {
+   "trial_id": "NCT03713411",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02206243",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04757116",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT04266418",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT03829904",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT01931605",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT00442000",
+   "score": -0.5
+  },
+  {
+   "trial_id": "NCT02509975",
+   "score": -0.5714285714285714
+  },
+  {
+   "trial_id": "NCT01500057",
+   "score": -0.5714285714285714
+  },
+  {
+   "trial_id": "NCT04143399",
+   "score": -0.6
+  },
+  {
+   "trial_id": "NCT04577040",
+   "score": -0.625
+  },
+  {
+   "trial_id": "NCT00037154",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT02676544",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT03395522",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT03341468",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT03994263",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT03605459",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT01604148",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT02150083",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT00199550",
+   "score": -0.6666666666666667
+  },
+  {
+   "trial_id": "NCT02401581",
+   "score": -0.7
+  },
+  {
+   "trial_id": "NCT01286727",
+   "score": -0.7
+  },
+  {
+   "trial_id": "NCT02167919",
+   "score": -0.7142857142857143
+  },
+  {
+   "trial_id": "NCT02687308",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT02244320",
+   "score": -0.75
+  },
+  {
+   "trial_id": "NCT00527605",
+   "score": -0.9615384615384616
+  },
+  {
+   "trial_id": "NCT01309529",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03109925",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT02591381",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03328000",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03817216",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04650347",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03503175",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04352257",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT01566292",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04357080",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04309032",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT04198064",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT03533270",
+   "score": -1.0
+  },
+  {
+   "trial_id": "NCT00252941",
+   "score": -1.3333333333333335
+  },
+  {
+   "trial_id": "NCT02108431",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT04829461",
+   "score": -1.4
+  },
+  {
+   "trial_id": "NCT04751149",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04103450",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT00918528",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT03548688",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01733290",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT03424499",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT04645264",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT01048541",
+   "score": -1.5
+  },
+  {
+   "trial_id": "NCT02074644",
+   "score": -1.5714285714285714
+  },
+  {
+   "trial_id": "NCT03673202",
+   "score": -1.5714285714285714
+  },
+  {
+   "trial_id": "NCT03258658",
+   "score": -1.5833333333333335
+  },
+  {
+   "trial_id": "NCT01924988",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT01508767",
+   "score": -1.6
+  },
+  {
+   "trial_id": "NCT04070898",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT01810068",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT01175382",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT02031653",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT01435954",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT00790231",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT04563221",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT04454970",
+   "score": -1.6666666666666667
+  },
+  {
+   "trial_id": "NCT02904759",
+   "score": -1.7142857142857144
+  },
+  {
+   "trial_id": "NCT03912558",
+   "score": -1.7142857142857144
+  },
+  {
+   "trial_id": "NCT02922647",
+   "score": -1.75
+  },
+  {
+   "trial_id": "NCT03065855",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT03843073",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT01220362",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT04107896",
+   "score": -1.8
+  },
+  {
+   "trial_id": "NCT04275076",
+   "score": -1.875
+  },
+  {
+   "trial_id": "NCT04147793",
+   "score": -1.9523809523809523
+  },
+  {
+   "trial_id": "NCT04363970",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01575678",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03468387",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02243540",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01952912",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02011308",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03405285",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03537534",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03460873",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02485665",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03035487",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT04795570",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02406963",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT02947958",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT01338584",
+   "score": -2.0
+  },
+  {
+   "trial_id": "NCT03499964",
    "score": null
   },
   {
@@ -53623,87 +53867,7 @@
    "score": null
   },
   {
-   "trial_id": "NCT02886143",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04107896",
-   "score": null
-  },
-  {
    "trial_id": "NCT03605745",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03537534",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03673202",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03341468",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03460873",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01500057",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02108431",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04757116",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03603015",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03548688",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04551417",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02167919",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02346500",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00468026",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01812928",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04266418",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04563221",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02485665",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03994263",
    "score": null
   },
   {
@@ -53711,83 +53875,7 @@
    "score": null
   },
   {
-   "trial_id": "NCT04829461",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04454970",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03605459",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03035487",
-   "score": null
-  },
-  {
    "trial_id": "NCT00904969",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01597791",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02244320",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04577040",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02245529",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04352257",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01566292",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03829904",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01003886",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01733290",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03424499",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04795570",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01465594",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04129645",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01388348",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01604148",
    "score": null
   },
   {
@@ -53800,30 +53888,6 @@
   },
   {
    "trial_id": "NCT03194737",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04275076",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04357080",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01931605",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02150083",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04645264",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01048541",
    "score": null
   },
   {
@@ -53843,23 +53907,7 @@
    "score": null
   },
   {
-   "trial_id": "NCT04309032",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02406963",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02947958",
-   "score": null
-  },
-  {
    "trial_id": "NCT04152720",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03609580",
    "score": null
   },
   {
@@ -53871,23 +53919,7 @@
    "score": null
   },
   {
-   "trial_id": "NCT03269604",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02130843",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00442000",
-   "score": null
-  },
-  {
    "trial_id": "NCT04440579",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00199550",
    "score": null
   },
   {
@@ -53895,23 +53927,7 @@
    "score": null
   },
   {
-   "trial_id": "NCT03521648",
-   "score": null
-  },
-  {
    "trial_id": "NCT02977832",
-   "score": null
-  },
-  {
-   "trial_id": "NCT00883220",
-   "score": null
-  },
-  {
-   "trial_id": "NCT04198064",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01196572",
    "score": null
   },
   {
@@ -53924,14 +53940,6 @@
   },
   {
    "trial_id": "NCT02486653",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01338584",
-   "score": null
-  },
-  {
-   "trial_id": "NCT01705444",
    "score": null
   },
   {
@@ -53960,10 +53968,6 @@
   },
   {
    "trial_id": "NCT04404738",
-   "score": null
-  },
-  {
-   "trial_id": "NCT02533687",
    "score": null
   },
   {
@@ -54072,10 +54076,6 @@
   },
   {
    "trial_id": "NCT02189291",
-   "score": null
-  },
-  {
-   "trial_id": "NCT03533270",
    "score": null
   },
   {

@@ -15,3 +15,6 @@ nltk>=3.9
 
 # Progress bars
 tqdm>=4.66
+
+# Development only: serving a model on a Modal GPU (modal_vllm.py)
+modal>=1.0

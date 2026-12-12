@@ -1,9 +1,16 @@
 """Calls a local model and returns parsed JSON."""
 
 import json
+import os
 
 import ollama
 import openai
+
+
+# Longest answer allowed, in tokens. A normal answer is about 100 tokens per
+# criterion; small models sometimes repeat themselves until the context is full,
+# and this stops such a call early instead of blocking a worker for minutes.
+MAX_ANSWER_TOKENS = 6000
 
 
 class ModelUnavailable(Exception):
@@ -19,8 +26,10 @@ class LLM:
         self.base_url = base_url
         self.num_ctx = num_ctx
         if base_url:
-            # Local servers ignore the key, but the client insists on one.
-            self.client = openai.OpenAI(base_url=base_url, api_key="local")
+            # Local servers ignore the key, but the client insists on one. A server
+            # reachable over the internet (modal_vllm.py) checks VLLM_API_KEY.
+            key = os.environ.get("VLLM_API_KEY", "local")
+            self.client = openai.OpenAI(base_url=base_url, api_key=key)
         else:
             self.client = ollama.Client()
 
@@ -49,10 +58,13 @@ class LLM:
                 model=self.model,
                 messages=messages,
                 temperature=0,
+                max_tokens=MAX_ANSWER_TOKENS,
                 response_format={
                     "type": "json_schema",
                     "json_schema": {"name": "answer", "schema": schema},
                 },
+                # Same as think=False below; templates without this option ignore it.
+                extra_body={"chat_template_kwargs": {"enable_thinking": False}},
             ).choices[0]
             text, stop = choice.message.content, choice.finish_reason
         else:
@@ -63,9 +75,16 @@ class LLM:
                 messages=messages,
                 think=False,
                 format=schema,
-                options={"temperature": 0, "num_ctx": self.num_ctx},
+                options={
+                    "temperature": 0,
+                    "num_ctx": self.num_ctx,
+                    "num_predict": MAX_ANSWER_TOKENS,
+                },
             )
             text, stop = r.message.content, r.done_reason
         if stop == "length":
-            raise ValueError("answer cut off: context is full, raise --num-ctx")
+            raise ValueError(
+                "answer cut off: hit the answer length limit or the context is full "
+                "(raise --num-ctx for Ollama)"
+            )
         return json.loads(text)

@@ -168,10 +168,11 @@ Commit `benchmarks/<run>/` for runs the team should keep; `results/` stays local
 - **Long trials.** 310 TREC 2021 pairs have more than 40 criteria in one call
   (up to 94). The answer then overflows the 8,192 tokens per request and the pair
   fails. Fix: send long criteria lists in chunks of about 20.
-- **GPUs can disappear mid-run.** On 12 Dec all copies stopped from 15:45 to 16:10
-  (cause unclear; possibly the workspace's spending limit or free credit). The
-  harness waits and continues once new copies start. Check Modal's usage page
-  before a long run.
+- **A closed laptop lid stops the run.** On 12 Dec the run paused twice (15:45 and
+  16:26) because the MacBook went to sleep with the lid closed on battery; with no
+  requests coming in, Modal shut the GPUs down after 5 idle minutes. `caffeinate -i`
+  does not prevent lid-close sleep. Keep the lid open and the laptop plugged in.
+  The run continues by itself after waking; nothing is lost.
 - **16 parallel requests per GPU run out of memory** (17 GB model + KV cache). Keep 8.
 - **Qwen3.5-2B loops** on about 1 in 5 pairs (repeats itself until the token cap).
   MedGemma does not. Not worth fixing: we use MedGemma.

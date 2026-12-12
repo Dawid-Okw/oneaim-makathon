@@ -2,20 +2,24 @@
 
 What is done, how to use it without rerunning anything, and what to do next.
 
-## Results so far
+## Results
 
 MedGemma 2 26B-A4B (4-bit), TrialGPT's prompts and scoring unchanged (= v0), on
 TREC 2021. Saved in [benchmarks/trec_2021_medgemma-26b_v0/](benchmarks/trec_2021_medgemma-26b_v0/).
 
 | TREC 2021 | NDCG@10 | P@10 (label 2) | P@10 (label 1 or 2) |
 |---|---|---|---|
-| Random order (reference) | 0.450 | 0.318 | 0.585 |
+| Random order, all 75 patients (reference) | 0.441 | 0.292 | 0.584 |
+| **v0, all 75 patients** | **0.790** | **0.724** | **0.835** |
+| Random order, dev set (reference) | 0.450 | 0.318 | 0.585 |
 | **v0, dev set (20 patients)** | **0.820** | **0.790** | **0.860** |
-| v0, all 75 patients | *see `metrics.json`* | | |
+
+Full run: 15,437 pairs in 3 h 17 min on up to 10 A10Gs. 6 pairs failed (trials
+too long for 8,192 tokens per request, see Known problems) and are ranked last.
 
 - **Dev set** = `--patients 20` (seed 0): the same 20 patients every time. Use it to
-  compare versions. One of its 4,341 pairs is missing (a trial with 94 criteria,
-  see below) and is ranked last.
+  compare versions. One of its 4,341 pairs failed (a trial with 94 criteria) and is
+  ranked last. The full run is the number for the slides.
 - **Random order already reaches 0.45**: about 60% of each TREC 2021 candidate list
   is relevant. Always show it next to our numbers.
 - **Don't compare with GPT-4's 0.73 as if it were the same task.** The paper ranked
@@ -24,25 +28,25 @@ TREC 2021. Saved in [benchmarks/trec_2021_medgemma-26b_v0/](benchmarks/trec_2021
 ## Where v0 goes wrong
 
 From `python scripts/error_breakdown.py trec_2021_medgemma-26b_v0 --cohort trec_2021`
-(53 complete patients):
+(the 69 patients without a failed pair):
 
 | Ranking by | NDCG@10 |
 |---|---|
-| total score (v0) | 0.815 |
-| model's R/E scores only | 0.827 |
-| counting score only | 0.753 |
-| R (relevance) only | 0.781 |
+| total score (v0) | 0.793 |
+| model's R/E scores only | 0.803 |
+| counting score only | 0.727 |
+| R (relevance) only | 0.767 |
 
 1. **The score combination is too simple.** R separates relevant from irrelevant
-   trials well (AUC 0.90), but E rates *irrelevant* trials as more eligible than
-   *excluded* ones (AUC 0.33, upside down). Adding them 1:1 mixes two questions.
+   trials well (AUC 0.91), but E rates *irrelevant* trials as more eligible than
+   *excluded* ones (AUC 0.31, upside down). Adding them 1:1 mixes two questions.
    → v3: learn the weights. Free: it re-scores the saved answers.
 2. **False penalties on eligible trials.** 27% of eligible trials (label 2) get an
-   inclusion criterion "not included" and 12% an exclusion "excluded". Each costs
+   inclusion criterion "not included" and 13% an exclusion "excluded". Each costs
    −1. → label rules from the med students, criteria categories.
-3. **Missed exclusions.** Only 43% of excluded trials (label 1) get any exclusion
+3. **Missed exclusions.** Only 45% of excluded trials (label 1) get any exclusion
    marked "excluded". → better exclusion rules, or a second check on the top 10 (v4).
-4. **"Not enough information" is noise.** 28–32% of inclusion criteria, equally for
+4. **"Not enough information" is noise.** 25–31% of inclusion criteria, equally for
    labels 0, 1 and 2, so it carries no signal. → not-checkable filter.
 
 ## Using the saved run (no GPU needed)
@@ -86,9 +90,9 @@ python run_experiment.py --cohort trec_2021 --patients 20 --model medgemma-26b \
     --workers 128 --name trec_2021_medgemma-26b_<version>
 ```
 
-- **Finish or resume the v0 run**: restore it as above, then run the same command
-  without `--patients 20` and with `--name trec_2021_medgemma-26b_v0`. Only missing
-  pairs are sent.
+- **Resume a run**: restore it as above, then run the same command with the same
+  `--name`. Only missing or failed pairs are sent. (The v0 run is finished; its 6
+  failed pairs need the chunking fix, so rerunning v0 as is won't help.)
 - **Only one person deploys** (`modal deploy ...`): a deploy replaces the server for
   everyone. Weights are cached in Modal volumes, so a new GPU loads them in 1–3 min.
 - Servers shut down after 5 idle minutes and cost nothing while idle.
@@ -166,8 +170,8 @@ Commit `benchmarks/<run>/` for runs the team should keep; `results/` stays local
 ## Known problems
 
 - **Long trials.** 310 TREC 2021 pairs have more than 40 criteria in one call
-  (up to 94). The answer then overflows the 8,192 tokens per request and the pair
-  fails. Fix: send long criteria lists in chunks of about 20.
+  (up to 94). In v0, 6 of them failed: the prompt plus answer overflowed the 8,192
+  tokens per request. Fix: send long criteria lists in chunks of about 20.
 - **A closed laptop lid stops the run.** On 12 Dec the run paused twice (15:45 and
   16:26) because the MacBook went to sleep with the lid closed on battery; with no
   requests coming in, Modal shut the GPUs down after 5 idle minutes. `caffeinate -i`

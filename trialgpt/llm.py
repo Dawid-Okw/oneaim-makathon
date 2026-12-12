@@ -1,0 +1,71 @@
+"""Calls a local model and returns parsed JSON."""
+
+import json
+
+import ollama
+import openai
+
+
+class ModelUnavailable(Exception):
+    """The server or model cannot be reached, so there is no point in going on."""
+
+
+class LLM:
+    """Talks to Ollama, or to any OpenAI-compatible server if base_url is given
+    (vLLM, llama.cpp, LM Studio, ...)."""
+
+    def __init__(self, model: str, base_url=None, num_ctx: int = 8192):
+        self.model = model
+        self.base_url = base_url
+        self.num_ctx = num_ctx
+        if base_url:
+            # Local servers ignore the key, but the client insists on one.
+            self.client = openai.OpenAI(base_url=base_url, api_key="local")
+        else:
+            self.client = ollama.Client()
+
+    def check(self) -> None:
+        """Fails early, with a useful message, if the model is not there."""
+        try:
+            if self.base_url:
+                self.client.models.list()
+            else:
+                self.client.show(self.model)
+        except ollama.ResponseError as e:
+            raise ModelUnavailable(f"{e}. Try: ollama pull {self.model}") from e
+        except (ConnectionError, openai.APIConnectionError) as e:
+            raise ModelUnavailable(
+                f"No model server at {self.base_url or 'the Ollama address'}. Is it running?"
+            ) from e
+
+    def json(self, system: str, user: str, schema: dict) -> dict:
+        """One call at temperature 0. The server forces the answer to fit the schema."""
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        if self.base_url:
+            choice = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                temperature=0,
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {"name": "answer", "schema": schema},
+                },
+            ).choices[0]
+            text, stop = choice.message.content, choice.finish_reason
+        else:
+            # Ollama's own API, because its OpenAI-compatible one cannot set num_ctx
+            # and silently cuts off prompts longer than the default context.
+            r = self.client.chat(
+                model=self.model,
+                messages=messages,
+                think=False,
+                format=schema,
+                options={"temperature": 0, "num_ctx": self.num_ctx},
+            )
+            text, stop = r.message.content, r.done_reason
+        if stop == "length":
+            raise ValueError("answer cut off: context is full, raise --num-ctx")
+        return json.loads(text)

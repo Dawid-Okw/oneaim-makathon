@@ -1,0 +1,17 @@
+# Python 3.12, see "Running the experiments" in README.md
+
+# LLM access: Ollama and llama.cpp / LM Studio expose an OpenAI-compatible API,
+# so the TrialGPT prompting code can be reused against a local model.
+openai>=1.50
+ollama>=0.4
+
+# Data handling and evaluation (NDCG@10, P@10)
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+
+# Sentence splitting of patient notes (TrialGPT numbers each sentence)
+nltk>=3.9
+
+# Progress bars
+tqdm>=4.66

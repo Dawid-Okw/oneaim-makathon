@@ -48,11 +48,7 @@ We will review submissions for potential test-data contamination, including use 
 
 ### Getting the data
 
-```bash
-git clone https://github.com/ncbi-nlp/TrialGPT.git
-```
-
-For each cohort, `dataset/<cohort>/` contains:
+The data is already in this repository, copied from [TrialGPT](https://github.com/ncbi-nlp/TrialGPT). For each cohort, `dataset/<cohort>/` contains:
 
 | File | What it holds |
 |---|---|
@@ -62,7 +58,96 @@ For each cohort, `dataset/<cohort>/` contains:
 
 In `retrieved_trials.json`, candidate trials are grouped under their label (`"0"`, `"1"`, `"2"`); merge and shuffle them before giving them to your system.
 
-The repository also contains the authors' full pipeline, written for GPT-4, which you can adapt as a starting point.
+The TrialGPT repository also contains the authors' full pipeline, written for GPT-4.
+
+## Running the experiments
+
+This repository contains everything needed: the three cohorts in `dataset/`, and TrialGPT's matching and ranking steps in `trialgpt/`, adapted to run on a local model.
+
+### Setup
+
+You need Python 3.12 and [Ollama](https://ollama.com).
+
+```bash
+# Windows (PowerShell)
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+
+# macOS / Linux
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+```bash
+pip install -r requirements.txt
+python -m nltk.downloader punkt_tab
+ollama pull qwen3.5:2b
+```
+
+`requirements.lock.txt` holds the exact versions we tested with. After setup, everything runs offline.
+
+### Run
+
+```bash
+# Quick check: 2 patients, 3 trials each
+python run_experiment.py --cohort sigir --patients 2 --trials 3
+
+# A full development cohort, with a model of your choice
+python run_experiment.py --cohort trec_2021 --model <ollama model>
+
+# A model on another local server (vLLM, llama.cpp, LM Studio), 8 pairs at a time
+python run_experiment.py --cohort trec_2021 --model <model> --base-url http://localhost:8000/v1 --workers 8
+```
+
+Each patient-trial pair takes up to three model calls: inclusion criteria, exclusion criteria, and the final scores. A full run is 3,141 pairs for `sigir` and 15,437 for `trec_2021`, so start with a subset. A 2B model without a GPU can need several minutes for one long trial. Run `ollama ps` to see whether your GPU is used.
+
+Results are saved in `results/<cohort>_<model>/`:
+
+| File | What it holds |
+|---|---|
+| `predictions.jsonl` | Every model answer: reasoning, evidence sentences and label per criterion, plus the final scores |
+| `rankings.json` | The ranked trials with their scores |
+| `metrics.json` | NDCG@10 and P@10, on average and per patient |
+
+You can stop a run at any time and continue it with the same command. If you change a prompt, give the new run its own `--name`, so that old and new answers don't mix. The script stops you if you forget.
+
+### Where to change what
+
+| File | What it does |
+|---|---|
+| `trialgpt/matching.py` | Prompt and labels for checking criteria |
+| `trialgpt/aggregation.py` | Prompt for the relevance and eligibility scores |
+| `trialgpt/scoring.py` | Combines everything into one score. Calls no model: edit it and run the same command again to re-score saved answers |
+| `trialgpt/evaluation.py` | NDCG@10 and P@10 |
+| `trialgpt/data.py` | Loads the cohorts; merges and shuffles the candidate trials |
+| `trialgpt/llm.py` | Calls the model |
+
+Run the tests with `python -m unittest discover tests`.
+
+### Final test
+
+`trec_2022` only runs with `--final-test`, so nobody uses it by accident. Run it once, with your finished system:
+
+```bash
+python run_experiment.py --cohort trec_2022 --model <model> --final-test
+```
+
+### Scoring choices
+
+- **NDCG@10** uses the labels 0, 1 and 2 as gains. The ideal ranking is the best order of the trials that were ranked.
+- **P@10** is reported twice, because "relevant" can be read two ways: label 2 only, or label 1 and 2.
+- Scores from a subset (`--patients`, `--trials`) are not comparable with a full run: ranking a few trials is easier than ranking hundreds.
+
+### Differences from the original TrialGPT
+
+The prompts and the scoring formula are unchanged. We changed the following:
+
+- It calls a local model instead of Azure OpenAI, and the server forces the answer into the right JSON format.
+- TrialGPT's parser skips a criterion written on the same line as the "inclusion criteria:" header. We keep it.
+- Relevance and eligibility scores outside the range the prompt asks for are cut to that range.
+- The retrieval step is left out, because the candidate trials are given.
+
+TrialGPT is by [Jin et al. (2024)](https://www.nature.com/articles/s41467-024-53081-z) and is in the public domain (see `trialgpt/LICENSE`). The cohorts come from [SIGIR 2016](https://data.csiro.au/collection/csiro:17152), [TREC 2021](https://www.trec-cds.org/2021.html) and [TREC 2022](https://www.trec-cds.org/2022.html).
 
 ## Evaluation
 

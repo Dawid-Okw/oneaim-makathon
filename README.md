@@ -92,6 +92,15 @@ Activate the environment again (the `source` line) whenever you open a new termi
 
 `requirements.lock.txt` holds the exact versions we tested with. After setup, everything runs offline.
 
+### Choosing a model
+
+```bash
+python run_experiment.py --model medgemma   # MedGemma 2 E4B
+python run_experiment.py --model qwen       # qwen3.5:2b
+```
+
+`--model` takes a short name or any Ollama tag, and works with `try_one.py` too. Set the default model and the short names in `models.toml`. Download MedGemma first with `ollama pull medgemma2:e4b-q4_K_M` (6.6 GB). Each model saves to its own results folder.
+
 ### Run
 
 ```bash
@@ -101,8 +110,14 @@ python try_one.py
 # Quick check: 2 patients, 3 trials each
 python run_experiment.py --cohort sigir --patients 2 --trials 3
 
+# One patient against all of their candidate trials
+python run_experiment.py --cohort sigir --patient sigir-20141
+
 # A full development cohort, with a model of your choice
 python run_experiment.py --cohort trec_2021 --model <ollama model>
+
+# MedGemma 2 E4B for this run only
+python run_experiment.py --cohort sigir --patients 2 --trials 3 --model medgemma
 
 # A model on another local server (vLLM, llama.cpp, LM Studio), 8 pairs at a time
 python run_experiment.py --cohort trec_2021 --model <model> --base-url http://localhost:8000/v1 --workers 8
@@ -118,18 +133,38 @@ Results are saved in `results/<cohort>_<model>/`:
 | `rankings.json` | The ranked trials with their scores |
 | `metrics.json` | NDCG@10 and P@10, on average and per patient |
 
-You can stop a run at any time and continue it with the same command. If you change a prompt, give the new run its own `--name`, so that old and new answers don't mix. The script stops you if you forget.
+You can stop a run at any time and continue it with the same command. The script stops you if a folder already holds answers from a different model or prompt, so they don't mix.
+
+### Trying new prompts
+
+Prompts live in `prompts/`, one file per version. `trialgpt.toml` holds the original prompts and is our baseline. To try a new version:
+
+```bash
+cp prompts/trialgpt.toml prompts/short.toml       # 1. copy, then edit the copy
+python try_one.py --prompt short --show-prompts   # 2. check it on one trial
+
+# 3. run both versions on the same patients
+python run_experiment.py --cohort trec_2021 --patients 10 --trials 20
+python run_experiment.py --cohort trec_2021 --patients 10 --trials 20 --prompt short
+
+# 4. compare, baseline first
+python compare_runs.py trec_2021_qwen3.5-2b trec_2021_qwen3.5-2b_short
+```
+
+Each version saves to its own results folder. Don't edit a version that already has results: make a new file, so that every result can be traced back to its prompt. `compare_runs.py` uses only the patients and trials that all runs share, and can also compare models.
 
 ### Where to change what
 
 | File | What it does |
 |---|---|
-| `trialgpt/matching.py` | Prompt and labels for checking criteria |
-| `trialgpt/aggregation.py` | Prompt for the relevance and eligibility scores |
+| `prompts/*.toml` | The prompts for all three model calls, one file per version |
+| `trialgpt/matching.py` | Splits the criteria, defines the labels, runs the inclusion and exclusion calls |
+| `trialgpt/aggregation.py` | Runs the call for the relevance and eligibility scores |
 | `trialgpt/scoring.py` | Combines everything into one score. Calls no model: edit it and run the same command again to re-score saved answers |
 | `trialgpt/evaluation.py` | NDCG@10 and P@10 |
 | `trialgpt/data.py` | Loads the cohorts; merges and shuffles the candidate trials |
 | `trialgpt/llm.py` | Calls the model |
+| `models.toml` | Default model, and short names for models |
 
 Run the tests with `python -m unittest discover tests`.
 

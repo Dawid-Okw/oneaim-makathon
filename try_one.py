@@ -14,6 +14,8 @@ from trialgpt.aggregation import aggregate, get_aggregation_prompt
 from trialgpt.data import DEV_COHORTS, load_cohort, load_labels
 from trialgpt.llm import LLM, ModelUnavailable
 from trialgpt.matching import get_matching_prompt, match, number_sentences, split_criteria
+from trialgpt.models import DEFAULT_MODEL, resolve
+from trialgpt.prompts import DEFAULT_PROMPT, PromptError, Prompts
 from trialgpt.scoring import aggregation_score, matching_score
 
 
@@ -30,12 +32,17 @@ def main():
     ap.add_argument("--cohort", choices=DEV_COHORTS, default="sigir")
     ap.add_argument("--patient", help="patient id (default: the first one)")
     ap.add_argument("--trial", help="trial id (default: the patient's trial with the shortest criteria)")
-    ap.add_argument("--model", default="qwen3.5:2b")
+    ap.add_argument("--model", default=DEFAULT_MODEL, help="short name or Ollama tag (default: %(default)s, set in models.toml)")
+    ap.add_argument("--prompt", default=DEFAULT_PROMPT, help="prompt version, a file in prompts/ (default: %(default)s)")
     ap.add_argument("--base-url")
     ap.add_argument("--num-ctx", type=int, default=8192)
     ap.add_argument("--show-prompts", action="store_true", help="also print what the model is sent")
     args = ap.parse_args()
     ensure_nltk_data()
+    try:
+        prompts = Prompts(args.prompt)
+    except PromptError as e:
+        sys.exit(str(e))
 
     patients = {p["patient_id"]: p for p in load_cohort(args.cohort)}
     pid = args.patient or min(patients)
@@ -56,7 +63,7 @@ def main():
     trial = trials[tid]
     note = number_sentences(patients[pid]["patient"])
 
-    llm = LLM(args.model, args.base_url, args.num_ctx)
+    llm = LLM(resolve(args.model), args.base_url, args.num_ctx)
     try:
         llm.check()
     except ModelUnavailable as e:
@@ -71,10 +78,10 @@ def main():
         for kind, items in criteria[tid].items():
             if items:
                 title(f"PROMPT: {kind} criteria")
-                print("\n\n".join(get_matching_prompt(trial, kind, items, note)))
+                print("\n\n".join(get_matching_prompt(prompts, trial, kind, items, note)))
 
     print("\nChecking the criteria...", flush=True)
-    matching = match(llm, note, trial)
+    matching = match(llm, prompts, note, trial)
     for kind, answers in matching.items():
         title(f"{kind.upper()} CRITERIA")
         for number, (reasoning, sentences, label) in answers.items():
@@ -85,10 +92,10 @@ def main():
 
     if args.show_prompts:
         title("PROMPT: final scores")
-        print("\n\n".join(get_aggregation_prompt(note, matching, trial)))
+        print("\n\n".join(get_aggregation_prompt(prompts, note, matching, trial)))
 
     print("\nScoring the trial...", flush=True)
-    scores = aggregate(llm, note, matching, trial)
+    scores = aggregate(llm, prompts, note, matching, trial)
     title("FINAL SCORE")
     print(f"Relevance R = {scores['relevance_score_R']}: {scores['relevance_explanation']}")
     print(f"Eligibility E = {scores['eligibility_score_E']}: {scores['eligibility_explanation']}")

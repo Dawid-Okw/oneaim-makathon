@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from trialgpt.data import DEV_COHORTS, load_cohort, load_labels
 from trialgpt.evaluation import evaluate_patient
 from trialgpt.matching import split_criteria
+from trialgpt.prompts import PROMPTS, Prompts
 from trialgpt.scoring import aggregation_score, matching_score
 
 
@@ -45,6 +46,13 @@ class TestPipeline(unittest.TestCase):
         self.assertAlmostEqual(m["NDCG@10"], expected)
         self.assertEqual(m["P@10 (label 2)"], 0.1)
         self.assertEqual(m["P@10 (label 1 or 2)"], 0.2)
+
+    def test_prompt_files(self):
+        trial = {"brief_title": "T", "diseases_list": ["D"], "drugs_list": [], "brief_summary": "S"}
+        for path in PROMPTS.glob("*.toml"):
+            prompts = Prompts(path.stem)  # raises if the file has a mistake
+            _, user = prompts.fill("inclusion", trial, patient="{{title}}", criteria="C")
+            self.assertIn("{{title}}", user)  # patient text is never treated as a placeholder
 
     def test_data(self):
         for cohort in DEV_COHORTS:

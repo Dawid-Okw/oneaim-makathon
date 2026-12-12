@@ -1,0 +1,7 @@
+# Model used when --model is not given: a short name from below, or any Ollama tag.
+default = "qwen"
+
+# Short name = Ollama tag
+[models]
+qwen = "qwen3.5:2b"
+medgemma = "medgemma2:e4b-q4_K_M"

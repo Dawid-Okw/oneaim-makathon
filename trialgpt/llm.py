@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 
 import ollama
 import openai
@@ -11,6 +12,9 @@ import openai
 # criterion; small models sometimes repeat themselves until the context is full,
 # and this stops such a call early instead of blocking a worker for minutes.
 MAX_ANSWER_TOKENS = 6000
+
+# Seconds one call may take on an OpenAI-compatible server before it fails.
+REQUEST_TIMEOUT = 15 * 60
 
 
 class ModelUnavailable(Exception):
@@ -29,7 +33,11 @@ class LLM:
             # Local servers ignore the key, but the client insists on one. A server
             # reachable over the internet (modal_vllm.py) checks VLLM_API_KEY.
             key = os.environ.get("VLLM_API_KEY", "local")
-            self.client = openai.OpenAI(base_url=base_url, api_key=key)
+            # No automatic retries: the client would also restart a call that ran out
+            # of time, again and again. _complete() retries only a loading server.
+            self.client = openai.OpenAI(
+                base_url=base_url, api_key=key, max_retries=0, timeout=REQUEST_TIMEOUT
+            )
         else:
             self.client = ollama.Client()
 
@@ -37,7 +45,7 @@ class LLM:
         """Fails early, with a useful message, if the model is not there."""
         try:
             if self.base_url:
-                self.client.models.list()
+                self._wait_for_server()
             else:
                 self.client.show(self.model)
         except ollama.ResponseError as e:
@@ -47,6 +55,39 @@ class LLM:
                 f"No model server at {self.base_url or 'the Ollama address'}. Is it running?"
             ) from e
 
+    def _wait_for_server(self, minutes: int = 20) -> None:
+        """A cloud server (modal_vllm.py, modal_llamacpp.py) can take minutes to start:
+        until the model is loaded it answers with an error or a non-JSON page."""
+        deadline = time.time() + minutes * 60
+        while True:
+            try:
+                self.client.models.list()
+                return
+            except openai.APIConnectionError:
+                raise
+            except Exception as e:  # 503 "Loading model", startup page, ...
+                if time.time() > deadline:
+                    raise ModelUnavailable(
+                        f"Server at {self.base_url} not ready after {minutes} min: {e}"
+                    ) from e
+                print("Waiting for the model server to start...", flush=True)
+                time.sleep(15)
+
+    def _complete(self, **request):
+        """A server copy that is still starting answers 503 or drops the connection:
+        wait and try again, for up to 10 minutes. Any other error fails the call."""
+        deadline = time.time() + 10 * 60
+        while True:
+            try:
+                return self.client.chat.completions.create(**request)
+            except (openai.InternalServerError, openai.APIConnectionError) as e:
+                if isinstance(e, openai.APITimeoutError) or time.time() > deadline:
+                    raise
+                status = getattr(e, "status_code", None)
+                if status not in (None, 502, 503, 504):
+                    raise
+                time.sleep(10)
+
     def json(self, system: str, user: str, schema: dict) -> dict:
         """One call at temperature 0. The server forces the answer to fit the schema."""
         messages = [
@@ -54,7 +95,7 @@ class LLM:
             {"role": "user", "content": user},
         ]
         if self.base_url:
-            choice = self.client.chat.completions.create(
+            choice = self._complete(
                 model=self.model,
                 messages=messages,
                 temperature=0,

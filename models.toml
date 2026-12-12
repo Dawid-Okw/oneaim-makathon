@@ -5,3 +5,5 @@ default = "qwen"
 [models]
 qwen = "qwen3.5:2b"
 medgemma = "medgemma2:e4b-q4_K_M"
+# MedGemma 2 26B-A4B at 4-bit, served on Modal by modal_llamacpp.py (needs --base-url)
+medgemma-26b = "medgemma-2-26b-a4b-q4"

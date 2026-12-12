@@ -3,14 +3,14 @@ OpenAI-compatible API. For models that only fit 24 GB at 4-bit, such as
 MedGemma 2 26B-A4B (17 GB at Q4). For full-precision models use modal_vllm.py.
 
 Development only: the final system must run without cloud services. The GPU is
-an L4 (24 GB), so whatever runs here also fits the challenge's 24 GB budget.
+an A10G (24 GB), so whatever runs here also fits the challenge's 24 GB budget.
 
     modal deploy modal_llamacpp.py
 
     python run_experiment.py --cohort sigir --model medgemma-2-26b-a4b-q4 \
-        --base-url https://<workspace>--trialgpt-llamacpp-serve.modal.run/v1 --workers 32
+        --base-url https://<workspace>--trialgpt-llamacpp-serve.modal.run/v1 --workers 128
 
---workers should be COPIES * PARALLEL (32): fewer leaves GPUs idle, more just waits.
+--workers should be COPIES * PARALLEL (128): fewer leaves GPUs idle, more just waits.
 The model is used under Google's Health AI Developer Foundations terms.
 """
 
@@ -21,9 +21,9 @@ import modal
 
 HF_MODEL = os.environ.get("HF_MODEL", "unsloth/medgemma-2-26B-A4B-it-GGUF:UD-Q4_K_XL")
 ALIAS = os.environ.get("ALIAS", "medgemma-2-26b-a4b-q4")
-GPU = "L4"  # 24 GB: keep it at or below the challenge's memory budget
-PARALLEL = 8  # requests one server works on at the same time
-COPIES = 4  # servers at most, each on its own 24 GB GPU; they share the cached model
+GPU = "A10G"  # 24 GB like the L4, but about twice its memory speed
+PARALLEL = 8  # requests one server works on at the same time (16 runs out of memory)
+COPIES = 16  # servers at most, each on its own 24 GB GPU; they share the cached model
 CTX_PER_REQUEST = 8192  # prompt + answer, per request
 PORT = 8000
 

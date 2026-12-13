@@ -15,6 +15,10 @@ The scores are then combined with the learned weights in trialgpt/ranker.py.
 Every step is saved in the Modal volume "trialgpt-lora". Running start again continues
 a stopped run: finished folds are skipped, and training goes on from the last checkpoint.
 
+--final trains the one LoRA of the final system instead: on all 75 patients, with the same
+settings, and on the 75 trials per patient that the embedding filter picks. It has no test
+patients left, so its quality is the one measured with the 5 folds.
+
 --smoke tests all of this for little money: one fold, about 400 pairs, and Gemma 4 26B, the
 openly licensed model with the same architecture.
 
@@ -34,9 +38,13 @@ if "MODAL_TASK_ID" not in os.environ:  # on this computer, not inside Modal
 import modal
 
 SMOKE = os.environ.get("LORA_SMOKE") == "1" or "--smoke" in sys.argv
+FINAL = os.environ.get("LORA_FINAL") == "1" or "--final" in sys.argv
 MODEL = "google/gemma-4-26B-A4B-it" if SMOKE else "google/medgemma-2-26B-A4B-it"
 APP = "trialgpt-lora-smoke" if SMOKE else "trialgpt-lora"
 RUN = "smoke2" if SMOKE else "trec_2021_medgemma-26b_lora_v1"
+if FINAL:
+    APP, RUN = APP + "-final", "smoke_final" if SMOKE else "trec_2021_medgemma-26b_lora_final"
+FILTER = "embeddings" if FINAL else "words"
 VOLUME = "trialgpt-lora"
 
 GPU = "A100-80GB"  # the weights take 52 GB in 16-bit
@@ -52,7 +60,7 @@ image = (
         "numpy", "scikit-learn==1.10.0", "nltk", "pillow", "torchvision",
     )
     .run_commands("python -m nltk.downloader -d /usr/local/share/nltk_data punkt_tab")
-    .env({"HF_HOME": "/data/hf", "LORA_SMOKE": "1" if SMOKE else "0", "USE_HUB_KERNELS": "NO", "TOKENIZERS_PARALLELISM": "false", "PYTORCH_ALLOC_CONF": "expandable_segments:True"})
+    .env({"HF_HOME": "/data/hf", "LORA_SMOKE": "1" if SMOKE else "0", "LORA_FINAL": "1" if FINAL else "0", "USE_HUB_KERNELS": "NO", "TOKENIZERS_PARALLELISM": "false", "PYTORCH_ALLOC_CONF": "expandable_segments:True"})
 )
 if modal.is_local():
     image = image.add_local_dir(ROOT / "trialgpt", "/repo/trialgpt", ignore=["**/__pycache__/**"])
@@ -60,6 +68,9 @@ if modal.is_local():
     # Only the development cohort is uploaded, never the final test.
     image = image.add_local_dir(ROOT / "dataset" / "trec_2021", "/repo/dataset/trec_2021")
     for file in ("benchmarks/trec_2021_medgemma-26b_v0/predictions.jsonl.gz", "results/trec_2021_medgemma-26b_conditions.json"):
+        image = image.add_local_file(ROOT / file, f"/repo/{file}")
+    if FINAL:
+        file = "prefilter/cache/trec_2021_short.npz"
         image = image.add_local_file(ROOT / file, f"/repo/{file}")
 
 volume = modal.Volume.from_name(VOLUME, create_if_missing=True)
@@ -125,6 +136,7 @@ def build_prompts(d) -> list:
 
 @app.function(gpu=GPU, timeout=6 * 60 * 60, memory=32 * 1024, retries=modal.Retries(max_retries=2, initial_delay=30.0))
 def run_fold(fold: int) -> dict:
+    """With --final, fold is FOLDS: no patient is in it, so all of them are for training."""
     sys.path.insert(0, "/repo")
     os.environ["HF_HUB_OFFLINE"] = "1"  # the weights are in the volume; needs no token
     import math
@@ -136,14 +148,14 @@ def run_fold(fold: int) -> dict:
 
     from trialgpt.ranker import Dataset
 
-    name, folder = f"fold{fold}", out_folder()
+    name, folder = "final" if FINAL else f"fold{fold}", out_folder()
     volume.reload()
-    if (folder / f"{name}_lora.json").exists():
+    if (folder / (f"{name}_losses.json" if FINAL else f"{name}_lora.json")).exists():
         log(name, "already finished")
         return {"fold": fold}
 
     started = time.time()
-    d = Dataset()
+    d = Dataset(FILTER)
     prompts = build_prompts(d)
     train = [i for i, x in enumerate(d.pairs) if x["fold"] != fold]
     test = [i for i, x in enumerate(d.pairs) if x["fold"] == fold]
@@ -152,7 +164,7 @@ def run_fold(fold: int) -> dict:
     if SMOKE:  # the longest prompts too: they decide whether the memory is enough
         size = lambda i: -len(prompts[i][1])
         train = sorted(train, key=size)[: BATCH] + train[: 50 * BATCH]
-        test = random.Random(0).sample(test, 200)
+        test = random.Random(0).sample(test, min(200, len(test)))
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL)
     digits = [tokenizer.encode(c, add_special_tokens=False) for c in "012"]
@@ -177,7 +189,7 @@ def run_fold(fold: int) -> dict:
 
     def score(kind):
         path = folder / f"{name}_{kind}.json"
-        if path.exists():
+        if path.exists() or not test:
             return
         t, rows, on_digits = time.time(), [], 0.0
         model.eval()
@@ -268,8 +280,16 @@ def orchestrate() -> str:
     save_json(folder / "config.json", {
         "model": MODEL, "rank": RANK, "learning_rate": LEARNING_RATE, "batch": BATCH, "epochs": 1,
         "prompt": Path("/repo/prompts/lora_score.toml").read_text(encoding="utf-8"),
+        "filter": FILTER, "trained_on": "all patients" if FINAL else "4 of 5 folds",
     })
-    d = Dataset()
+    if FINAL:
+        log("main", "downloading the model")
+        download.remote()
+        log("main", "model downloaded, training on all patients")
+        run_fold.remote(FOLDS)
+        log("main", "ALL DONE")
+        return "final adapter saved"
+    d = Dataset(FILTER)
 
     def write_report(lora=None, untrained=None):
         result = report(d, lora, untrained)
@@ -313,10 +333,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["start", "status", "fetch"])
     ap.add_argument("--smoke", action="store_true", help="short, cheap test with Gemma 4 26B")
-    ap.parse_args()
-    env = os.environ | {"LORA_SMOKE": "1" if SMOKE else "0", "PYTHONUTF8": "1"}
+    ap.add_argument("--final", action="store_true", help="one LoRA on all patients, for the final system")
+    command = ap.parse_args().command
+    env = os.environ | {"LORA_SMOKE": "1" if SMOKE else "0", "LORA_FINAL": "1" if FINAL else "0", "PYTHONUTF8": "1"}
     cli = [sys.executable, "-m", "modal"]
-    command = sys.argv[1] if sys.argv[1] in ("start", "status", "fetch") else sys.argv[2]
     job = ROOT / "results" / f"{RUN}_job.json"
 
     if command == "start":
@@ -333,7 +353,7 @@ def main():
     else:
         target = ROOT / "results"
         subprocess.run([*cli, "volume", "get", "--force", VOLUME, f"runs/{RUN}", str(target)], env=env, check=True)
-        print((target / RUN / "summary.md").read_text(encoding="utf-8"))
+        print(f"Saved in {target / RUN}" if FINAL else (target / RUN / "summary.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ from trialgpt.data import DEV_COHORTS, load_cohort
 from trialgpt.llm import LLM, ModelUnavailable
 from trialgpt.models import DEFAULT_MODEL, resolve
 from trialgpt.patient_profile import create_profile
+from trialgpt.prefilter import MAX_CONDITIONS
 
 
 def main():
@@ -24,9 +25,12 @@ def main():
     ap.add_argument("--cohort", choices=DEV_COHORTS, default="trec_2021")
     ap.add_argument("--patient", help="patient id (default: the first one)")
     ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--max-conditions", type=int, default=MAX_CONDITIONS, metavar="N", help="how many other conditions the model may list per patient, besides the main one and its synonyms (default: %(default)s)")
     ap.add_argument("--base-url")
     ap.add_argument("--num-ctx", type=int, default=8192)
     args = ap.parse_args()
+    if args.max_conditions < 1:
+        ap.error("--max-conditions must be at least 1")
     if args.note:
         note = args.note.read_text(encoding="utf-8")
     else:
@@ -40,7 +44,7 @@ def main():
         llm.check()
     except ModelUnavailable as e:
         sys.exit(str(e))
-    print(json.dumps({"note": note, **create_profile(llm, note)}, indent=2, ensure_ascii=False))
+    print(json.dumps({"note": note, **create_profile(llm, note, args.max_conditions)}, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

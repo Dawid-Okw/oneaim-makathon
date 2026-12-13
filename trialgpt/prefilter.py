@@ -11,26 +11,46 @@ import re
 from collections import Counter
 
 SYSTEM = "You read a patient note and extract a short profile used to search for clinical trials. main_condition is the single disease or most likely diagnosis the patient needs a trial for, in 1 to 4 words. If no diagnosis is stated, infer the most likely one. synonyms are other common names for exactly that condition. other_conditions are the patient's further diagnoses. Answer in JSON."
-SCHEMA = {
-    "type": "object",
-    "properties": {
-        "main_condition": {"type": "string"},
-        "synonyms": {"type": "array", "items": {"type": "string"}, "maxItems": 5},
-        "other_conditions": {"type": "array", "items": {"type": "string"}, "maxItems": 6},
-    },
-    "required": ["main_condition", "synonyms", "other_conditions"],
-    "additionalProperties": False,
-}
+# Without a limit, the model sometimes never ends an entry. Real names are far shorter.
+MAX_NAME = 80
+NAME = {"type": "string", "maxLength": MAX_NAME}
+# At a limit of 6, the model squeezed the rest of a long history into the last entry.
+MAX_CONDITIONS = 20
 
 
-def extract_conditions(llm, note: str) -> dict:
-    """{"main_condition", "synonyms", "other_conditions"}"""
-    return llm.json(SYSTEM, note, SCHEMA)
+def schema(max_conditions: int = MAX_CONDITIONS) -> dict:
+    """max_conditions: how many other_conditions, besides main_condition and synonyms"""
+    return {
+        "type": "object",
+        "properties": {
+            "main_condition": NAME,
+            "synonyms": {"type": "array", "items": NAME, "maxItems": 5},
+            "other_conditions": {"type": "array", "items": NAME, "maxItems": max_conditions},
+        },
+        "required": ["main_condition", "synonyms", "other_conditions"],
+        "additionalProperties": False,
+    }
 
 
-def list_conditions(llm, note: str) -> list:
+def extract_conditions(llm, note: str, max_conditions: int = MAX_CONDITIONS) -> dict:
+    """{"main_condition", "synonyms", "other_conditions"}. Tries twice, then raises
+    ValueError. The second try is less strict: at temperature 0 it would repeat itself."""
+    try:
+        return check_names(llm.json(SYSTEM, note, schema(max_conditions)))
+    except ValueError:  # also: cut off, or no valid JSON
+        return check_names(llm.json(SYSTEM, note, schema(max_conditions), temperature=0.5))
+
+
+def check_names(answer: dict) -> dict:
+    names = [answer["main_condition"], *answer["synonyms"], *answer["other_conditions"]]
+    if any(len(n) >= MAX_NAME for n in names):
+        raise ValueError("a condition reached the length limit, so it is probably cut off")
+    return answer
+
+
+def list_conditions(llm, note: str, max_conditions: int = MAX_CONDITIONS) -> list:
     """The patient's conditions, most important first."""
-    a = extract_conditions(llm, note)
+    a = extract_conditions(llm, note, max_conditions)
     return list(dict.fromkeys([a["main_condition"], *a["synonyms"], *a["other_conditions"]]))
 
 

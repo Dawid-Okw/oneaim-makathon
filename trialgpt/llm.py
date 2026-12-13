@@ -88,8 +88,8 @@ class LLM:
                     raise
                 time.sleep(10)
 
-    def json(self, system: str, user: str, schema: dict) -> dict:
-        """One call at temperature 0. The server forces the answer to fit the schema."""
+    def json(self, system: str, user: str, schema: dict, temperature: float = 0) -> dict:
+        """One call. The server forces the answer to fit the schema."""
         messages = [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
@@ -98,7 +98,7 @@ class LLM:
             choice = self._complete(
                 model=self.model,
                 messages=messages,
-                temperature=0,
+                temperature=temperature,
                 max_tokens=MAX_ANSWER_TOKENS,
                 response_format={
                     "type": "json_schema",
@@ -117,7 +117,7 @@ class LLM:
                 think=False,
                 format=schema,
                 options={
-                    "temperature": 0,
+                    "temperature": temperature,
                     "num_ctx": self.num_ctx,
                     "num_predict": MAX_ANSWER_TOKENS,
                 },

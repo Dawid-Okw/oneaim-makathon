@@ -23,7 +23,7 @@ from trialgpt.data import DEV_COHORTS, TEST_COHORT, load_cohort, load_labels
 from trialgpt.evaluation import evaluate_patient, mean_metrics
 from trialgpt.llm import LLM, ModelUnavailable
 from trialgpt.models import DEFAULT_MODEL, resolve
-from trialgpt.prefilter import EmbeddingPrefilter, MissingVectors, Prefilter, list_conditions
+from trialgpt.prefilter import MAX_CONDITIONS, EmbeddingPrefilter, MissingVectors, Prefilter, list_conditions
 from trialgpt.prompts import DEFAULT_PROMPT, PromptError, Prompts
 from trialgpt.scoring import trial_score
 
@@ -44,6 +44,7 @@ def parse_args():
     ap.add_argument("--trials", type=int, help="use a random subset of trials per patient")
     ap.add_argument("--prefilter", type=int, metavar="N", help="check only each patient's N most promising trials; the others are ranked below them")
     ap.add_argument("--filter", choices=FILTERS, help=f"how --prefilter compares patient and trial (default: {FILTERS[0]}, which needs prefilter/embed_short.py first)")
+    ap.add_argument("--max-conditions", type=int, metavar="N", help=f"with --prefilter: how many other conditions the model may list per patient, besides the main one and its synonyms (default: {MAX_CONDITIONS})")
     ap.add_argument("--chunk", type=int, metavar="N", help="trials with more than N inclusion or exclusion criteria: answer N per call, each tied to its own text (see trialgpt/chunked.py)")
     ap.add_argument("--seed", type=int, default=0, help="picks the subsets")
     ap.add_argument("--workers", type=int, default=1, help="patient-trial pairs to run in parallel")
@@ -59,12 +60,14 @@ def parse_args():
             f"{TEST_COHORT} is the final test. Run it once, with your finished system, "
             "by adding --final-test."
         )
-    for option in ("patients", "trials", "workers", "prefilter", "chunk"):
+    for option in ("patients", "trials", "workers", "prefilter", "max_conditions", "chunk"):
         value = getattr(args, option)
         if value is not None and value < 1:
-            ap.error(f"--{option} must be at least 1")
+            ap.error(f"--{option.replace('_', '-')} must be at least 1")
     if args.filter and not args.prefilter:
         ap.error("--filter needs --prefilter")
+    if args.max_conditions and not args.prefilter:
+        ap.error("--max-conditions needs --prefilter")
     if args.prefilter:
         args.filter = args.filter or FILTERS[0]
     return args
@@ -154,10 +157,13 @@ def prefilter(args, patients: list, path: Path) -> dict:
     """{patient_id: all their trials, most promising first}"""
     conditions = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     todo = [p for p in patients if p["patient_id"] not in conditions]
+    limit = getattr(args, "max_conditions", None)  # modal_experiment.py has no such option
+    if limit and len(todo) < len(patients):
+        print(f"--max-conditions has no effect on {len(patients) - len(todo)} patients: their conditions are already in {path}")
     if todo:
         llm = connect(args)
         with ThreadPoolExecutor(args.workers) as pool:
-            jobs = {pool.submit(list_conditions, llm, p["patient"]): p["patient_id"] for p in todo}
+            jobs = {pool.submit(list_conditions, llm, p["patient"], limit or MAX_CONDITIONS): p["patient_id"] for p in todo}
             for job in tqdm(as_completed(jobs), total=len(jobs), unit="patient"):
                 try:
                     conditions[jobs[job]] = job.result()

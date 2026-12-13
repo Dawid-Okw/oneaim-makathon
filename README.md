@@ -161,7 +161,7 @@ python run_experiment.py --cohort trec_2021 --patients 10 --prefilter 50
 
 `--prefilter N` runs the full check only on each patient's N most promising trials. The others are ranked below them, so every trial keeps a place. It works in three steps:
 
-1. The model lists the patient's conditions, with one short call per patient. They are saved in `conditions.json`.
+1. The model lists the patient's conditions, with one short call per patient. They are saved in `conditions.json`. `--max-conditions N` sets how many other conditions it may list besides the main one and its synonyms (default: 20). A run that already has its conditions keeps them.
 2. Trials for another age group or sex go to the end, using text patterns.
 3. The rest is sorted by meaning: each condition of the patient is compared with the trial's title and each target disease, using MedCPT vectors. So "heart attack" also finds "myocardial infarction".
 
@@ -184,7 +184,7 @@ python extract_profile.py --cohort trec_2021 --patient trec-202162 --model medge
 python extract_profile.py --note note.txt --model medgemma
 ```
 
-Prints what the UI shows, as JSON. It takes two model calls per patient. The first is the filter's own call, unchanged, and decides the conditions. The second only explains them and adds age, sex and symptoms, so its prompt can be changed without changing the conditions the filter uses. It also fills in age or sex where the text patterns find none (the sex of 2 of the 133 development patients):
+Prints what the UI shows, as JSON. `--max-conditions N` works here too. It takes two model calls per patient. The first is the filter's own call, unchanged, and decides the conditions. The second only explains them and adds age, sex, symptoms and family history, so its prompt can be changed without changing the conditions the filter uses. It also fills in age or sex where the text patterns find none (the sex of 2 of the 133 development patients):
 
 | Field | What it holds |
 |---|---|
@@ -192,7 +192,8 @@ Prints what the UI shows, as JSON. It takes two model calls per patient. The fir
 | `age`, `sex` | `value` (age in years, so 0.5 is 6 months; sex is `"F"`, `"M"` or `null`), `evidence`, `needs_review` |
 | `conditions` | `name`, `role` (`main` or `other`), `synonyms` (main condition only), `basis` (`stated`, `inferred`, `unsupported` or `null`), `named_as` (the words that name it in the note, such as `HTN`, or `null`), `reasoning`, `evidence`, `needs_review` |
 | `symptoms` | `name`, `evidence`, `needs_review`. Only for display: the filter does not use them |
-| `error` | `null`, or why the second call failed. The conditions are then there without explanations |
+| `family_history` | `name`, `relative` (such as `mother`), `evidence`, `needs_review`. Only for display as well |
+| `error` | `null`, or why something is missing. If the first call fails twice, `conditions` is empty and the doctor can fill it in. If the second call fails, the conditions are there without explanations |
 
 `evidence` is a list of `{"text", "start", "end"}`, where `note[start:end]` is the text to highlight (JavaScript: `[...note].slice(start, end).join("")`). Quotes that are not in the note are removed. `needs_review` marks what the doctor should look at first: conditions the note does not name, symptoms without evidence, or an age or sex the text patterns and the model disagree on.
 

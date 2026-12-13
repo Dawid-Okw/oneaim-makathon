@@ -1,9 +1,10 @@
 """The patient profile a doctor checks before the trials are filtered: age, sex,
-conditions and symptoms, each with the text of the note that supports it.
+conditions, symptoms and family history, each with the text of the note that supports it.
 
 Two calls per patient:
   1. extract: the filter's own call (prefilter.py), unchanged. It decides the conditions.
-  2. explain: adds evidence and reasoning to those conditions, and age, sex and symptoms.
+  2. explain: adds evidence and reasoning to those conditions, and age, sex, symptoms and
+     family history.
 So nothing written for the doctor can change the conditions the filter searches for. The
 second call only fills in age or sex where the text patterns of the filter find none.
 
@@ -13,7 +14,7 @@ second call only fills in age or sex where the text patterns of the filter find 
 
 import re
 
-from trialgpt.prefilter import extract_conditions, find_age, patient_sex
+from trialgpt.prefilter import MAX_CONDITIONS, extract_conditions, find_age, patient_sex
 
 SYSTEM = """You help a doctor check what was extracted from a patient note. You get the note and a numbered list of conditions. The doctor compares every entry with the note, so each one needs its exact source. Use only the note. Every evidence is a short passage of at most 20 words, copied word for word.
 
@@ -26,6 +27,7 @@ conditions: one entry for every number in the list.
 sex: with the passage that shows it. "unknown" if the note does not show it.
 age_years: the age in years, or null if the note does not say.
 symptoms: the complaints and abnormal signs this patient has, most important first, each with its passage. Each entry is something wrong with the patient. Leave out what the note denies or calls normal, what relatives have, and the conditions from the list.
+family_history: every illness the note reports for a blood relative of the patient, with the relative, for example "mother", and the passage. Leave the list empty if the note reports none.
 
 Answer in JSON."""
 
@@ -50,6 +52,7 @@ def schema(n_conditions: int) -> dict:
         sex=record(evidence=text, value={"type": "string", "enum": [*SEX, "unknown"]}),
         age_years={"type": ["number", "null"]},
         symptoms={"type": "array", "items": record(name=text, evidence=text), "maxItems": 12},
+        family_history={"type": "array", "items": record(name=text, relative=text, evidence=text), "maxItems": 8},
     )
 
 
@@ -67,21 +70,29 @@ def locate(note: str, quotes: list) -> list:
     return found
 
 
-def create_profile(llm, note: str) -> dict:
-    return explain(llm, note, extract_conditions(llm, note))
+def create_profile(llm, note: str, max_conditions: int = MAX_CONDITIONS) -> dict:
+    """Always returns a profile, unless the server is down. If the first call gives no
+    usable answer, the profile has no conditions and "error" says why."""
+    try:
+        extracted = extract_conditions(llm, note, max_conditions)
+    except ValueError as e:
+        nothing = {"main_condition": "", "synonyms": [], "other_conditions": []}
+        profile = explain(llm, note, nothing)
+        return profile | {"error": f"No conditions: {e}"}
+    return explain(llm, note, extracted)
 
 
 def explain(llm, note: str, extracted: dict) -> dict:
     """extracted: the answer of extract_conditions(). If this call fails, the profile
     still has all conditions, unexplained and marked for review."""
-    names = list(dict.fromkeys([extracted["main_condition"], *extracted["other_conditions"]]))
+    names = [n for n in dict.fromkeys([extracted["main_condition"], *extracted["other_conditions"]]) if n]
     listed = "\n".join(f"{i}. {name}" for i, name in enumerate(names))
     error = None
     try:
         answer = llm.json(SYSTEM, f"Patient note:\n{note}\n\nConditions:\n{listed}", schema(len(names)))
     except Exception as e:
         error = f"{type(e).__name__}: {e}"
-        answer = {"conditions": {}, "sex": {"evidence": "", "value": "unknown"}, "age_years": None, "symptoms": []}
+        answer = {"conditions": {}, "sex": {"evidence": "", "value": "unknown"}, "age_years": None, "symptoms": [], "family_history": []}
 
     conditions = []
     for i, name in enumerate(names):
@@ -127,7 +138,11 @@ def explain(llm, note: str, extracted: dict) -> dict:
             {"name": s["name"], "evidence": evidence, "needs_review": not evidence}
             for s in answer["symptoms"] for evidence in [locate(note, [s["evidence"]])]
         ],
-        "error": error,  # why the explanations are missing, or None
+        "family_history": [
+            {"name": h["name"], "relative": h["relative"], "evidence": evidence, "needs_review": not evidence}
+            for h in answer["family_history"] for evidence in [locate(note, [h["evidence"]])]
+        ],
+        "error": error,  # why conditions or explanations are missing, or None
     }
 
 

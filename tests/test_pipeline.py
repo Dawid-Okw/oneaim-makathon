@@ -12,7 +12,7 @@ from trialgpt.data import DEV_COHORTS, load_cohort, load_labels
 from trialgpt.evaluation import evaluate_patient
 from trialgpt.matching import split_criteria
 from trialgpt.patient_profile import create_profile, explain, filter_input, locate
-from trialgpt.prefilter import SCHEMA, SYSTEM, EmbeddingPrefilter, MissingVectors, Prefilter, age_ranges, demographics_mismatch, list_conditions, patient_age, patient_sex, ranks
+from trialgpt.prefilter import SYSTEM, EmbeddingPrefilter, MissingVectors, Prefilter, age_ranges, demographics_mismatch, list_conditions, patient_age, patient_sex, ranks, schema
 from trialgpt.prompts import PROMPTS, Prompts
 from trialgpt.recheck import reorder
 from trialgpt.scoring import aggregation_score, matching_score
@@ -114,18 +114,22 @@ class TestPipeline(unittest.TestCase):
                     },
                     "sex": {"evidence": "46 yo M", "value": "male"}, "age_years": 46,
                     "symptoms": [{"name": "Dizziness", "evidence": "dizziness"}],
+                    "family_history": [{"name": "Gout", "relative": "father", "evidence": "gout in his father"}],
                 }
 
         model = Model()
         profile = create_profile(model, note)
-        self.assertEqual(model.first, (SYSTEM, note, SCHEMA))  # the filter's own call
+        self.assertEqual(model.first, (SYSTEM, note, schema()))  # the filter's own call
+        self.assertEqual(model.first[2]["properties"]["other_conditions"]["maxItems"], 20)
+        list_conditions(model, note, 3)
+        self.assertEqual(model.first[2]["properties"]["other_conditions"]["maxItems"], 3)
         main, asthma, vertigo = profile["conditions"]
         self.assertEqual(main["evidence"][0]["text"], "LDL of 545\nmg/dL")
         self.assertTrue(main["needs_review"])
         self.assertEqual((asthma["evidence"], asthma["needs_review"]), ([], True))  # invented quote
         self.assertEqual((vertigo["basis"], vertigo["named_as"]), ("inferred", None))  # the quote does not name it
         stated = {"conditions": {"0": {"evidence": ["46 yo M with LDL"], "reasoning": "", "named_as": "ldl", "basis": "stated"}}}
-        stated |= {"sex": {"evidence": "", "value": "unknown"}, "age_years": None, "symptoms": []}
+        stated |= {"sex": {"evidence": "", "value": "unknown"}, "age_years": None, "symptoms": [], "family_history": []}
         one = type("One", (), {"json": lambda *a: stated})()
         found = explain(one, note, {"main_condition": "High LDL", "synonyms": [], "other_conditions": []})["conditions"][0]
         self.assertEqual((found["named_as"], found["needs_review"]), ("LDL", False))
@@ -134,7 +138,8 @@ class TestPipeline(unittest.TestCase):
             for e in item["evidence"]:
                 self.assertEqual(note[e["start"] : e["end"]], e["text"])
         wanted = {"conditions": list_conditions(model, note), "age": 46, "sex": "M"}
-        self.assertEqual(filter_input(profile), wanted)
+        self.assertEqual(filter_input(profile), wanted)  # without family history
+        self.assertTrue(profile["family_history"][0]["needs_review"])  # invented quote
         older = create_profile(model, "A 46-year-old man. " + note)
         self.assertEqual(older["age"]["evidence"][0]["text"], "46-year-old")
         model.explains = False  # the conditions survive a failed explanation
@@ -143,6 +148,27 @@ class TestPipeline(unittest.TestCase):
         self.assertTrue(all(c["needs_review"] for c in failed["conditions"]))
         self.assertEqual(filter_input(failed)["conditions"], wanted["conditions"])
         self.assertEqual(locate("CHF", ["HF", "..."]), [])
+
+    def test_endless_condition(self):
+        class Model:
+            def __init__(self, *names):
+                self.names, self.temperatures = list(names), []
+
+            def json(self, system, user, schema, temperature=0):
+                if "main_condition" in schema["properties"]:
+                    self.temperatures.append(temperature)
+                    return {"main_condition": self.names.pop(0), "synonyms": [], "other_conditions": []}
+                return {"conditions": {k: {"evidence": [], "reasoning": "", "named_as": "", "basis": "inferred"} for k in schema["properties"]["conditions"]["properties"]},
+                        "sex": {"evidence": "", "value": "unknown"}, "age_years": None, "symptoms": [], "family_history": []}
+
+        note = "A 46-year-old man with asthma"
+        model = Model("a" * 80, "Asthma")
+        self.assertEqual(filter_input(create_profile(model, note))["conditions"], ["Asthma"])
+        self.assertEqual(model.temperatures, [0, 0.5])
+        profile = create_profile(Model("a" * 80, "b" * 80), note)
+        self.assertEqual((profile["conditions"], profile["age"]["value"]), ([], 46))
+        self.assertIn("length limit", profile["error"])
+        self.assertEqual(filter_input(profile)["conditions"], [])
 
     def test_prefilter_uses_corrected_age_and_sex(self):
         trial = {"brief_title": "Asthma", "diseases_list": ["Asthma"], "inclusion_criteria": "Aged 6 to 12 years"}

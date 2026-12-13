@@ -4,6 +4,8 @@ with MedGemma 2 26B-A4B on Modal, and saves them in results/profiles_medgemma-26
 
     modal run modal_profiles.py              # 3 GPUs
     modal run modal_profiles.py --gpus 1
+    modal run modal_profiles.py --name test  # save in results/test.json instead
+    modal run modal_profiles.py --max-conditions 10  # at most 10 other conditions per patient
     modal run modal_profiles.py --explain-only   # keep the conditions, repeat the second call
 
 Keep the computer on: the run ends with this command. Running it again only does the missing
@@ -42,7 +44,7 @@ app = modal.App("trialgpt-profiles")
 
 
 @app.function(image=image, gpu="A10G", max_containers=4, volumes={"/cache": weights}, timeout=60 * 60, scaledown_window=2)
-def work(patients: list) -> dict:
+def work(patients: list, max_conditions: int) -> dict:
     """patients: [(cohort, patient_id, note, the saved answer of the first call or None)]"""
     from concurrent.futures import ThreadPoolExecutor
 
@@ -79,7 +81,7 @@ def work(patients: list) -> dict:
                 return out | {"failed": "out of time"}
             try:
                 t0 = time.time()
-                out["extracted"] = extracted or extract_conditions(llm, note)
+                out["extracted"] = extracted or extract_conditions(llm, note, max_conditions)
                 t1 = time.time()
                 out["profile"] = explain(llm, note, out["extracted"])
                 out["seconds"] = [round(t1 - t0, 1), round(time.time() - t1, 1)]
@@ -95,10 +97,10 @@ def work(patients: list) -> dict:
 
 
 @app.local_entrypoint()
-def main(gpus: int = 3, explain_only: bool = False):
+def main(gpus: int = 3, explain_only: bool = False, name: str = "profiles_medgemma-26b", max_conditions: int = 20):
     from trialgpt.data import DEV_COHORTS, load_cohort
 
-    path = ROOT / "results" / "profiles_medgemma-26b.json"
+    path = ROOT / "results" / f"{name}.json"
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     results = {r["patient_id"]: r for r in saved if "failed" not in r}
     todo = []
@@ -110,7 +112,7 @@ def main(gpus: int = 3, explain_only: bool = False):
     todo.sort(key=lambda p: -len(p[2]))  # long notes first and spread out, so all GPUs end together
     if not todo:
         return print("Nothing left to do.")
-    for part in work.map([todo[i::gpus] for i in range(min(gpus, len(todo)))], order_outputs=False, return_exceptions=True):
+    for part in work.map([todo[i::gpus] for i in range(min(gpus, len(todo)))], kwargs={"max_conditions": max_conditions}, order_outputs=False, return_exceptions=True):
         if isinstance(part, Exception):
             print(f"One GPU failed: {type(part).__name__}: {part}")
             continue

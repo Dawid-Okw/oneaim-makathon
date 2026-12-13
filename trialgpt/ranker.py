@@ -18,13 +18,14 @@ from sklearn.preprocessing import StandardScaler
 
 from trialgpt.data import load_cohort, load_labels
 from trialgpt.evaluation import evaluate_patient, mean_metrics
-from trialgpt.prefilter import Prefilter
+from trialgpt.prefilter import EmbeddingPrefilter, Prefilter
 from trialgpt.scoring import trial_score
 
 ROOT = Path(__file__).resolve().parent.parent
 COHORT = "trec_2021"
 ANSWERS = ROOT / "benchmarks" / "trec_2021_medgemma-26b_v0" / "predictions.jsonl.gz"
 CONDITIONS = ROOT / "results" / "trec_2021_medgemma-26b_conditions.json"
+VECTORS = ROOT / "prefilter" / "cache" / "trec_2021_short.npz"  # from prefilter/embed_short.py
 TOP = 75
 FOLDS = 5
 
@@ -67,15 +68,19 @@ def features(answer: dict, place: int) -> dict:
 
 class Dataset:
     """patients: the cohort. order: every trial id, best first by the filter.
-    pairs: the TOP trials per patient that have an answer, one dict each."""
+    pairs: the TOP trials per patient that have an answer, one dict each.
+    filter: "words" (all results so far) or "embeddings" (the final system)."""
 
-    def __init__(self):
+    def __init__(self, filter: str = "words"):
         self.patients = load_cohort(COHORT)
         self.labels = load_labels(COHORT)
         self.answers = load_answers()
         self.folds = assign_folds([p["patient_id"] for p in self.patients])
         conditions = json.loads(CONDITIONS.read_text(encoding="utf-8"))
-        sorter = Prefilter(self.patients)
+        if filter == "embeddings":
+            sorter = EmbeddingPrefilter(self.patients, EmbeddingPrefilter.load_vectors(VECTORS))
+        else:
+            sorter = Prefilter(self.patients)
         self.order, self.pairs = {}, []
         for p in self.patients:
             pid = p["patient_id"]

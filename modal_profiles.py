@@ -4,6 +4,7 @@ with MedGemma 2 26B-A4B on Modal, and saves them in results/profiles_medgemma-26
 
     modal run modal_profiles.py              # 3 GPUs
     modal run modal_profiles.py --gpus 1
+    modal run modal_profiles.py --explain-only   # keep the conditions, repeat the second call
 
 Keep the computer on: the run ends with this command. Running it again only does the missing
 patients. A GPU starts no new patient after 40 minutes and returns what it has, so a hanging
@@ -42,7 +43,7 @@ app = modal.App("trialgpt-profiles")
 
 @app.function(image=image, gpu="A10G", max_containers=4, volumes={"/cache": weights}, timeout=60 * 60, scaledown_window=2)
 def work(patients: list) -> dict:
-    """patients: [(cohort, patient_id, note)]"""
+    """patients: [(cohort, patient_id, note, the saved answer of the first call or None)]"""
     from concurrent.futures import ThreadPoolExecutor
 
     from trialgpt.llm import LLM
@@ -72,13 +73,13 @@ def work(patients: list) -> dict:
         llm = LLM(MODEL, f"{URL}/v1")
 
         def one(patient):
-            cohort, pid, note = patient
+            cohort, pid, note, extracted = patient
             out = {"cohort": cohort, "patient_id": pid}
             if time.time() - began > NO_NEW_PATIENTS_AFTER:
                 return out | {"failed": "out of time"}
             try:
                 t0 = time.time()
-                out["extracted"] = extract_conditions(llm, note)
+                out["extracted"] = extracted or extract_conditions(llm, note)
                 t1 = time.time()
                 out["profile"] = explain(llm, note, out["extracted"])
                 out["seconds"] = [round(t1 - t0, 1), round(time.time() - t1, 1)]
@@ -94,23 +95,31 @@ def work(patients: list) -> dict:
 
 
 @app.local_entrypoint()
-def main(gpus: int = 3):
+def main(gpus: int = 3, explain_only: bool = False):
     from trialgpt.data import DEV_COHORTS, load_cohort
 
-    todo = [(c, p["patient_id"], p["patient"]) for c in DEV_COHORTS for p in load_cohort(c)]
-    todo.sort(key=lambda p: -len(p[2]))  # long notes first and spread out, so all GPUs end together
     path = ROOT / "results" / "profiles_medgemma-26b.json"
-    results = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    results = [r for r in results if "failed" not in r and not r["profile"]["error"]]
-    done = {r["patient_id"] for r in results}
-    total, todo = len(todo), [p for p in todo if p[1] not in done]
+    saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    results = {r["patient_id"]: r for r in saved if "failed" not in r}
+    todo = []
+    for c in DEV_COHORTS:
+        for p in load_cohort(c):
+            old = results.get(p["patient_id"])
+            if explain_only or not old or old["profile"]["error"]:
+                todo.append((c, p["patient_id"], p["patient"], old and old["extracted"]))
+    todo.sort(key=lambda p: -len(p[2]))  # long notes first and spread out, so all GPUs end together
     if not todo:
         return print("Nothing left to do.")
     for part in work.map([todo[i::gpus] for i in range(min(gpus, len(todo)))], order_outputs=False, return_exceptions=True):
         if isinstance(part, Exception):
             print(f"One GPU failed: {type(part).__name__}: {part}")
             continue
-        results += part["results"]
+        for r in part["results"]:
+            if "failed" in r:
+                print(f"{r['patient_id']} failed: {r['failed']}")
+            else:
+                results[r["patient_id"]] = r
         print(f"{len(part['results'])} patients: model loaded in {part['load_seconds']:.0f} s, work {part['work_seconds']:.0f} s")
-        path.write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"{len(results)} of {total} patients, {sum('failed' in r for r in results)} failed: {path}")
+        path.write_text(json.dumps(list(results.values()), indent=1, ensure_ascii=False), encoding="utf-8")
+    broken = sum(bool(r["profile"]["error"]) for r in results.values())
+    print(f"{len(results)} patients saved, {broken} without explanations: {path}")

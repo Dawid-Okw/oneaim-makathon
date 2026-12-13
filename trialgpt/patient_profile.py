@@ -13,14 +13,15 @@ second call only fills in age or sex where the text patterns of the filter find 
 
 import re
 
-from trialgpt.prefilter import extract_conditions, find_age, patient_sex, words
+from trialgpt.prefilter import extract_conditions, find_age, patient_sex
 
 SYSTEM = """You help a doctor check what was extracted from a patient note. You get the note and a numbered list of conditions. The doctor compares every entry with the note, so each one needs its exact source. Use only the note. Every evidence is a short passage of at most 20 words, copied word for word.
 
 conditions: one entry for every number in the list.
-- evidence: the 1 or 2 passages that support the condition best. If the note has none, leave the list empty: the doctor then knows to check it.
+- evidence: the 1 or 2 passages that support the condition best. If the note names the condition, quote that place. If it does not, quote the strongest signs that point to it: symptoms, examination findings, lab values or scans. Leave the list empty only if nothing in the note points to it.
 - reasoning: one short sentence on how the evidence leads to this condition. If it does not, say so.
-- basis: "stated" if the evidence itself contains the name of the condition, an abbreviation or another name for it. "inferred" if it was concluded, for example kidney failure from a high creatinine value. "unsupported" if the note does not support it. If you are unsure between stated and inferred, choose "inferred".
+- named_as: the exact words in your evidence that name this condition, also as an abbreviation or another word form, for example "CKD" or "asthmatic". Symptoms, measurements and test results are not names: for kidney failure concluded from "creatinine 5.1", leave it empty.
+- basis: "stated" if named_as has the name. "inferred" if the condition was concluded from signs, even if the note never mentions it. "unsupported" only if it belongs to a relative, the note denies it, or nothing in the note points to it.
 
 sex: with the passage that shows it. "unknown" if the note does not show it.
 age_years: the age in years, or null if the note does not say.
@@ -29,6 +30,8 @@ symptoms: the complaints and abnormal signs this patient has, most important fir
 Answer in JSON."""
 
 SEX = {"female": "F", "male": "M"}
+# Not always a denial ("no appetite"), so such a symptom is only marked for review.
+DENIAL = r"\b(no|not|denies|denied|without|negative for|absence of)\b"
 
 
 def record(**properties) -> dict:
@@ -41,6 +44,7 @@ def schema(n_conditions: int) -> dict:
     condition = record(
         evidence={"type": "array", "items": text, "maxItems": 2},
         reasoning=text,
+        named_as=text,
         basis={"type": "string", "enum": ["stated", "inferred", "unsupported"]},
     )
     return record(
@@ -83,19 +87,21 @@ def explain(llm, note: str, extracted: dict) -> dict:
 
     conditions = []
     for i, name in enumerate(names):
-        a = answer["conditions"].get(str(i), {"evidence": [], "reasoning": "", "basis": None})
+        a = answer["conditions"].get(str(i), {"evidence": [], "reasoning": "", "named_as": "", "basis": None})
         synonyms = [] if i else list(dict.fromkeys(extracted["synonyms"]))
         evidence = locate(note, a["evidence"])
-        # Models call a condition "stated" too easily, so its words must be in the evidence.
-        named = words(" ".join([name, *synonyms])) & words(" ".join(e["text"] for e in evidence))
+        # Models call a condition "stated" too easily, so they have to show its name.
+        named = [x["text"] for e in evidence for x in locate(e["text"], [a["named_as"]])]
+        basis = "inferred" if a["basis"] == "stated" and not named else a["basis"]
         conditions.append({
             "name": name,
             "role": "other" if i else "main",
             "synonyms": synonyms,
-            "basis": a["basis"],  # "stated", "inferred", "unsupported", or None if not explained
+            "basis": basis,  # "stated", "inferred", "unsupported", or None if not explained
+            "named_as": named[0] if basis == "stated" else None,  # "HTN" for hypertension
             "reasoning": a["reasoning"],
             "evidence": evidence,
-            "needs_review": a["basis"] != "stated" or not named,
+            "needs_review": basis != "stated",
         })
 
     # Age and sex: the filter's text patterns come first, so that they filter as before.
@@ -120,7 +126,11 @@ def explain(llm, note: str, extracted: dict) -> dict:
         },
         "conditions": conditions,
         "symptoms": [
-            {"name": s["name"], "evidence": evidence, "needs_review": not evidence}
+            {
+                "name": s["name"],
+                "evidence": evidence,
+                "needs_review": not evidence or bool(re.search(DENIAL, evidence[0]["text"], re.I)),
+            }
             for s in answer["symptoms"] for evidence in [locate(note, [s["evidence"]])]
         ],
         "error": error,  # why the explanations are missing, or None

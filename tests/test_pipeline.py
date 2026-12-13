@@ -11,7 +11,7 @@ from trialgpt import chunked
 from trialgpt.data import DEV_COHORTS, load_cohort, load_labels
 from trialgpt.evaluation import evaluate_patient
 from trialgpt.matching import split_criteria
-from trialgpt.patient_profile import create_profile, filter_input, locate
+from trialgpt.patient_profile import create_profile, explain, filter_input, locate
 from trialgpt.prefilter import SCHEMA, SYSTEM, EmbeddingPrefilter, MissingVectors, Prefilter, age_ranges, demographics_mismatch, list_conditions, patient_age, patient_sex, ranks
 from trialgpt.prompts import PROMPTS, Prompts
 from trialgpt.recheck import reorder
@@ -108,12 +108,12 @@ class TestPipeline(unittest.TestCase):
                     raise ValueError("cut off")
                 return {
                     "conditions": {
-                        "0": {"evidence": ["ldl of 545 mg/dL."], "reasoning": "Very high LDL.", "basis": "inferred"},
-                        "1": {"evidence": ["history of asthma"], "reasoning": "", "basis": "stated"},
-                        "2": {"evidence": ["dizziness"], "reasoning": "", "basis": "stated"},
+                        "0": {"evidence": ["ldl of 545 mg/dL."], "reasoning": "Very high LDL.", "named_as": "", "basis": "inferred"},
+                        "1": {"evidence": ["history of asthma"], "reasoning": "", "named_as": "asthma", "basis": "stated"},
+                        "2": {"evidence": ["dizziness"], "reasoning": "", "named_as": "vertigo", "basis": "stated"},
                     },
                     "sex": {"evidence": "46 yo M", "value": "male"}, "age_years": 46,
-                    "symptoms": [{"name": "Dizziness", "evidence": "dizziness"}],
+                    "symptoms": [{"name": "Dizziness", "evidence": "dizziness"}, {"name": "Chest pain", "evidence": "Denies chest pain"}],
                 }
 
         model = Model()
@@ -123,7 +123,13 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(main["evidence"][0]["text"], "LDL of 545\nmg/dL")
         self.assertTrue(main["needs_review"])
         self.assertEqual((asthma["evidence"], asthma["needs_review"]), ([], True))  # invented quote
-        self.assertTrue(vertigo["needs_review"])  # "stated", but the quote does not name it
+        self.assertEqual((vertigo["basis"], vertigo["named_as"]), ("inferred", None))  # the quote does not name it
+        self.assertEqual([x["needs_review"] for x in profile["symptoms"]], [False, True])  # denied
+        stated = {"conditions": {"0": {"evidence": ["46 yo M with LDL"], "reasoning": "", "named_as": "ldl", "basis": "stated"}}}
+        stated |= {"sex": {"evidence": "", "value": "unknown"}, "age_years": None, "symptoms": []}
+        one = type("One", (), {"json": lambda *a: stated})()
+        found = explain(one, note, {"main_condition": "High LDL", "synonyms": [], "other_conditions": []})["conditions"][0]
+        self.assertEqual((found["named_as"], found["needs_review"]), ("LDL", False))
         self.assertEqual((profile["age"]["value"], profile["age"]["evidence"][0]["text"]), (46, "46 yo"))
         for item in [profile["age"], profile["sex"], main, *profile["symptoms"]]:
             for e in item["evidence"]:

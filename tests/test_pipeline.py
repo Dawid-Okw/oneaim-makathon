@@ -11,7 +11,8 @@ from trialgpt import chunked
 from trialgpt.data import DEV_COHORTS, load_cohort, load_labels
 from trialgpt.evaluation import evaluate_patient
 from trialgpt.matching import split_criteria
-from trialgpt.prefilter import Prefilter, age_ranges, demographics_mismatch, patient_age, patient_sex, ranks
+from trialgpt.patient_profile import create_profile, filter_input, locate
+from trialgpt.prefilter import SCHEMA, SYSTEM, EmbeddingPrefilter, MissingVectors, Prefilter, age_ranges, demographics_mismatch, list_conditions, patient_age, patient_sex, ranks
 from trialgpt.prompts import PROMPTS, Prompts
 from trialgpt.recheck import reorder
 from trialgpt.scoring import aggregation_score, matching_score
@@ -80,6 +81,69 @@ class TestPipeline(unittest.TestCase):
         patient = {"patient": "A 40-year-old man who wheezes", "trials": trials}
         order = Prefilter([patient]).order(patient, ["asthma"])
         self.assertEqual(order, [trials[2], trials[0], trials[1]])  # none is lost
+
+    def test_embedding_prefilter_order(self):
+        def trial(title, diseases, inclusion=""):
+            return {"brief_title": title, "diseases_list": diseases, "brief_summary": "", "inclusion_criteria": inclusion}
+        trials = [trial("Hip", ["Fracture"]), trial("MI in children", ["MI"], "Aged 6 to 12 years"), trial("MI", [])]
+        patient = {"patient": "A 60-year-old man with chest pain", "trials": trials}
+        vectors = {"heart attack": [1.0, 0.0], "MI": [0.8, 0.6], "MI in children": [0.8, 0.6], "Hip": [0.0, 1.0], "Fracture": [0.0, 1.0]}
+        sorter = EmbeddingPrefilter([patient], vectors)
+        self.assertEqual(sorter.order(patient, ["heart attack"]), [trials[2], trials[0], trials[1]])
+        self.assertEqual(sorter.order(patient, []), Prefilter([patient]).order(patient, []))
+        with self.assertRaises(MissingVectors):
+            sorter.order(patient, ["asthma"])
+
+    def test_patient_profile(self):
+        note = "A 46 yo M with LDL of 545\nmg/dL and dizziness. Denies chest pain."
+
+        class Model:
+            explains = True
+
+            def json(self, system, user, schema):
+                if "main_condition" in schema["properties"]:
+                    self.first = (system, user, schema)
+                    return {"main_condition": "FH", "synonyms": ["Familial hypercholesterolemia"], "other_conditions": ["Asthma", "FH", "Vertigo"]}
+                if not self.explains:
+                    raise ValueError("cut off")
+                return {
+                    "conditions": {
+                        "0": {"evidence": ["ldl of 545 mg/dL."], "reasoning": "Very high LDL.", "basis": "inferred"},
+                        "1": {"evidence": ["history of asthma"], "reasoning": "", "basis": "stated"},
+                        "2": {"evidence": ["dizziness"], "reasoning": "", "basis": "stated"},
+                    },
+                    "sex": {"evidence": "46 yo M", "value": "male"}, "age_years": 46,
+                    "symptoms": [{"name": "Dizziness", "evidence": "dizziness"}],
+                }
+
+        model = Model()
+        profile = create_profile(model, note)
+        self.assertEqual(model.first, (SYSTEM, note, SCHEMA))  # the filter's own call
+        main, asthma, vertigo = profile["conditions"]
+        self.assertEqual(main["evidence"][0]["text"], "LDL of 545\nmg/dL")
+        self.assertTrue(main["needs_review"])
+        self.assertEqual((asthma["evidence"], asthma["needs_review"]), ([], True))  # invented quote
+        self.assertTrue(vertigo["needs_review"])  # "stated", but the quote does not name it
+        self.assertEqual((profile["age"]["value"], profile["age"]["evidence"][0]["text"]), (46, "46 yo"))
+        for item in [profile["age"], profile["sex"], main, *profile["symptoms"]]:
+            for e in item["evidence"]:
+                self.assertEqual(note[e["start"] : e["end"]], e["text"])
+        wanted = {"conditions": list_conditions(model, note), "age": 46, "sex": "M"}
+        self.assertEqual(filter_input(profile), wanted)
+        older = create_profile(model, "A 46-year-old man. " + note)
+        self.assertEqual(older["age"]["evidence"][0]["text"], "46-year-old")
+        model.explains = False  # the conditions survive a failed explanation
+        failed = create_profile(model, note)
+        self.assertIn("cut off", failed["error"])
+        self.assertTrue(all(c["needs_review"] for c in failed["conditions"]))
+        self.assertEqual(filter_input(failed)["conditions"], wanted["conditions"])
+        self.assertEqual(locate("CHF", ["HF", "..."]), [])
+
+    def test_prefilter_uses_corrected_age_and_sex(self):
+        trial = {"brief_title": "Asthma", "diseases_list": ["Asthma"], "inclusion_criteria": "Aged 6 to 12 years"}
+        self.assertFalse(demographics_mismatch("A 40-year-old man", trial, age=10))
+        trial = {"brief_title": "Asthma in women", "diseases_list": ["Asthma"], "inclusion_criteria": ""}
+        self.assertFalse(demographics_mismatch("A 40-year-old man", trial, sex="F"))
 
     def test_chunked_answers_every_criterion(self):
         class Model:

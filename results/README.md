@@ -23,6 +23,26 @@ Start with `summary.md` in the two LoRA folders. `trec_2021_medgemma-26b_top25` 
 - **`top75_chunk10` reuses 3,798 answers** from the best 75 run and has new ones only for the 1,827 trials with long lists.
 - `prompts/info_rules.toml` and `prompts/lists.toml` are prepared but not evaluated.
 
+## The default filter: embeddings instead of words
+
+Everything in the table at the top used the word filter (`--filter words`). The default is now the embedding filter. It picks 1,575 of the 5,625 trials differently (28%) and keeps 2,245 eligible trials instead of 2,192.
+
+| TREC 2021 | Words | Embeddings | Change (standard error) |
+|---|---:|---:|---:|
+| NDCG@10, fixed formula | 0.831 | 0.845 | +0.014 (0.009) |
+| NDCG@10, LoRA 4-bit | 0.869 | 0.868 | -0.001 (0.007) |
+| P@10 (label 2), LoRA 4-bit | 0.787 | 0.797 | +0.011 |
+
+**With the LoRA, the two filters are equally good.** We chose embeddings because they also match synonyms and other wordings, not because of a better score. The new trials were scored with the existing LoRAs, which were trained on the trials of the word filter (`modal_lora_filter.py`, folder `trec_2021_medgemma-26b_lora_v1_4bit_embeddings`). The 16-bit LoRA was not run on them. This version was picked after trying many on these same patients.
+
+`scripts/estimate_filter.py` predicted these results without a GPU (+0.006 for the 4-bit LoRA).
+
+## Patient profiles
+
+`profiles_medgemma-26b.json` has the profile of every SIGIR and TREC 2021 patient (133), made by `modal_profiles.py`: sample data for the UI. The format of `profile` is described in the main README; the note itself is in `dataset/<cohort>/queries.jsonl`.
+
+Known problems: 7 main diagnoses in SIGIR have no evidence, and `needs_review` marks too much (41% of the conditions), for example because it does not know that HTN means hypertension.
+
 ## Put the baseline back into results/
 
 `compare_runs.py` needs the v0 run in `results/`. From the repository root:

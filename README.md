@@ -163,9 +163,51 @@ python run_experiment.py --cohort trec_2021 --patients 10 --prefilter 50
 
 1. The model lists the patient's conditions, with one short call per patient. They are saved in `conditions.json`.
 2. Trials for another age group or sex go to the end, using text patterns.
-3. The rest is sorted by how many important words the conditions and the note share with the trial's title, target diseases and criteria.
+3. The rest is sorted by meaning: each condition of the patient is compared with the trial's title and each target disease, using MedCPT vectors. So "heart attack" also finds "myocardial infarction".
 
-Runs save to their own folder, ending in `_topN`.
+**Make the vectors first.** This is needed once per cohort, in the [prefilter environment](prefilter/README.md), and takes about 1.5 minutes on a GTX 1650:
+
+```bash
+prefilter/.venv/Scripts/python prefilter/embed_short.py --cohort trec_2021 --conditions results/trec_2021_medgemma-26b_conditions.json
+```
+
+`--conditions` is the `conditions.json` of a run. If a condition has no vector yet, the run stops and prints the command to add it, which takes seconds.
+
+Runs save to their own folder, ending in `_topN_embeddings`.
+
+**Alternative: `--filter words`.** It counts important words that the conditions and the note share with the trial's title, target diseases and criteria, and needs no vectors. It was the default until 13 December 2026: its runs end in `_topN`, and continuing one needs `--filter words`. [results/README.md](results/README.md) compares the two.
+
+### Patient profile: let a doctor check it before filtering
+
+```bash
+python extract_profile.py --cohort trec_2021 --patient trec-202162 --model medgemma
+python extract_profile.py --note note.txt --model medgemma
+```
+
+Prints what the UI shows, as JSON. It takes two model calls per patient. The first is the filter's own call, unchanged, and decides the conditions. The second only explains them and adds age, sex and symptoms, so its prompt can be changed without changing the conditions the filter uses. It also fills in age or sex where the text patterns find none (the sex of 2 of the 133 development patients):
+
+| Field | What it holds |
+|---|---|
+| `note` | The note. All positions refer to it |
+| `age`, `sex` | `value` (age in years, so 0.5 is 6 months; sex is `"F"`, `"M"` or `null`), `evidence`, `needs_review` |
+| `conditions` | `name`, `role` (`main` or `other`), `synonyms` (main condition only), `basis` (`stated`, `inferred`, `unsupported` or `null`), `reasoning`, `evidence`, `needs_review` |
+| `symptoms` | `name`, `evidence`, `needs_review`. Only for display: the filter does not use them |
+| `error` | `null`, or why the second call failed. The conditions are then there without explanations |
+
+`evidence` is a list of `{"text", "start", "end"}`, where `note[start:end]` is the text to highlight (JavaScript: `[...note].slice(start, end).join("")`). Quotes that are not in the note are removed. `needs_review` marks what the doctor should look at first: conditions that are not stated, evidence that is missing or does not name the condition, or an age or sex the text patterns and the model disagree on.
+
+After the doctor's changes, filter with the profile:
+
+```python
+from trialgpt.patient_profile import create_profile, filter_input
+
+profile = create_profile(llm, note)  # edit and approve in the UI
+trials = sorter.order(patient, **filter_input(profile))
+```
+
+- If the doctor replaces the main condition, its `synonyms` must be replaced or emptied too, because the filter searches for them.
+- The default filter (`EmbeddingPrefilter`) needs a vector for every condition, so a new or edited one has to be embedded first. The word filter (`Prefilter`) needs nothing.
+- Changes only affect the filter. The detailed check still reads the original note.
 
 ### Second check: look at the top trials again
 

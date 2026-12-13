@@ -2,7 +2,9 @@
 
 Can embeddings remove irrelevant trials (label 0) before the LLM checks the criteria?
 
-**Result: not yet.** The target was to drop at least 30% of trials while keeping 95% of the eligible ones. No method gets there, so nothing here is connected to the main pipeline.
+**Result: not yet.** The target was to drop at least 30% of trials while keeping 95% of the eligible ones. No method gets there, so `embed.py` and `evaluate.py` are not connected to the main pipeline.
+
+`embed_short.py` is: it makes the vectors for the default filter (see the main README). It embeds only short texts (conditions, titles, target diseases), which works better than the whole note and trial used below.
 
 ## Run
 

@@ -1,7 +1,8 @@
 """Orders a patient's trials cheaply, so that only the best ones get the full check.
 
-The model is called once per patient, to list their conditions. Everything else is
-text patterns and word overlap. No trial is removed: the ones that are not checked
+The model is called once per patient, to list their conditions. EmbeddingPrefilter (the
+default) compares them with the trials by meaning, Prefilter by shared words. Both find
+the wrong age or sex with text patterns. No trial is removed: the ones that are not checked
 keep this order, below the checked ones.
 """
 
@@ -22,9 +23,14 @@ SCHEMA = {
 }
 
 
+def extract_conditions(llm, note: str) -> dict:
+    """{"main_condition", "synonyms", "other_conditions"}"""
+    return llm.json(SYSTEM, note, SCHEMA)
+
+
 def list_conditions(llm, note: str) -> list:
     """The patient's conditions, most important first."""
-    a = llm.json(SYSTEM, note, SCHEMA)
+    a = extract_conditions(llm, note)
     return list(dict.fromkeys([a["main_condition"], *a["synonyms"], *a["other_conditions"]]))
 
 
@@ -40,13 +46,18 @@ def to_years(number: str, unit) -> float:
     return float(number) * factor
 
 
-def patient_age(note: str):
-    """In years, or None if the note does not say."""
+def find_age(note: str) -> tuple:
+    """(age in years, (start, end) of the text that says so), or (None, None)"""
     m = re.search(r"(\d+(?:\.\d+)?)[\s-]*(?:\w+[\s-]+)?(year|yr|month|week|day|y/?o)s?\b", note[:250], re.I)
     if m:
-        return to_years(m[1], m[2])
+        return to_years(m[1], m[2]), m.span()
     m = re.match(r"\s*(\d{2})\s?[MF]\b", note)  # "48 M with ..."
-    return float(m[1]) if m else None
+    return (float(m[1]), m.span()) if m else (None, None)
+
+
+def patient_age(note: str):
+    """In years, or None if the note does not say."""
+    return find_age(note)[0]
 
 
 def patient_sex(note: str):
@@ -109,9 +120,11 @@ FEMALE = r"\b(women|woman|female|females|pregnan\w*|postmenopausal|ovarian|uteri
 MALE = r"\b(men|male|males|prostat\w*|testic\w*|erectile)\b"
 
 
-def demographics_mismatch(note: str, trial: dict) -> bool:
-    """True if the trial is clearly for another age group or sex."""
-    age, sex = patient_age(note), patient_sex(note)
+def demographics_mismatch(note: str, trial: dict, age=None, sex=None) -> bool:
+    """True if the trial is clearly for another age group or sex. Age (in years) and sex
+    ("F" or "M") are read from the note if they are not given."""
+    age = patient_age(note) if age is None else age
+    sex = sex or patient_sex(note)
     title = trial["brief_title"].lower()
     ranges = age_ranges(trial["inclusion_criteria"])
     if age is not None:
@@ -190,12 +203,65 @@ class Prefilter:
             self.share(words(" ".join(trial["diseases_list"])), patient),  # diseases fit
         ]
 
-    def order(self, patient: dict, conditions: list) -> list:
-        """The patient's trials, most promising first. Uses no labels."""
+    def order(self, patient: dict, conditions: list, age=None, sex=None) -> list:
+        """The patient's trials, most promising first. Uses no labels. Age and sex are
+        read from the note unless they are given (a profile checked by a doctor)."""
         note, trials = patient["patient"], patient["trials"]
         columns = zip(*(self.signals(note, conditions, t) for t in trials))
         scores = [sum(r) / len(r) for r in zip(*(ranks(list(c)) for c in columns))]
         # The match is never above 1, so a mismatch always sends a trial to the end.
-        scores = [s - 2 * demographics_mismatch(note, t) for s, t in zip(scores, trials)]
+        scores = [s - 2 * demographics_mismatch(note, t, age, sex) for s, t in zip(scores, trials)]
         best = sorted(range(len(trials)), key=lambda i: -scores[i])
         return [trials[i] for i in best]
+
+
+# --- The default: compare meanings instead of words -------------------------------
+
+
+class MissingVectors(Exception):
+    """A text has no vector yet: prefilter/embed_short.py has to run first."""
+
+
+class EmbeddingPrefilter(Prefilter):
+    """Like Prefilter, but compares the MedCPT vectors of short texts: each condition of the
+    patient with the title and each target disease of the trial. So synonyms match, and
+    the note itself is not used, because vectors miss negations ("denies asthma").
+    Age and sex are checked in the same way."""
+
+    def __init__(self, patients: list, vectors: dict):
+        """vectors: {text: vector of length 1}, see load_vectors()"""
+        super().__init__(patients)  # for patients without conditions
+        self.vectors = vectors
+
+    @staticmethod
+    def load_vectors(path) -> dict:
+        import numpy as np  # not installed on the Modal GPUs, which do not filter
+
+        with np.load(path) as saved:
+            return dict(zip(saved["texts"].tolist(), saved["vectors"].astype(np.float32)))
+
+    def similarity(self, conditions: list, texts: list):
+        """One row per condition, one column per text."""
+        import numpy as np
+
+        missing = [t for t in [*conditions, *texts] if t not in self.vectors]
+        if missing:
+            raise MissingVectors(missing[0])
+        rows, columns = (np.array([self.vectors[t] for t in x]) for x in (conditions, texts))
+        return rows @ columns.T
+
+    def signals(self, note: str, conditions: list, trial: dict) -> list:
+        if not conditions:
+            return super().signals(note, conditions, trial)
+        title = self.similarity(conditions, [trial["brief_title"]])[:, 0]
+        diseases = self.similarity(conditions, trial["diseases_list"] or [trial["brief_title"]])
+        match = diseases.max(axis=1)  # each condition with its closest target disease
+        signals = [
+            match[0],  # main condition
+            match[:3].max(),  # best of the first three
+            sum(m / (i + 1) for i, m in enumerate(match)),  # all, later ones count less
+            diseases.max(axis=0).mean(),  # are all target diseases covered by the patient?
+            title[0],  # title and main condition
+            title[:3].max(),  # title and the best of the first three
+        ]
+        return [round(float(s), 4) for s in signals]  # so that tiny differences stay ties

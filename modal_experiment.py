@@ -225,7 +225,7 @@ def reuse(args, patients: list, folder: Path) -> dict:
     if not (source / "config.json").exists():
         sys.exit(f"No run in {source}")
     old, new = (json.loads((f / "config.json").read_text(encoding="utf-8")) for f in (source, folder))
-    may_differ = {"prefilter"} | ({"chunk", "chunk_code"} if args.only == "long-lists" else {"prompt", "prompt_text"})
+    may_differ = {"prefilter", "filter"} | ({"chunk", "chunk_code"} if args.only == "long-lists" else {"prompt", "prompt_text"})
     differ = [k for k in old | new if old.get(k) != new.get(k) and k not in may_differ]
     if differ:
         sys.exit(f"Cannot reuse {args.reuse}: it has a different {' and '.join(differ)}.")
@@ -351,6 +351,8 @@ def fetch(args):
     for option in ("prefilter", "chunk"):
         if config.get(option):
             command += [f"--{option}", str(config[option])]
+    if config.get("prefilter"):
+        command += ["--filter", config.get("filter", "words")]  # older runs have no such entry
     if args.patients:
         command += ["--patients", str(args.patients)]
     subprocess.run(command, check=True)
@@ -365,6 +367,7 @@ def main():
     ap.add_argument("--cohort", choices=["sigir", "trec_2021"], default="trec_2021")
     ap.add_argument("--prompt", default="trialgpt", help="prompt version, a file in prompts/")
     ap.add_argument("--prefilter", type=int, metavar="N")
+    ap.add_argument("--filter", choices=["embeddings", "words"], help="with --prefilter, see run_experiment.py (default: embeddings)")
     ap.add_argument("--chunk", type=int, metavar="N")
     ap.add_argument("--patients", type=int, help="random subset of patients (give it to fetch too)")
     ap.add_argument("--limit", type=int, help="only this many pairs, to try it out")
@@ -380,6 +383,10 @@ def main():
             ap.error(f"--{option} must be at least 1")
     if not 0 < args.max_hours <= MAX_HOURS:
         ap.error(f"--max-hours must be at most {MAX_HOURS}")
+    if args.filter and not args.prefilter:
+        ap.error("--filter needs --prefilter")
+    if args.prefilter:
+        args.filter = args.filter or "embeddings"
     if bool(args.reuse) != bool(args.only):
         ap.error("--reuse and --only belong together")
     if args.only == "long-lists" and not args.chunk:

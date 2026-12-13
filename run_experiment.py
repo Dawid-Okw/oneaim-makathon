@@ -23,11 +23,12 @@ from trialgpt.data import DEV_COHORTS, TEST_COHORT, load_cohort, load_labels
 from trialgpt.evaluation import evaluate_patient, mean_metrics
 from trialgpt.llm import LLM, ModelUnavailable
 from trialgpt.models import DEFAULT_MODEL, resolve
-from trialgpt.prefilter import Prefilter, list_conditions
+from trialgpt.prefilter import EmbeddingPrefilter, MissingVectors, Prefilter, list_conditions
 from trialgpt.prompts import DEFAULT_PROMPT, PromptError, Prompts
 from trialgpt.scoring import trial_score
 
 ROOT = Path(__file__).resolve().parent
+FILTERS = ["embeddings", "words"]  # the first is the default
 
 
 def parse_args():
@@ -42,6 +43,7 @@ def parse_args():
     which.add_argument("--patient", help="use only this patient, e.g. sigir-20141")
     ap.add_argument("--trials", type=int, help="use a random subset of trials per patient")
     ap.add_argument("--prefilter", type=int, metavar="N", help="check only each patient's N most promising trials; the others are ranked below them")
+    ap.add_argument("--filter", choices=FILTERS, help=f"how --prefilter compares patient and trial (default: {FILTERS[0]}, which needs prefilter/embed_short.py first)")
     ap.add_argument("--chunk", type=int, metavar="N", help="trials with more than N inclusion or exclusion criteria: answer N per call, each tied to its own text (see trialgpt/chunked.py)")
     ap.add_argument("--seed", type=int, default=0, help="picks the subsets")
     ap.add_argument("--workers", type=int, default=1, help="patient-trial pairs to run in parallel")
@@ -61,6 +63,10 @@ def parse_args():
         value = getattr(args, option)
         if value is not None and value < 1:
             ap.error(f"--{option} must be at least 1")
+    if args.filter and not args.prefilter:
+        ap.error("--filter needs --prefilter")
+    if args.prefilter:
+        args.filter = args.filter or FILTERS[0]
     return args
 
 
@@ -85,6 +91,8 @@ def check_config(out: Path, args, prompts):
         "prompt_code": hashlib.sha256(code).hexdigest()[:12],
         "prefilter": args.prefilter,
     }
+    if args.filter == "embeddings":  # no entry means words, as in older runs
+        config["filter"] = args.filter
     if args.chunk:
         code = Path(chunked.__file__).read_bytes().replace(b"\r\n", b"\n")
         config |= {"chunk": args.chunk, "chunk_code": hashlib.sha256(code).hexdigest()[:12]}
@@ -157,8 +165,21 @@ def prefilter(args, patients: list, path: Path) -> dict:
                     tqdm.write(f"{jobs[job]}: no conditions, using the note only: {type(e).__name__}: {e}")
         path.write_text(json.dumps(conditions, indent=1, ensure_ascii=False), encoding="utf-8")
     # Word weights come from the whole cohort, so they do not depend on --patients.
-    sorter = Prefilter(load_cohort(args.cohort))
-    return {p["patient_id"]: sorter.order(p, conditions.get(p["patient_id"], [])) for p in patients}
+    cohort = load_cohort(args.cohort)
+    if args.filter == "embeddings":
+        file = ROOT / "prefilter" / "cache" / f"{args.cohort}_short.npz"
+        hint = f"Run first: prefilter/.venv/Scripts/python prefilter/embed_short.py --cohort {args.cohort} --conditions \"{path}\""
+        if args.cohort == TEST_COHORT:
+            hint += " --final-test"
+        if not file.exists():
+            sys.exit(f"{file} is missing. {hint}")
+        sorter = EmbeddingPrefilter(cohort, EmbeddingPrefilter.load_vectors(file))
+    else:
+        sorter = Prefilter(cohort)
+    try:
+        return {p["patient_id"]: sorter.order(p, conditions.get(p["patient_id"], [])) for p in patients}
+    except MissingVectors as e:
+        sys.exit(f"No vector for {str(e)!r}. {hint}")
 
 
 def run_model(args, prompts, patients: list, predictions: dict, path: Path) -> int:
@@ -207,6 +228,8 @@ def main():
         name += f"_{args.prompt}"
     if not args.name and args.prefilter:
         name += f"_top{args.prefilter}"
+        if args.filter == "embeddings":  # _topN alone is the word filter, as in older runs
+            name += "_embeddings"
     if not args.name and args.chunk:
         name += f"_chunk{args.chunk}"
     out = ROOT / "results" / name

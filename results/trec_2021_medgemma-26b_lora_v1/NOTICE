@@ -1,0 +1,10 @@
+HAI-DEF is provided under and subject to the Health AI Developer Foundations Terms of Use found at https://developers.google.com/health-ai-developer-foundations/terms
+
+The LoRA adapters in fold0_adapter to fold4_adapter are Model Derivatives of MedGemma
+(google/medgemma-2-26B-A4B-it). They are modifications made for this project by fine-tuning
+on the TREC 2021 clinical trials track. They are not made, reviewed or endorsed by Google.
+
+By using or sharing these files you accept the Terms of Use in the LICENSE file next to this
+notice. This includes the use restrictions in Section 3.2 and the Prohibited Use Policy found at
+https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy
+If you share the files, pass on LICENSE and this notice with the same restrictions.

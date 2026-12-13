@@ -1,0 +1,588 @@
+{
+ "trec-202173": [
+  "neonatal jaundice",
+  "hyperbilirubinemia",
+  "newborn jaundice",
+  "preterm birth"
+ ],
+ "trec-202138": [
+  "myasthenia gravis",
+  "MG",
+  "myasthenic syndrome",
+  "hypertension"
+ ],
+ "trec-202148": [
+  "Tinea pedis",
+  "Athlete's foot",
+  "Tinea pedis infection",
+  "Hyperlipidemia",
+  "Myocardial infarction"
+ ],
+ "trec-202164": [
+  "Chronic Hepatitis C",
+  "HCV",
+  "Chronic Hepatitis C virus infection",
+  "Chronic Hepatitis B",
+  "HBV coinfection"
+ ],
+ "trec-202153": [
+  "Vitamin D deficiency",
+  "Hypovitaminosis D",
+  "Vitamin D insufficiency",
+  "Bone pain",
+  "Joint pain"
+ ],
+ "trec-20212": [
+  "Aortic stenosis",
+  "Severe aortic stenosis",
+  "Critical aortic stenosis",
+  "Aortic valve stenosis",
+  "Hypertension",
+  "Hyperlipidemia",
+  "Bicuspid aortic valve",
+  "Heart failure",
+  "Left ventricular dysfunction",
+  "Pulmonary hypertension"
+ ],
+ "trec-202112": [
+  "Mitral valve prolapse",
+  "Mitral valve regurgitation",
+  "MVP",
+  "Mitral regurgitation",
+  "Marfan syndrome",
+  "Gastroesophageal reflux disease",
+  "Gestational diabetes mellitus",
+  "Hypertension",
+  "Obesity"
+ ],
+ "trec-202167": [
+  "Cervical intraepithelial neoplasia",
+  "CIN",
+  "Cervical dysplasia",
+  "Cervical squamous intraepithelial lesion",
+  "CIN 2",
+  "CIN 3",
+  "HPV 16 infection",
+  "Menopause",
+  "Tobacco use",
+  "Alcohol use"
+ ],
+ "trec-202170": [
+  "Major Depressive Disorder",
+  "MDD",
+  "Depression",
+  "Clinical Depression",
+  "Menopause",
+  "Digestive issues"
+ ],
+ "trec-202130": [
+  "Hashimoto's thyroiditis",
+  "Chronic lymphocytic thyroiditis",
+  "Hashimoto thyroiditis",
+  "Obesity",
+  "Hypothyroidism"
+ ],
+ "trec-202133": [
+  "irregular menstrual cycle",
+  "amenorrhea",
+  "oligomenorrhea",
+  "menstrual irregularity"
+ ],
+ "trec-202137": [
+  "Relapsing Remitting Multiple Sclerosis",
+  "RRMS",
+  "Multiple Sclerosis"
+ ],
+ "trec-202156": [
+  "Acromegaly",
+  "Pituitary adenoma",
+  "Growth hormone excess",
+  "Residual pituitary tumor"
+ ],
+ "trec-202125": [
+  "breast carcinoma",
+  "breast cancer",
+  "infiltrating ductal carcinoma",
+  "postmenopausal"
+ ],
+ "trec-202141": [
+  "Parkinson's disease",
+  "Parkinsonism",
+  "PD",
+  "Hypertension",
+  "Hypercholesterolemia"
+ ],
+ "trec-202174": [
+  "Paget's disease of bone",
+  "Paget disease",
+  "Osteitis deformans",
+  "Headaches",
+  "Generalized bone pain"
+ ],
+ "trec-202143": [
+  "Clostridioides difficile infection",
+  "C. diff colitis",
+  "Clostridium difficile infection",
+  "CDI",
+  "aspiration pneumonia",
+  "sepsis",
+  "hypotension",
+  "tachycardia"
+ ],
+ "trec-202115": [
+  "pancreatic adenocarcinoma",
+  "pancreatic cancer",
+  "pancreatic ductal adenocarcinoma",
+  "diverticular abscess",
+  "coronary artery disease",
+  "mitral valve prolapse",
+  "atrial fibrillation",
+  "hyperlipemia",
+  "hypertension"
+ ],
+ "trec-202159": [
+  "severe asthma exacerbation",
+  "asthma",
+  "acute asthma exacerbation"
+ ],
+ "trec-20218": [
+  "Richter's transformation",
+  "CLL with Richter's transformation",
+  "Large cell transformation of CLL",
+  "Chronic lymphocytic leukemia"
+ ],
+ "trec-202151": [
+  "Pyelonephritis",
+  "Acute pyelonephritis",
+  "Kidney infection",
+  "Pregnancy",
+  "Urinary tract infection"
+ ],
+ "trec-202111": [
+  "metastatic papillary thyroid cancer",
+  "papillary thyroid carcinoma",
+  "metastatic thyroid cancer",
+  "dysphagia",
+  "weight loss",
+  "lethargy",
+  "adrenal gland metastasis"
+ ],
+ "trec-202132": [
+  "Hemolytic Uremic Syndrome",
+  "HUS",
+  "STEC-HUS",
+  "Shiga toxin-producing Escherichia coli infection",
+  "Acute kidney injury",
+  "Thrombotic thrombocytopenic purpura",
+  "Anemia",
+  "Thrombocytopenia"
+ ],
+ "trec-202116": [
+  "Pulmonary hypertension",
+  "Pulmonary arterial hypertension",
+  "Pulm HTN",
+  "Chronic obstructive pulmonary disease",
+  "Diastolic heart failure",
+  "Atrial septal defect",
+  "COPD",
+  "Obstructive sleep apnea",
+  "Mitral regurgitation"
+ ],
+ "trec-202126": [
+  "cholelithiasis",
+  "gallstones",
+  "biliary calculi",
+  "hypercholesterolemia",
+  "menopausal status"
+ ],
+ "trec-202155": [
+  "Wilson disease",
+  "hepatolenticular degeneration",
+  "menkes disease",
+  "tremors",
+  "jaundice",
+  "hepatosplenomegaly",
+  "hypotonia",
+  "aggressive behavior"
+ ],
+ "trec-202127": [
+  "Chronic Hepatitis C",
+  "Chronic HCV infection",
+  "Chronic viral hepatitis C",
+  "Inguinal hernia"
+ ],
+ "trec-202142": [
+  "Preeclampsia",
+  "Gestational hypertension",
+  "Hypertensive disorders of pregnancy",
+  "Pregnancy",
+  "Edema"
+ ],
+ "trec-202124": [
+  "Benign Prostatic Hyperplasia",
+  "BPH",
+  "Enlarged prostate",
+  "Prostatic hypertrophy",
+  "Lower urinary tract symptoms"
+ ],
+ "trec-20213": [
+  "Arteriovenous malformation",
+  "AVM",
+  "Cerebral arteriovenous malformation",
+  "Intraventricular hemorrhage",
+  "Headache"
+ ],
+ "trec-202113": [
+  "Neurogenic bladder",
+  "Neurogenic bladder dysfunction",
+  "Cerebrovascular accident",
+  "Urosepsis",
+  "Non-Hodgkin Lymphoma",
+  "Bells Palsy",
+  "Benign Prostatic Hyperplasia",
+  "HypertensionPartial Bowel obstruction with colostomy"
+ ],
+ "trec-202157": [
+  "gallstone pancreatitis",
+  "biliary pancreatitis",
+  "acute pancreatitis",
+  "obesity",
+  "hypertension"
+ ],
+ "trec-202172": [
+  "myasthenia gravis",
+  "MG",
+  "myasthenic syndrome"
+ ],
+ "trec-20211": [
+  "anaplastic astrocytoma",
+  "spinal anaplastic astrocytoma",
+  "anaplastic astrocytoma of the spine",
+  "lower extremity weakness",
+  "urinary retention",
+  "hypertension",
+  "chronic pain"
+ ],
+ "trec-20214": [
+  "Burkitt's lymphoma",
+  "Primary cardiac lymphoma",
+  "B-cell lymphoma",
+  "PCOS",
+  "Obesity",
+  "Hypertension",
+  "Pericardial effusion",
+  "Cholecystitis",
+  "Migraines"
+ ],
+ "trec-202129": [
+  "Type 1 diabetes",
+  "T1DM",
+  "insulin-dependent diabetes mellitus",
+  "Hyperglycemia",
+  "Diabetic ketoacidosis"
+ ],
+ "trec-202145": [
+  "Sickle cell disease",
+  "Sickle cell anemia",
+  "Sickle cell crisis",
+  "Severe bone pain"
+ ],
+ "trec-202121": [
+  "Acute pancreatitis",
+  "Pancreatitis",
+  "Alcohol use disorder",
+  "Nicotine dependence",
+  "Hyperglycemia"
+ ],
+ "trec-202165": [
+  "cardiomyopathy",
+  "heart muscle disease",
+  "heart failure",
+  "type 1 diabetes"
+ ],
+ "trec-202161": [
+  "HER2-positive breast cancer",
+  "HER2+ breast cancer",
+  "invasive ductal carcinoma",
+  "metastatic breast cancer",
+  "postmenopausal status",
+  "lymph node metastasis"
+ ],
+ "trec-202123": [
+  "asthma",
+  "bronchial asthma",
+  "occupational asthma",
+  "seasonal allergic rhinitis"
+ ],
+ "trec-202175": [
+  "Parkinson's disease",
+  "Parkinsonism",
+  "PD",
+  "Hypertension",
+  "Hypercholesterolemia"
+ ],
+ "trec-202114": [
+  "Obesity Hypoventilation Syndrome",
+  "OHS",
+  "Pickwickian syndrome",
+  "COPD",
+  "Obstructive Sleep Apnea",
+  "Congestive Heart Failure",
+  "Coronary Artery Disease",
+  "Diabetes Mellitus Type 2",
+  "Schizophrenia"
+ ],
+ "trec-202136": [
+  "Obesity",
+  "Morbid obesity",
+  "Class III obesity",
+  "Obstructive sleep apnea",
+  "Polycystic ovary syndrome",
+  "Dyslipidemia"
+ ],
+ "trec-202131": [
+  "cervical cancer",
+  "cervical carcinoma",
+  "cervical cancer stage 1B",
+  "HPV 16 infection",
+  "tobacco use",
+  "alcohol use"
+ ],
+ "trec-202122": [
+  "Appendicitis",
+  "Acute appendicitis",
+  "Inflammation of the appendix",
+  "Leukocytosis"
+ ],
+ "trec-202144": [
+  "Scoliosis",
+  "Adolescent idiopathic scoliosis",
+  "Back pain",
+  "Leg pain"
+ ],
+ "trec-202147": [
+  "Ischemic stroke",
+  "Cerebrovascular accident",
+  "Brain infarction",
+  "Hypertension",
+  "Hyperlipidemia",
+  "Hypothyroidism"
+ ],
+ "trec-202160": [
+  "Benign Prostatic Hyperplasia",
+  "BPH",
+  "Enlarged prostate",
+  "Prostatic hypertrophy",
+  "Acute urinary retention"
+ ],
+ "trec-202110": [
+  "systemic mastocytosis",
+  "mast cell disease",
+  "mastocytosis",
+  "tachycardia",
+  "flushing"
+ ],
+ "trec-20215": [
+  "Carotid artery stenosis",
+  "Carotid artery disease",
+  "Carotid stenosis",
+  "Bilateral carotid stenosis",
+  "Coronary artery disease",
+  "Cerebrovascular accident",
+  "Hypertension",
+  "Hyperlipidemia",
+  "Diabetes mellitus type 2",
+  "Peripheral vascular disease"
+ ],
+ "trec-202120": [
+  "Acromegaly",
+  "Pituitary gigantism",
+  "GH-secreting pituitary adenoma",
+  "Hyperandrogenism",
+  "Hirsutism",
+  "Acne",
+  "Galactorrhea",
+  "Menstrual irregularity",
+  "Obstructive sleep apnea"
+ ],
+ "trec-202158": [
+  "acute appendicitis",
+  "perforated appendicitis",
+  "appendiceal perforation",
+  "peritonitis"
+ ],
+ "trec-202135": [
+  "migraine",
+  "migraine headache",
+  "menstrual migraine"
+ ],
+ "trec-202168": [
+  "atypical hemolytic uremic syndrome",
+  "aHUS",
+  "atypical HUS",
+  "septicemia",
+  "respiratory failure",
+  "renal failure",
+  "microangiopathic hemolytic anemia",
+  "thrombocytopenia"
+ ],
+ "trec-202171": [
+  "Obesity",
+  "Morbid obesity",
+  "Class III obesity",
+  "Sleep apnea",
+  "Polycystic ovary syndrome",
+  "Dyslipidemia"
+ ],
+ "trec-202169": [
+  "Hypertension",
+  "High blood pressure",
+  "Menopause"
+ ],
+ "trec-202140": [
+  "Paget's disease of bone",
+  "Paget disease",
+  "Osteitis deformans",
+  "Hypertension",
+  "Diabetes mellitus type 2"
+ ],
+ "trec-202117": [
+  "multiple myeloma",
+  "plasma cell myeloma",
+  "malignant plasma cell dyscrasia",
+  "systemic amyloidosis",
+  "end-stage renal disease",
+  "hypercalcemia",
+  "heart failure",
+  "chronic kidney disease"
+ ],
+ "trec-20217": [
+  "Hepatic encephalopathy",
+  "Liver encephalopathy",
+  "HCV Cirrhosis",
+  "Esophageal varices",
+  "Portal Gastropathy",
+  "NSAID gastritis",
+  "Hypertension"
+ ],
+ "trec-20219": [
+  "Epilepsy",
+  "Seizure disorder",
+  "Focal epilepsy",
+  "Generalized convulsion",
+  "Severe intellectual disability",
+  "Congestive heart failure",
+  "Anoxic brain injury",
+  "Depression"
+ ],
+ "trec-202149": [
+  "Turner syndrome",
+  "Turner's syndrome",
+  "45,X",
+  "Monosomy X",
+  "short stature",
+  "delayed puberty",
+  "developmental delay",
+  "obesity",
+  "mental retardation"
+ ],
+ "trec-202118": [
+  "urethral stricture",
+  "bulbar urethral stricture",
+  "urethral narrowing",
+  "benign prostatic hyperplasia",
+  "BPH",
+  "urinary retention"
+ ],
+ "trec-202119": [
+  "Ventricular tachycardia",
+  "VT",
+  "Ventricular arrhythmias",
+  "Monomorphic VT",
+  "Coronary artery disease",
+  "Myocardial infarction",
+  "Hyperlipidemia",
+  "Hypertension",
+  "Syncope"
+ ],
+ "trec-202146": [
+  "Tuberculosis",
+  "Pulmonary tuberculosis",
+  "TB",
+  "Mycobacterium tuberculosis infection"
+ ],
+ "trec-202128": [
+  "COPD",
+  "Chronic obstructive pulmonary disease",
+  "Chronic bronchitis",
+  "Emphysema",
+  "Benign prostatic hyperplasia",
+  "Obesity",
+  "Tobacco use disorder"
+ ],
+ "trec-202162": [
+  "Carotid artery stenosis",
+  "Carotid artery disease",
+  "Carotid artery narrowing",
+  "Carotid artery occlusion",
+  "Hypercholesterolemia",
+  "Hyperlipidemia"
+ ],
+ "trec-202139": [
+  "neonatal jaundice",
+  "newborn jaundice",
+  "hyperbilirubinemia",
+  "physiological jaundice"
+ ],
+ "trec-202134": [
+  "Major Depressive Disorder",
+  "Depression",
+  "Clinical Depression",
+  "Menopause",
+  "Digestive issues"
+ ],
+ "trec-202152": [
+  "Cholera",
+  "Vibrio cholerae infection",
+  "Cholera enteritis",
+  "Hypokalemia",
+  "Hypotension",
+  "Dehydration"
+ ],
+ "trec-202166": [
+  "Hashimoto disease",
+  "Hashimoto's thyroiditis",
+  "Chronic lymphocytic thyroiditis",
+  "Hypothyroidism",
+  "Menstrual irregularities"
+ ],
+ "trec-202163": [
+  "Choledocholithiasis",
+  "Common bile duct stones",
+  "Biliary obstruction",
+  "Cholelithiasis",
+  "Hypercholesterolemia",
+  "Obesity"
+ ],
+ "trec-202150": [
+  "undescended testis",
+  "cryptorchidism",
+  "non-palpable testis"
+ ],
+ "trec-202154": [
+  "Granulomatosis with polyangiitis",
+  "Wegener's granulomatosis",
+  "GPA",
+  "ANCA-associated vasculitis"
+ ],
+ "trec-20216": [
+  "Clostridioides difficile infection",
+  "C. diff",
+  "C-diff",
+  "Clostridial colitis",
+  "End-stage renal disease",
+  "Hemodialysis",
+  "Peritoneal dialysis",
+  "Sepsis"
+ ]
+}

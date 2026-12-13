@@ -1,0 +1,8 @@
+{
+  "cohort": "trec_2021",
+  "model": "medgemma-2-26b-a4b-q4",
+  "prompt": "trialgpt",
+  "prompt_text": "18055d52401b",
+  "prompt_code": "e31998e7f3b2",
+  "prefilter": 25
+}

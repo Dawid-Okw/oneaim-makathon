@@ -3,4 +3,15 @@ __pycache__/
 *.pyc
 .env
 sessions.zip
-results/
+# Runs stay local, except the finished ones listed here (see results/README.md)
+results/*
+!results/README.md
+!results/trec_2021_medgemma-26b_conditions.json
+!results/trec_2021_medgemma-26b_top25/
+!results/trec_2021_medgemma-26b_top50/
+!results/trec_2021_medgemma-26b_top75/
+!results/trec_2021_medgemma-26b_top75_recheck20/
+!results/trec_2021_medgemma-26b_v0_recheck20/
+!results/top75_chunk10/
+!results/trec_2021_medgemma-26b_lora_v1/
+!results/trec_2021_medgemma-26b_lora_v1_4bit/

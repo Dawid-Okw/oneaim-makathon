@@ -1,0 +1,85 @@
+{
+ "trec-202173": [
+  "neonatal jaundice",
+  "hyperbilirubinemia",
+  "newborn jaundice",
+  "preterm birth"
+ ],
+ "trec-202138": [
+  "myasthenia gravis",
+  "MG",
+  "myasthenic syndrome",
+  "hypertension"
+ ],
+ "trec-202148": [
+  "Tinea pedis",
+  "Athlete's foot",
+  "Tinea pedis infection",
+  "Hyperlipidemia",
+  "Myocardial infarction"
+ ],
+ "trec-202164": [
+  "Chronic Hepatitis C",
+  "HCV",
+  "Chronic Hepatitis C virus infection",
+  "Chronic Hepatitis B",
+  "HBV coinfection"
+ ],
+ "trec-202153": [
+  "Vitamin D deficiency",
+  "Hypovitaminosis D",
+  "Vitamin D insufficiency",
+  "Bone pain",
+  "Joint pain"
+ ],
+ "trec-20212": [
+  "Aortic stenosis",
+  "Severe aortic stenosis",
+  "Critical aortic stenosis",
+  "Aortic valve stenosis",
+  "Hypertension",
+  "Hyperlipidemia",
+  "Bicuspid aortic valve",
+  "Heart failure",
+  "Left ventricular dysfunction",
+  "Pulmonary hypertension"
+ ],
+ "trec-202112": [
+  "Mitral valve prolapse",
+  "Mitral valve regurgitation",
+  "MVP",
+  "Mitral regurgitation",
+  "Marfan syndrome",
+  "Gastroesophageal reflux disease",
+  "Gestational diabetes mellitus",
+  "Hypertension",
+  "Obesity"
+ ],
+ "trec-202167": [
+  "Cervical intraepithelial neoplasia",
+  "CIN",
+  "Cervical dysplasia",
+  "Cervical squamous intraepithelial lesion",
+  "CIN 2",
+  "CIN 3",
+  "HPV 16 infection",
+  "Menopause",
+  "Tobacco use",
+  "Alcohol use"
+ ],
+ "trec-202170": [
+  "Major Depressive Disorder",
+  "MDD",
+  "Depression",
+  "Clinical Depression",
+  "Menopause",
+  "Digestive issues"
+ ],
+ "trec-202130": [
+  "Hashimoto's thyroiditis",
+  "Chronic lymphocytic thyroiditis",
+  "Hashimoto thyroiditis",
+  "Obesity",
+  "Hypothyroidism"
+ ]
+}

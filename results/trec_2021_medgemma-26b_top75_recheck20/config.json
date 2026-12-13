@@ -1,0 +1,7 @@
+{
+  "cohort": "trec_2021",
+  "run": "trec_2021_medgemma-26b_top75",
+  "top": 20,
+  "model": "medgemma-2-26b-a4b-q4",
+  "recheck_prompt": "3bd947aab160"
+}

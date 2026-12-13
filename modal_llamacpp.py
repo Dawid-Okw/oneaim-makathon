@@ -28,7 +28,7 @@ CTX_PER_REQUEST = 8192  # prompt + answer, per request
 PORT = 8000
 
 image = (
-    modal.Image.from_registry("ghcr.io/ggml-org/llama.cpp:server-cuda", add_python="3.12")
+    modal.Image.from_registry("ghcr.io/ggml-org/llama.cpp:server-cuda-b13209", add_python="3.12")
     .entrypoint([])
     .env({"LLAMA_CACHE": "/cache", "HF_MODEL": HF_MODEL, "ALIAS": ALIAS})
 )

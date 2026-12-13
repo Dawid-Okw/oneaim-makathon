@@ -1,0 +1,27 @@
+21:46:27 fold4: model loaded after 53 s; 4499 training and 1125 test pairs
+21:51:13 fold4: untrained: 1125 pairs, 0.25 s each, 89.2% of the probability on 0/1/2
+21:51:16 fold4: 18.6 M trainable weights
+21:55:36 fold4: batch 25/563, loss 2.451, 1.29 s per pair, 92 min left
+21:59:48 fold4: batch 50/563, loss 1.026, 1.27 s per pair, 87 min left
+22:04:17 fold4: batch 75/563, loss 0.935, 1.30 s per pair, 84 min left
+22:08:22 fold4: batch 100/563, loss 0.979, 1.28 s per pair, 79 min left
+22:12:55 fold4: batch 125/563, loss 0.838, 1.30 s per pair, 76 min left
+22:17:02 fold4: batch 150/563, loss 0.884, 1.29 s per pair, 71 min left
+22:21:20 fold4: batch 175/563, loss 0.764, 1.29 s per pair, 67 min left
+22:25:26 fold4: batch 200/563, loss 0.762, 1.28 s per pair, 62 min left
+22:29:51 fold4: batch 225/563, loss 0.767, 1.28 s per pair, 58 min left
+22:33:54 fold4: batch 250/563, loss 0.803, 1.28 s per pair, 53 min left
+22:38:21 fold4: batch 275/563, loss 0.824, 1.28 s per pair, 49 min left
+22:42:31 fold4: batch 300/563, loss 0.784, 1.28 s per pair, 45 min left
+22:46:42 fold4: batch 325/563, loss 0.792, 1.28 s per pair, 41 min left
+22:50:54 fold4: batch 350/563, loss 0.655, 1.28 s per pair, 36 min left
+22:55:08 fold4: batch 375/563, loss 0.784, 1.28 s per pair, 32 min left
+22:59:16 fold4: batch 400/563, loss 0.828, 1.27 s per pair, 28 min left
+23:03:43 fold4: batch 425/563, loss 0.769, 1.28 s per pair, 24 min left
+23:07:40 fold4: batch 450/563, loss 0.710, 1.27 s per pair, 19 min left
+23:11:54 fold4: batch 475/563, loss 0.728, 1.27 s per pair, 15 min left
+23:15:52 fold4: batch 500/563, loss 0.737, 1.27 s per pair, 11 min left
+23:20:11 fold4: batch 525/563, loss 0.614, 1.27 s per pair, 6 min left
+23:24:16 fold4: batch 550/563, loss 0.637, 1.27 s per pair, 2 min left
+23:31:36 fold4: lora: 1125 pairs, 0.27 s each, 100.0% of the probability on 0/1/2
+23:31:39 fold4: finished in 106 min, peak GPU memory 58 GB

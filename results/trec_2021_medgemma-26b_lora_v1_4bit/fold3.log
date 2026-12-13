@@ -1,0 +1,3 @@
+10:01:21 fold3: server ready, 1124 pairs, adapters: [{'id': 0, 'path': '/data/runs/trec_2021_medgemma-26b_lora_v1/fold3_adapter/adapter.gguf', 'scale': 1.0, 'task_name': '', 'prompt_prefix': ''}]
+10:15:01 fold3: lora: 1124 pairs, 0.73 s each, 100.0% on 0/1/2, GPU memory 18911 MiB, 23028 MiB
+10:27:33 fold3: untrained: 1124 pairs, 0.67 s each, 86.5% on 0/1/2, GPU memory 18911 MiB, 23028 MiB

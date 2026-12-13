@@ -1,0 +1,5 @@
+21:39:35 main: step 5 done, downloading the model
+21:45:19 main: model downloaded, starting the folds
+23:31:43 main: lora: 5624 of 5624 pairs scored
+23:31:45 main: untrained: 5624 of 5624 pairs scored
+23:31:47 main: ALL DONE

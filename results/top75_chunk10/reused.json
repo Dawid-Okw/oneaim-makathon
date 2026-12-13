@@ -1,0 +1,5 @@
+{
+  "run": "trec_2021_medgemma-26b_top75",
+  "only": "long-lists",
+  "reused_pairs": 3798
+}

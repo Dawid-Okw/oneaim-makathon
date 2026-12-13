@@ -153,13 +153,57 @@ python compare_runs.py trec_2021_qwen3.5-2b trec_2021_qwen3.5-2b_short
 
 Each version saves to its own results folder. Don't edit a version that already has results: make a new file, so that every result can be traced back to its prompt. `compare_runs.py` uses only the patients and trials that all runs share, and can also compare models.
 
+### Prefilter: check fewer trials
+
+```bash
+python run_experiment.py --cohort trec_2021 --patients 10 --prefilter 50
+```
+
+`--prefilter N` runs the full check only on each patient's N most promising trials. The others are ranked below them, so every trial keeps a place. It works in three steps:
+
+1. The model lists the patient's conditions, with one short call per patient. They are saved in `conditions.json`.
+2. Trials for another age group or sex go to the end, using text patterns.
+3. The rest is sorted by how many important words the conditions and the note share with the trial's title, target diseases and criteria.
+
+Runs save to their own folder, ending in `_topN`.
+
+### Second check: look at the top trials again
+
+```bash
+python recheck_run.py trec_2021_medgemma-26b_v0 --top 20 --model medgemma-26b --base-url http://localhost:8000/v1 --workers 8
+```
+
+Takes a finished run and sends each patient's top 20 trials to the model once more. This call reads the whole trial, looks for reasons against it and gives a finer score, which puts those 20 in a new order. The answers of the first run are reused unchanged. Results go to `results/<run>_recheck20/`.
+
+### Long criteria lists: `--chunk`
+
+With many criteria in one call, the model sometimes skips a line, and every answer after it belongs to the wrong criterion. For trials with a list of more than 10 criteria, `--chunk 10` answers at most 10 criteria per call and forces every answer to start with the first words of its criterion. `python scripts/slipped_answers.py <run> <run>` estimates how often answers slip.
+
+### Run on Modal with the computer closed
+
+```bash
+python modal_experiment.py start --name trec_2021_medgemma-26b_top75_chunk10 --prefilter 75 --chunk 10
+python modal_experiment.py status --name trec_2021_medgemma-26b_top75_chunk10
+python modal_experiment.py fetch --name trec_2021_medgemma-26b_top75_chunk10
+```
+
+Everything runs on Modal, in the workspace that is active on your computer (`modal profile list`). Each GPU shuts down when its share is done, and after `--max-hours` (default 5) at the latest. At most 4 GPUs run at once: further runs wait in a queue. `--reuse <run> --only long-lists` runs only the trials with long lists and copies the other answers from a finished run (`--only list-intros`: only trials with a line that introduces a list). `stop` ends a run early. The same `start` command continues it with the missing pairs.
+
+### Results so far, and the LoRA
+
+[results/README.md](results/README.md) compares everything we tried on TREC 2021: filter, second check, learned weights and LoRA. The LoRA gives the final score of a trial and is our best result (NDCG@10 0.869 in 4-bit, baseline 0.790). `modal_lora.py` trains and tests it, `modal_lora_4bit.py` tests it on the 4-bit model on a 24 GB GPU.
+
 ### Where to change what
 
 | File | What it does |
 |---|---|
 | `prompts/*.toml` | The prompts for all three model calls, one file per version |
 | `trialgpt/matching.py` | Splits the criteria, defines the labels, runs the inclusion and exclusion calls |
+| `trialgpt/chunked.py` | The inclusion and exclusion calls with `--chunk` |
+| `trialgpt/ranker.py` | Learned score weights, and the comparison of all LoRA variants |
 | `trialgpt/aggregation.py` | Runs the call for the relevance and eligibility scores |
+| `trialgpt/prefilter.py` | Decides which trials get the full check with `--prefilter` |
+| `trialgpt/recheck.py` | Prompt and answer format of the second check (`recheck_run.py`) |
 | `trialgpt/scoring.py` | Combines everything into one score. Calls no model: edit it and run the same command again to re-score saved answers |
 | `trialgpt/evaluation.py` | NDCG@10 and P@10 |
 | `trialgpt/data.py` | Loads the cohorts; merges and shuffles the candidate trials |
@@ -191,7 +235,7 @@ The prompts and the scoring formula are unchanged. We changed the following:
 - Relevance and eligibility scores outside the range the prompt asks for are cut to that range.
 - The retrieval step is left out, because the candidate trials are given.
 
-TrialGPT is by [Jin et al. (2024)](https://www.nature.com/articles/s41467-024-53081-z) and is in the public domain (see `trialgpt/LICENSE`). The cohorts come from [SIGIR 2016](https://data.csiro.au/collection/csiro:17152), [TREC 2021](https://www.trec-cds.org/2021.html) and [TREC 2022](https://www.trec-cds.org/2022.html).
+TrialGPT is by [Jin et al. (2024)](https://www.nature.com/articles/s41467-024-53081-z) and is in the public domain (see `trialgpt/LICENSE`). The LoRA weights are derived from MedGemma and fall under Google's Health AI Developer Foundations Terms of Use (see `results/trec_2021_medgemma-26b_lora_v1/LICENSE`). The cohorts come from [SIGIR 2016](https://data.csiro.au/collection/csiro:17152), [TREC 2021](https://www.trec-cds.org/2021.html) and [TREC 2022](https://www.trec-cds.org/2022.html).
 
 ## Evaluation
 

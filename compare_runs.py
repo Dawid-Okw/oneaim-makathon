@@ -23,11 +23,15 @@ def load_run(name: str) -> dict:
     if not (folder / "rankings.json").exists():
         sys.exit(f"No finished run in {folder}")
     read = lambda file: json.loads((folder / file).read_text(encoding="utf-8"))
+    rankings = read("rankings.json")
     return {
         "name": folder.name,
         "config": read("config.json"),
         # The trials each patient was ranked on, including those that failed.
-        "trials": {p: {t["trial_id"] for t in ranked} for p, ranked in read("rankings.json").items()},
+        "trials": {p: {t["trial_id"] for t in ranked} for p, ranked in rankings.items()},
+        "skipped": {(p, t["trial_id"]) for p, ranked in rankings.items() for t in ranked if t.get("skipped")},
+        # Breaks ties, and orders the trials the prefilter skipped.
+        "place": {(p, t["trial_id"]): t.get("prefilter_place", 0) for p, ranked in rankings.items() for t in ranked},
         "predictions": load_predictions(folder / "predictions.jsonl"),
     }
 
@@ -69,12 +73,18 @@ def main():
     pairs = [(pid, t) for pid, trials in common.items() for t in trials]
 
     for run in runs:
-        done = run["predictions"]
+        done, skipped = run["predictions"], run["skipped"]
+        for pair in skipped:
+            done.pop(pair, None)
         run["per_patient"] = {}
         for pid, trials in common.items():
             order = sorted(
                 trials,
-                key=lambda t: -trial_score(done[pid, t]) if (pid, t) in done else float("inf"),
+                key=lambda t: (
+                    -trial_score(done[pid, t]) if (pid, t) in done else float("inf"),
+                    (pid, t) in skipped,
+                    run["place"][pid, t],
+                ),
             )
             run["per_patient"][pid] = evaluate_patient(order, labels[pid])
         run["metrics"] = mean_metrics(list(run["per_patient"].values()))
@@ -91,7 +101,8 @@ def main():
     row("", [f"[{i}]" for i in range(1, len(runs) + 1)])
     for metric in runs[0]["metrics"]:
         row(metric, [f"{r['metrics'][metric]:.4f}" for r in runs])
-    row("failed pairs", [sum(p not in r["predictions"] for p in pairs) for r in runs])
+    row("checked pairs", [sum(p in r["predictions"] for p in pairs) for r in runs])
+    row("failed pairs", [sum(p not in r["predictions"] and p not in r["skipped"] for p in pairs) for r in runs])
     seconds = [[r["predictions"][p]["seconds"] for p in pairs if p in r["predictions"]] for r in runs]
     row("seconds per pair", [f"{sum(s) / len(s):.0f}" if s else "-" for s in seconds])
 

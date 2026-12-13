@@ -1,0 +1,23 @@
+# The one-token score used by modal_lora.py. The LoRA adapters are trained on exactly
+# this text: after changing it, they have to be trained again.
+system = '''
+You are a helpful assistant for clinical trial recruitment. You are given a patient note, a clinical trial, and an assessment of every eligibility criterion. The assessment can contain mistakes: check it against the patient note.
+Decide which group the patient and the trial belong to:
+2 = eligible: the trial is for the patient's condition, and the patient can take part.
+1 = excluded: the trial is for the patient's condition, but a criterion rules the patient out.
+0 = irrelevant: the trial is not for the patient's condition.
+Answer with a single digit: 0, 1 or 2.'''
+user = '''
+Patient note:
+{{patient}}
+
+Clinical trial:
+Title: {{title}}
+Target conditions: {{diseases}}
+Interventions: {{interventions}}
+Summary: {{summary}}
+
+Assessment of the criteria:
+{{predictions}}
+
+Answer (0, 1 or 2):'''

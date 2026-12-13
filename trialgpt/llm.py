@@ -2,6 +2,7 @@
 
 import json
 import os
+import threading
 import time
 
 import ollama
@@ -29,6 +30,8 @@ class LLM:
         self.model = model
         self.base_url = base_url
         self.num_ctx = num_ctx
+        # Token counts of the calls made by the current thread, see start_usage().
+        self._usage = threading.local()
         if base_url:
             # Local servers ignore the key, but the client insists on one. A server
             # reachable over the internet (modal_vllm.py) checks VLLM_API_KEY.
@@ -88,14 +91,31 @@ class LLM:
                     raise
                 time.sleep(10)
 
+    def start_usage(self) -> None:
+        """Start counting tokens for the calls this thread makes next (one pair)."""
+        self._usage.calls = []
+
+    def usage(self) -> list:
+        """Per call since start_usage(): tokens read (prompt), of those cached, tokens
+        written (completion) and seconds, as reported by the server."""
+        return list(getattr(self._usage, "calls", []))
+
+    def _record(self, prompt, completion, cached, seconds) -> None:
+        if hasattr(self._usage, "calls"):
+            self._usage.calls.append(
+                {"prompt_tokens": prompt, "cached_tokens": cached,
+                 "completion_tokens": completion, "seconds": round(seconds, 2)}
+            )
+
     def json(self, system: str, user: str, schema: dict) -> dict:
         """One call at temperature 0. The server forces the answer to fit the schema."""
+        start = time.time()
         messages = [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
         ]
         if self.base_url:
-            choice = self._complete(
+            response = self._complete(
                 model=self.model,
                 messages=messages,
                 temperature=0,
@@ -106,8 +126,14 @@ class LLM:
                 },
                 # Same as think=False below; templates without this option ignore it.
                 extra_body={"chat_template_kwargs": {"enable_thinking": False}},
-            ).choices[0]
+            )
+            choice = response.choices[0]
             text, stop = choice.message.content, choice.finish_reason
+            u = response.usage
+            if u is not None:
+                details = getattr(u, "prompt_tokens_details", None)
+                self._record(u.prompt_tokens, u.completion_tokens,
+                             getattr(details, "cached_tokens", None), time.time() - start)
         else:
             # Ollama's own API, because its OpenAI-compatible one cannot set num_ctx
             # and silently cuts off prompts longer than the default context.
@@ -123,6 +149,7 @@ class LLM:
                 },
             )
             text, stop = r.message.content, r.done_reason
+            self._record(r.prompt_eval_count, r.eval_count, None, time.time() - start)
         if stop == "length":
             raise ValueError(
                 "answer cut off: hit the answer length limit or the context is full "

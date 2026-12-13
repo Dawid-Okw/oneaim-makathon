@@ -21,22 +21,28 @@ import modal
 
 HF_MODEL = os.environ.get("HF_MODEL", "unsloth/medgemma-2-26B-A4B-it-GGUF:UD-Q4_K_XL")
 ALIAS = os.environ.get("ALIAS", "medgemma-2-26b-a4b-q4")
-GPU = "A10G"  # 24 GB like the L4, but about twice its memory speed
-PARALLEL = 8  # requests one server works on at the same time (16 runs out of memory)
-COPIES = 16  # servers at most, each on its own 24 GB GPU; they share the cached model
+# Defaults = the 24 GB setup. For faster test runs, deploy a second server on a bigger
+# GPU (same model, same answers, only faster); it gets its own app name and URL:
+#   GPU=H100 PARALLEL=32 COPIES=4 APP=trialgpt-llamacpp-h100 modal deploy modal_llamacpp.py
+# The final run must use the 24 GB default.
+GPU = os.environ.get("GPU", "A10G")  # 24 GB like the L4, but about twice its memory speed
+PARALLEL = int(os.environ.get("PARALLEL", 8))  # requests per server at once (16 runs out of memory on 24 GB)
+COPIES = int(os.environ.get("COPIES", 16))  # servers at most, each on its own GPU; they share the cached model
+APP = os.environ.get("APP", "trialgpt-llamacpp")
 CTX_PER_REQUEST = 8192  # prompt + answer, per request
 PORT = 8000
 
 image = (
     modal.Image.from_registry("ghcr.io/ggml-org/llama.cpp:server-cuda", add_python="3.12")
     .entrypoint([])
-    .env({"LLAMA_CACHE": "/cache", "HF_MODEL": HF_MODEL, "ALIAS": ALIAS})
+    .env({"LLAMA_CACHE": "/cache", "HF_MODEL": HF_MODEL, "ALIAS": ALIAS, "GPU": GPU,
+          "PARALLEL": str(PARALLEL), "COPIES": str(COPIES), "APP": APP})
 )
 
 # The 17 GB download survives between server starts.
 cache = modal.Volume.from_name("trialgpt-gguf-cache", create_if_missing=True)
 
-app = modal.App("trialgpt-llamacpp")
+app = modal.App(APP)
 
 
 @app.function(

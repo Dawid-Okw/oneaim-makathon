@@ -38,7 +38,14 @@ def split_criteria(text: str) -> list:
 
 
 def get_matching_prompt(prompts, trial: dict, inc_exc: str, criteria: list, patient: str) -> tuple:
-    numbered = "".join(f"{i}. {c}\n" for i, c in enumerate(criteria))
+    if prompts.categories:
+        # "3. [lab values] HbA1c 7-10%": same numbers and order as without categories
+        tags = prompts.tags[trial["NCTID"]][inc_exc]
+        if len(tags) != len(criteria):
+            raise ValueError(f"{trial['NCTID']}: {len(tags)} {inc_exc} tags for {len(criteria)} criteria")
+        numbered = "".join(f"{i}. [{t}] {c}\n" for i, (t, c) in enumerate(zip(tags, criteria)))
+    else:
+        numbered = "".join(f"{i}. {c}\n" for i, c in enumerate(criteria))
     return prompts.fill(inc_exc, trial, patient=patient, criteria=numbered)
 
 

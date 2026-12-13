@@ -23,6 +23,7 @@ from trialgpt.data import DEV_COHORTS, TEST_COHORT, load_cohort, load_labels
 from trialgpt.evaluation import evaluate_patient, mean_metrics
 from trialgpt.llm import LLM, ModelUnavailable
 from trialgpt.models import DEFAULT_MODEL, resolve
+from trialgpt.categories import load_tags
 from trialgpt.prompts import DEFAULT_PROMPT, PromptError, Prompts
 from trialgpt.scoring import trial_score
 
@@ -68,7 +69,7 @@ def ensure_nltk_data():
             sys.exit("Could not download NLTK's punkt_tab. It is needed once, with internet.")
 
 
-def check_config(out: Path, args, prompts):
+def check_config(out: Path, args, prompts, patients):
     """Keeps predictions from different models or prompts out of the same folder."""
     code = b"".join(
         Path(m.__file__).read_bytes().replace(b"\r\n", b"\n") for m in (matching, aggregation)
@@ -80,10 +81,18 @@ def check_config(out: Path, args, prompts):
         "prompt_text": prompts.fingerprint(),
         "prompt_code": hashlib.sha256(code).hexdigest()[:12],
     }
+    if prompts.categories:
+        # The criterion categories are part of the prompt: other tags, other answers.
+        used = {t["NCTID"]: prompts.tags[t["NCTID"]] for p in patients for t in p["trials"]}
+        config["tags"] = hashlib.sha256(
+            json.dumps({k: [v["inclusion"], v["exclusion"]] for k, v in sorted(used.items())}).encode()
+        ).hexdigest()[:12]
+        config["tags_model"] = sorted({v.get("model", "?") for v in used.values()})
     path = out / "config.json"
     if path.exists():
         saved = json.loads(path.read_text(encoding="utf-8"))
-        changed = [k for k in config if saved.get(k) != config[k]]
+        # A subset run keeps the tags of fewer trials: only compare the tag models.
+        changed = [k for k in config if k != "tags" and saved.get(k) != config[k]]
         if changed:
             sys.exit(
                 f"{out} holds predictions made with a different {' and '.join(changed)}.\n"
@@ -110,6 +119,7 @@ def load_predictions(path: Path) -> dict:
 
 def predict(llm, prompts, patient: dict, trial: dict) -> dict:
     start = time.time()
+    llm.start_usage()
     note = matching.number_sentences(patient["patient"])
     matched = matching.match(llm, prompts, note, trial)
     aggregated = aggregation.aggregate(llm, prompts, note, matched, trial)
@@ -119,6 +129,11 @@ def predict(llm, prompts, patient: dict, trial: dict) -> dict:
         "matching": matched,
         "aggregation": aggregated,
         "seconds": round(time.time() - start, 1),
+        # Per model call, in order: inclusion and exclusion (skipped when a trial has
+        # none), then scores. Tokens as reported by the server.
+        "usage": dict(zip(
+            [k for k in ("inclusion", "exclusion") if matched[k]] + ["scores"], llm.usage()
+        )),
     }
 
 
@@ -171,9 +186,18 @@ def main():
     if not args.name and args.prompt != DEFAULT_PROMPT:
         name += f"_{args.prompt}"
     out = ROOT / "results" / name
-    check_config(out, args, prompts)
 
     patients = load_cohort(args.cohort, args.patients, args.trials, args.seed)
+    if prompts.categories:
+        prompts.tags = load_tags()
+        missing = {t["NCTID"] for p in patients for t in p["trials"]} - prompts.tags.keys()
+        if missing:
+            sys.exit(
+                f"Prompt '{prompts.name}' needs criterion categories, but {len(missing)} trials "
+                "have none. Tag them first with the same selection:\n"
+                f"  python scripts/tag_criteria.py --cohort {args.cohort} ... (see its --help)"
+            )
+    check_config(out, args, prompts, patients)
     if args.patient:
         patients = [p for p in patients if p["patient_id"] == args.patient]
         if not patients:

@@ -50,9 +50,16 @@ class Prompts:
             if REQUIRED[call] - used:
                 raise PromptError(f"{path.name}: [{call}] is missing {sorted(REQUIRED[call] - used)}")
 
+        # categories = true: every criterion is shown with its category (see
+        # trialgpt/categories.py). run_experiment.py loads the tags into self.tags.
+        self.categories = bool(self.texts.get("categories", False))
+        self.tags = {}
+
     def fingerprint(self) -> str:
         """Changes when the wording changes."""
-        texts = json.dumps({c: self.texts[c] for c in ALLOWED}, sort_keys=True)
+        texts = json.dumps(
+            {c: self.texts[c] for c in ALLOWED} | {"categories": self.categories}, sort_keys=True
+        )
         return hashlib.sha256(texts.encode()).hexdigest()[:12]
 
     def fill(self, call: str, trial: dict, **values) -> tuple:

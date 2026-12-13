@@ -113,7 +113,7 @@ class TestPipeline(unittest.TestCase):
                         "2": {"evidence": ["dizziness"], "reasoning": "", "named_as": "vertigo", "basis": "stated"},
                     },
                     "sex": {"evidence": "46 yo M", "value": "male"}, "age_years": 46,
-                    "symptoms": [{"name": "Dizziness", "evidence": "dizziness"}, {"name": "Chest pain", "evidence": "Denies chest pain"}],
+                    "symptoms": [{"name": "Dizziness", "evidence": "dizziness"}],
                 }
 
         model = Model()
@@ -124,7 +124,6 @@ class TestPipeline(unittest.TestCase):
         self.assertTrue(main["needs_review"])
         self.assertEqual((asthma["evidence"], asthma["needs_review"]), ([], True))  # invented quote
         self.assertEqual((vertigo["basis"], vertigo["named_as"]), ("inferred", None))  # the quote does not name it
-        self.assertEqual([x["needs_review"] for x in profile["symptoms"]], [False, True])  # denied
         stated = {"conditions": {"0": {"evidence": ["46 yo M with LDL"], "reasoning": "", "named_as": "ldl", "basis": "stated"}}}
         stated |= {"sex": {"evidence": "", "value": "unknown"}, "age_years": None, "symptoms": []}
         one = type("One", (), {"json": lambda *a: stated})()

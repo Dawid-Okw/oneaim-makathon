@@ -30,8 +30,6 @@ symptoms: the complaints and abnormal signs this patient has, most important fir
 Answer in JSON."""
 
 SEX = {"female": "F", "male": "M"}
-# Not always a denial ("no appetite"), so such a symptom is only marked for review.
-DENIAL = r"\b(no|not|denies|denied|without|negative for|absence of)\b"
 
 
 def record(**properties) -> dict:
@@ -126,11 +124,7 @@ def explain(llm, note: str, extracted: dict) -> dict:
         },
         "conditions": conditions,
         "symptoms": [
-            {
-                "name": s["name"],
-                "evidence": evidence,
-                "needs_review": not evidence or bool(re.search(DENIAL, evidence[0]["text"], re.I)),
-            }
+            {"name": s["name"], "evidence": evidence, "needs_review": not evidence}
             for s in answer["symptoms"] for evidence in [locate(note, [s["evidence"]])]
         ],
         "error": error,  # why the explanations are missing, or None

@@ -159,7 +159,7 @@
        "end": 634
       }
      ],
-     "needs_review": true
+     "needs_review": false
     },
     {
      "name": "Impulsivity",
@@ -181,7 +181,7 @@
        "end": 869
       }
      ],
-     "needs_review": true
+     "needs_review": false
     },
     {
      "name": "Acalculia",
@@ -5877,7 +5877,7 @@
        "end": 414
       }
      ],
-     "needs_review": true
+     "needs_review": false
     }
    ],
    "error": null
@@ -8912,7 +8912,7 @@
        "end": 339
       }
      ],
-     "needs_review": true
+     "needs_review": false
     },
     {
      "name": "Non-obstructing stone",
@@ -9804,7 +9804,7 @@
        "end": 604
       }
      ],
-     "needs_review": true
+     "needs_review": false
     }
    ],
    "error": null
@@ -12824,7 +12824,7 @@
        "end": 288
       }
      ],
-     "needs_review": true
+     "needs_review": false
     },
     {
      "name": "guilt",
@@ -12835,7 +12835,7 @@
        "end": 348
       }
      ],
-     "needs_review": true
+     "needs_review": false
     }
    ],
    "error": null
@@ -14026,7 +14026,7 @@
        "end": 359
       }
      ],
-     "needs_review": true
+     "needs_review": false
     }
    ],
    "error": null
@@ -14230,7 +14230,7 @@
        "end": 207
       }
      ],
-     "needs_review": true
+     "needs_review": false
     },
     {
      "name": "warm and sweaty hands",
@@ -16456,7 +16456,7 @@
        "end": 352
       }
      ],
-     "needs_review": true
+     "needs_review": false
     },
     {
      "name": "tachycardia",
@@ -19814,7 +19814,7 @@
        "end": 450
       }
      ],
-     "needs_review": true
+     "needs_review": false
     },
     {
      "name": "lack of axillary hair",
@@ -19962,7 +19962,7 @@
        "end": 228
       }
      ],
-     "needs_review": true
+     "needs_review": false
     }
    ],
    "error": null
@@ -20217,7 +20217,7 @@
        "end": 209
       }
      ],
-     "needs_review": true
+     "needs_review": false
     },
     {
      "name": "rebound tenderness",

@@ -194,7 +194,7 @@ Prints what the UI shows, as JSON. It takes two model calls per patient. The fir
 | `symptoms` | `name`, `evidence`, `needs_review`. Only for display: the filter does not use them |
 | `error` | `null`, or why the second call failed. The conditions are then there without explanations |
 
-`evidence` is a list of `{"text", "start", "end"}`, where `note[start:end]` is the text to highlight (JavaScript: `[...note].slice(start, end).join("")`). Quotes that are not in the note are removed. `needs_review` marks what the doctor should look at first: conditions the note does not name, symptoms without evidence or whose quote may deny them ("no", "without"), or an age or sex the text patterns and the model disagree on.
+`evidence` is a list of `{"text", "start", "end"}`, where `note[start:end]` is the text to highlight (JavaScript: `[...note].slice(start, end).join("")`). Quotes that are not in the note are removed. `needs_review` marks what the doctor should look at first: conditions the note does not name, symptoms without evidence, or an age or sex the text patterns and the model disagree on.
 
 After the doctor's changes, filter with the profile:
 

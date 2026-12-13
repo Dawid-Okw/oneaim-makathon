@@ -41,7 +41,7 @@ Everything in the table at the top used the word filter (`--filter words`). The 
 
 `profiles_medgemma-26b.json` has the profile of every SIGIR and TREC 2021 patient (133), made by `modal_profiles.py`: sample data for the UI. The format of `profile` is described in the main README; the note itself is in `dataset/<cohort>/queries.jsonl`.
 
-Known problems: 7 main diagnoses in SIGIR have no evidence, and `needs_review` marks too much (41% of the conditions), for example because it does not know that HTN means hypertension.
+Known problems: `basis` can be `stated` although the condition was only concluded, for example vitamin D deficiency from "Vit D: 14ng/ml", and a symptom the note denies can slip through. So the doctor should approve every entry, not only those with `needs_review`.
 
 ## Put the baseline back into results/
 

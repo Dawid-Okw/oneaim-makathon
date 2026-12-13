@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from trialgpt import chunked
+from trialgpt import chunked, lora_score
 from trialgpt.data import DEV_COHORTS, load_cohort, load_labels
 from trialgpt.evaluation import evaluate_patient
 from trialgpt.matching import split_criteria
@@ -195,6 +195,20 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual([len(c) for c in Model.calls], [10, 10, 3])
         self.assertEqual([result["inclusion"][str(i)][0] for i in range(23)], [f"about {i}" for i in range(23)])
         self.assertEqual(result["exclusion"], {})
+
+    def test_lora_score_messages(self):
+        trial = {
+            "brief_title": "Title", "diseases_list": ["Asthma"], "drugs_list": ["Drug"], "brief_summary": "S",
+            "inclusion_criteria": "Adults", "exclusion_criteria": "",
+        }
+        matched = {"inclusion": {"0": ["is 40", [0], "included"]}, "exclusion": {}}
+        system, user = (m["content"] for m in lora_score.messages("0. Note {{title}}", trial, matched))
+        self.assertIn(lora_score.JSON_SYSTEM, system)
+        self.assertNotIn(lora_score.DIGIT_SYSTEM, system)
+        self.assertIn("0. Note {{title}}", user)  # braces in a note are not placeholders
+        self.assertIn("Patient eligibility: included", user)
+        self.assertTrue(user.endswith(lora_score.JSON_USER))
+        self.assertEqual(lora_score.explanation_start(2), '{"value": "2", "explanation": "')
 
     def test_recheck_order(self):
         # "c" failed and keeps its place; "e" is below the top 4 and is not moved

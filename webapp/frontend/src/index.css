@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+/* Colors of the pitch deck. "ink" tones are the deck's navy, mixed with white for quieter text. */
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+
+  --color-navy: #0e2841;
+  --color-ink: #0e2841;
+  --color-ink-2: #465a70;
+  --color-ink-3: #66788c;
+  --color-line: #dfe6f3;
+  --color-mist: #f2f5fd;
+  --color-haze: #dce6fb;
+  --color-brand: #2f5bd0;
+  --color-brand-dark: #2449ab;
+  --color-sky: #8fb0ff;
+  --color-violet: #8b5cf6;
+  --color-lilac: #efe9ff;
+
+  --color-good: #2f7a17;
+  --color-good-soft: #e8f4e2;
+  --color-bad: #b3372b;
+  --color-bad-soft: #fcebe8;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf3dc;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  button:not(:disabled),
+  [role='tab'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-haze);
+  }
+}
+
+@utility scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-haze) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

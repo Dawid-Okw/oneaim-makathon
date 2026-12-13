@@ -1,12 +1,14 @@
 """The demo pipeline: one patient note against the whole trial database.
 
     Read     one call: the patient's conditions (trialgpt/prefilter.py)
-    Filter   no call: age/sex rules and word overlap pick the best TOP trials
+    Filter   no call: age/sex rules and the embedding filter pick the best TOP trials
     Match    two calls per trial: inclusion and exclusion criteria (trialgpt/matching.py)
-    Rank     one call per trial: the LoRA's 0/1/2 answer (prompts/lora_score.toml),
+    Rank     one call per trial: the LoRA's 0/1/2 answer as JSON (trialgpt/lora_score.py),
              or, without an adapter on the server, TrialGPT's R/E call and formula
+    Explain  one call for each of the 10 best trials: the JSON's explanation
 
-Same code and prompts as the experiments, so the demo shows the real system.
+Same code, prompts and settings as the final test run (modal_final_score.py), but over the
+whole database instead of each patient's candidate list.
 """
 
 import json
@@ -23,17 +25,19 @@ import httpx
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from trialgpt import aggregation, matching  # noqa: E402
+from trialgpt import aggregation, lora_score, matching  # noqa: E402
 from trialgpt.data import load_labels  # noqa: E402
 from trialgpt.llm import LLM  # noqa: E402
 from trialgpt.models import resolve  # noqa: E402
 from trialgpt.patient_profile import create_profile, filter_input  # noqa: E402
-from trialgpt.prefilter import Prefilter, demographics_mismatch  # noqa: E402
-from trialgpt.prompts import PLACEHOLDER, PROMPTS, Prompts  # noqa: E402
+from trialgpt.prefilter import EmbeddingPrefilter, Prefilter, demographics_mismatch  # noqa: E402
+from trialgpt.prompts import Prompts  # noqa: E402
 from trialgpt.ranker import assign_folds  # noqa: E402
 
 COHORTS = ["sigir", "trec_2021", "trec_2022"]
 TOP = 75
+EXPLAINED = 10  # trials with an explanation
+VECTORS = ROOT / "prefilter" / "cache" / "demo_short.npz"  # from demo/embed_trials.py
 LABEL_NAMES = {0: "irrelevant", 1: "excluded", 2: "eligible"}
 
 
@@ -61,8 +65,47 @@ for _name in ("words", "age_ranges", "patient_age", "patient_sex"):
 
 
 @lru_cache(1)
-def sorter() -> Prefilter:
+def word_filter() -> Prefilter:
     return Prefilter([{"trials": database()}])
+
+
+@lru_cache(1)
+def embedding_filter():
+    """The filter of the final system, or None if its vectors or torch are missing."""
+    try:
+        encoder()
+        return EmbeddingPrefilter([{"trials": database()}], EmbeddingPrefilter.load_vectors(VECTORS))
+    except (ImportError, OSError) as e:
+        print(f"No embedding filter, using the word filter: {type(e).__name__}: {e}", flush=True)
+        return None
+
+
+@lru_cache(1)
+def encoder():
+    """MedCPT on the CPU, for the patient's conditions. Downloaded once (about 440 MB)."""
+    import torch
+    from transformers import AutoModel, AutoTokenizer
+
+    name = "ncbi/MedCPT-Query-Encoder"
+    try:  # from the disk first, so that the demo needs no internet for it
+        load = lambda cls: cls.from_pretrained(name, local_files_only=True)
+        return torch, load(AutoTokenizer), load(AutoModel).eval()
+    except OSError:
+        return torch, AutoTokenizer.from_pretrained(name), AutoModel.from_pretrained(name).eval()
+
+
+def add_vectors(vectors: dict, texts: list) -> None:
+    """The same vectors as prefilter/embed_short.py, for conditions that have none yet."""
+    import numpy as np
+
+    texts = [t for t in dict.fromkeys(texts) if t not in vectors]
+    if texts:
+        torch, tokenizer, model = encoder()
+        with torch.inference_mode():
+            tokens = tokenizer(texts, truncation=True, padding=True, max_length=512, return_tensors="pt")
+            new = model(**tokens).last_hidden_state[:, 0].float().numpy()
+        new /= np.linalg.norm(new, axis=1, keepdims=True)
+        vectors.update(zip(texts, new.astype(np.float16).astype(np.float32)))
 
 
 @lru_cache(1)
@@ -110,8 +153,8 @@ def folds() -> dict:
 
 class Model:
     """The llama.cpp server: chat calls through LLM, the LoRA score through its
-    native /completion endpoint. Adapters are loaded off (--lora-init-without-apply)
-    and switched on only for the score."""
+    native /completion endpoint. Adapters are loaded with scale 0 (off) and switched on
+    only for the score and the explanation."""
 
     def __init__(self, base_url: str, model: str = "medgemma-26b"):
         self.llm = LLM(resolve(model), base_url)
@@ -122,63 +165,81 @@ class Model:
         self._adapters = None
         self._digits = None
 
+    def call(self, method: str, path: str, **options):
+        """Like LLM._complete(): a server copy that is still loading answers 503, so wait."""
+        deadline = time.time() + 10 * 60
+        while True:
+            try:
+                r = self.http.request(method, path, **options)
+                if r.status_code not in (502, 503, 504) or time.time() > deadline:
+                    return r
+            except httpx.TransportError as e:
+                if isinstance(e, httpx.ReadTimeout) or time.time() > deadline:
+                    raise
+            time.sleep(3)
+
     def adapters(self) -> list:
         """[{"id", "path"}] loaded on the server; empty: rank with R/E instead."""
         if self._adapters is None:
-            try:
-                r = self.http.get("/lora-adapters")
-                self._adapters = r.json() if r.status_code == 200 else []
-            except httpx.HTTPError:
-                self._adapters = []
+            r = self.call("GET", "/lora-adapters")
+            self._adapters = r.json() if r.status_code == 200 else []
         return self._adapters
 
     def adapter_ids(self, patient_id) -> list:
-        """The adapter that never saw this TREC 2021 patient, else all five (averaged)."""
+        """The final LoRA. But it was trained on the TREC 2021 patients, so for an example
+        patient of TREC 2021: the fold LoRA that never saw them."""
         found = {}
         for a in self.adapters():
-            for fold in range(5):
-                if f"fold{fold}_" in a["path"] or f"fold{fold}." in a["path"]:
-                    found[fold] = a["id"]
-        if patient_id in folds() and folds()[patient_id] in found:
-            return [found[folds()[patient_id]]]
-        return list(found.values()) or [a["id"] for a in self.adapters()]
+            for name in ("final", *(f"fold{k}" for k in range(5))):
+                if f"{name}_adapter" in a["path"]:
+                    found[name] = a["id"]
+        if patient_id in folds():
+            own = f"fold{folds()[patient_id]}"
+            return [found[own]] if own in found else []  # never a LoRA that knows the patient
+        if "final" in found:
+            return [found["final"]]
+        return list(found.values())
+
+    def post(self, path: str, body: dict) -> dict:
+        r = self.call("POST", path, json=body)
+        r.raise_for_status()
+        return r.json()
 
     def digits(self) -> list:
         if self._digits is None:
-            self._digits = [self.http.post("/tokenize", json={"content": c}).json()["tokens"][0] for c in "012"]
+            self._digits = [self.post("/tokenize", {"content": c, "add_special": False})["tokens"][0] for c in "012"]
         return self._digits
 
-    def lora_score(self, note: str, trial: dict, matched: dict, ids: list) -> list:
-        """Chances of 0 (irrelevant), 1 (excluded), 2 (eligible), averaged over ids."""
-        import tomllib
+    def complete(self, messages: list, start: str, adapter: int, **options) -> dict:
+        """Continues the model's answer after start, with one LoRA switched on."""
+        prompt = self.post("/apply-template", {"messages": messages, "chat_template_kwargs": {"enable_thinking": False}})["prompt"]
+        # The template comes back without the start token. The LoRA was trained with exactly one.
+        tokens = self.post("/tokenize", {"content": prompt + start, "add_special": True, "parse_special": True})["tokens"]
+        answer = self.post("/completion", {
+            "prompt": tokens, "temperature": 0,
+            "lora": [{"id": a["id"], "scale": 1.0 if a["id"] == adapter else 0.0} for a in self.adapters()], **options,
+        })
+        if answer.get("truncated"):
+            raise ValueError("the prompt was cut off")
+        return answer
 
-        text = tomllib.loads((PROMPTS / "lora_score.toml").read_text(encoding="utf-8"))
-        values = {
-            "patient": note,
-            "title": trial["brief_title"],
-            "diseases": ", ".join(trial["diseases_list"]),
-            "interventions": ", ".join(trial["drugs_list"]),
-            "summary": trial["brief_summary"],
-            "predictions": aggregation.matching_to_text(matched, trial),
-        }
-        user = PLACEHOLDER.sub(lambda m: values[m[1]], text["user"]).strip()
-        messages = [{"role": "system", "content": text["system"].strip()}, {"role": "user", "content": user}]
-        prompt = self.http.post("/apply-template", json={
-            "messages": messages, "chat_template_kwargs": {"enable_thinking": False},
-        }).json()["prompt"]
-        digits, total = self.digits(), [0.0, 0.0, 0.0]
+    def lora_score(self, messages: list, ids: list) -> list:
+        """Chances of 0 (irrelevant), 1 (excluded), 2 (eligible), averaged over ids."""
+        total = [0.0, 0.0, 0.0]
         for i in ids:
-            r = self.http.post("/completion", json={
-                "prompt": prompt, "n_predict": 1, "n_probs": 100, "temperature": 0,
-                "lora": [{"id": a["id"], "scale": 1.0 if a["id"] == i else 0.0} for a in self.adapters()],
-            })
-            r.raise_for_status()
-            found = {t["id"]: t["logprob"] for t in r.json()["completion_probabilities"][0]["top_logprobs"]}
+            answer = self.complete(messages, lora_score.VALUE_START, i, n_predict=1, n_probs=100)
+            found = {t["id"]: t["logprob"] for t in answer["completion_probabilities"][0]["top_logprobs"]}
             lowest = min(found.values())
-            z = [max(found.get(t, lowest), -1e3) for t in digits]
+            z = [max(found.get(t, lowest), -1e3) for t in self.digits()]
             p = [math.exp(v - max(z)) for v in z]
             total = [a + b / sum(p) / len(ids) for a, b in zip(total, p)]
         return total
+
+    def explain(self, messages: list, value: int, adapter: int) -> str:
+        """The explanation the LoRA gives for this value."""
+        answer = self.complete(messages, lora_score.explanation_start(value), adapter,
+                               n_predict=lora_score.MAX_EXPLANATION_TOKENS, stop=lora_score.EXPLANATION_STOP)
+        return answer["content"].strip()
 
 
 # --- Pipeline -------------------------------------------------------------------
@@ -209,52 +270,81 @@ def from_old_read(r: dict) -> dict:
 
 def filter_trials(note: str, profile: dict, top: int = TOP) -> dict:
     """Step 2: the whole database, best first, for the profile the doctor confirmed.
-    No model. The word filter: Dawid's embedding filter needs vectors for all 26,628
-    trials and a live encoder for edited conditions; with the LoRA both filters score
-    the same on TREC 2021 (0.869 vs 0.868, results/README.md)."""
+    No language model. The embedding filter, or the word filter if its vectors are missing."""
     t = time.time()
     wanted = filter_input(profile)
-    trials = database()
-    ordered = sorter().order({"patient": note, "trials": trials}, **wanted)
+    trials, sorter = database(), embedding_filter()
+    name = "embeddings" if sorter else "words"
+    if sorter:
+        add_vectors(sorter.vectors, wanted["conditions"])
+    else:
+        sorter = word_filter()
+    ordered = sorter.order({"patient": note, "trials": trials}, **wanted)
     wrong_group = sum(demographics_mismatch(note, x, wanted["age"], wanted["sex"]) for x in trials)
-    return {"total": len(trials), "wrong_age_or_sex": wrong_group, "top": ordered[:top],
+    return {"total": len(trials), "wrong_age_or_sex": wrong_group, "top": ordered[:top], "filter": name,
             "seconds": round(time.time() - t, 1)}
 
 
-def check_trial(model: Model, note: str, trial: dict, ids: list) -> dict:
-    """Steps 3 and 4 for one trial."""
-    t = time.time()
+def rank_without_lora(model: Model, numbered: str, trial: dict, matched: dict) -> dict:
+    """TrialGPT's R/E call and formula."""
+    from trialgpt.scoring import trial_score
+
+    agg = aggregation.aggregate(model.llm, model.prompts, numbered, matched, trial)
+    # Badge only; the ranking uses the score. A criterion that rules the patient out
+    # wins, then the relevance score decides between eligible and not relevant.
+    ruled_out = any(a[2] == "excluded" for a in matched["exclusion"].values()) or any(
+        a[2] == "not included" for a in matched["inclusion"].values())
+    relevant = float(agg.get("relevance_score_R", 0)) >= 50
+    return {"aggregation": agg, "score": trial_score({"matching": matched, "aggregation": agg}),
+            "verdict": "excluded" if relevant and ruled_out else "eligible" if relevant else "irrelevant"}
+
+
+def check_all(model: Model, note: str, trials: list, ids: list, workers: int = 32):
+    """Steps 3 to 5. Yields ("checked", trial id) after the criteria of a trial,
+    ("trial", result) after its score, and ("explanation", {"trial_id", "text"}) for the
+    best ones. Step by step, because the server cannot work on requests with and
+    without a LoRA at the same time."""
     numbered = matching.number_sentences(note)
-    matched = matching.match(model.llm, model.prompts, numbered, trial)
-    out = {"trial": trial, "matching": matched}
-    if ids:
-        p = model.lora_score(numbered, trial, matched, ids)
-        out |= {"p": p, "score": p[1] + 2 * p[2], "verdict": LABEL_NAMES[max(range(3), key=p.__getitem__)]}
-    else:
-        from trialgpt.scoring import trial_score
+    failure = lambda t, e: {"trial": t, "error": f"{type(e).__name__}: {e}", "score": -9, "verdict": "failed"}
 
-        agg = aggregation.aggregate(model.llm, model.prompts, numbered, matched, trial)
-        out |= {"aggregation": agg, "score": trial_score({"matching": matched, "aggregation": agg})}
-        # Badge only; the ranking uses the score. A criterion that rules the patient out
-        # wins, then the relevance score decides between eligible and not relevant.
-        ruled_out = any(a[2] == "excluded" for a in matched["exclusion"].values()) or any(
-            a[2] == "not included" for a in matched["inclusion"].values())
-        relevant = float(agg.get("relevance_score_R", 0)) >= 50
-        out["verdict"] = "excluded" if relevant and ruled_out else "eligible" if relevant else "irrelevant"
-    out["seconds"] = round(time.time() - t, 1)
-    return out
+    def score(trial, matched):
+        out = {"trial": trial, "matching": matched}
+        if not ids:
+            return out | rank_without_lora(model, numbered, trial, matched)
+        p = model.lora_score(lora_score.messages(numbered, trial, matched), ids)
+        return out | {"p": p, "score": p[1] + 2 * p[2], "verdict": LABEL_NAMES[max(range(3), key=p.__getitem__)]}
 
-
-def check_all(model: Model, note: str, trials: list, patient_id=None, workers: int = 32):
-    """Yields each trial's result as soon as it is done."""
-    ids = model.adapter_ids(patient_id) if model.adapters() else []
+    matched, results = {}, []
+    place = {t["NCTID"]: i for i, t in enumerate(trials)}
     with ThreadPoolExecutor(workers) as pool:
-        jobs = {pool.submit(check_trial, model, note, t, ids): t for t in trials}
+        jobs = {pool.submit(matching.match, model.llm, model.prompts, numbered, t): t for t in trials}
+        for job in as_completed(jobs):
+            t = jobs[job]
+            try:
+                matched[t["NCTID"]] = job.result()
+            except Exception as e:  # one failed trial must not stop the demo
+                yield "trial", failure(t, e)
+            yield "checked", t["NCTID"]
+        jobs = {pool.submit(score, t, matched[t["NCTID"]]): t for t in trials if t["NCTID"] in matched}
         for job in as_completed(jobs):
             try:
-                yield job.result()
-            except Exception as e:  # one failed trial must not stop the demo
-                yield {"trial": jobs[job], "error": f"{type(e).__name__}: {e}", "score": -9, "verdict": "failed"}
+                results.append(job.result())
+            except Exception as e:
+                yield "trial", failure(jobs[job], e)
+                continue
+            yield "trial", results[-1]
+        if ids:
+            results.sort(key=lambda r: (-r["score"], place[r["trial"]["NCTID"]]))
+            jobs = {
+                pool.submit(model.explain, lora_score.messages(numbered, r["trial"], r["matching"]),
+                            max(range(3), key=r["p"].__getitem__), ids[0]): r["trial"]["NCTID"]
+                for r in results[:EXPLAINED]
+            }
+            for job in as_completed(jobs):
+                try:
+                    yield "explanation", {"trial_id": jobs[job], "text": job.result()}
+                except Exception as e:  # the ranking is complete without it
+                    print(f"No explanation for {jobs[job]}: {type(e).__name__}: {e}", flush=True)
 
 
 def sentences(note: str) -> list:

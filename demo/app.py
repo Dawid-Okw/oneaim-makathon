@@ -353,9 +353,9 @@ def events_live():
     model = P.Model(BASE_URL)
     found = P.filter_trials(note, ss.verified, int(top))
     yield "filter", found
-    yield "ranker", {"lora": bool(model.adapters())}
-    for result in P.check_all(model, note, found["top"], known):
-        yield "trial", result
+    ids = model.adapter_ids(known)
+    yield "ranker", {"lora": bool(ids)}
+    yield from P.check_all(model, note, found["top"], ids)
 
 
 def events_replay():
@@ -379,20 +379,32 @@ if ss.get("stage") == "search":
         search_box, progress = st.empty(), st.empty()
         search_box.info(f"Searching {len(P.database()):,} trials in the database...")
         results, recorded, t0, ranker, total, n = [], [], time.time(), {}, 0, 0
+        checked, places, filtered = 0, {}, "words"
         for kind, value in (events_replay() if mode == "Replay" else events_live()):
             recorded.append([kind, round(time.time() - t0, 1), value])
             if kind == "filter":
                 search_box.empty()
-                total, n = value["total"], len(value["top"])
+                total, n, filtered = value["total"], len(value["top"]), value.get("filter", "words")
+                places = {t["NCTID"]: i for i, t in enumerate(value["top"])}
                 progress.progress(0.0, text=f"Searched {total:,} trials. Checking the {n} best matches criterion by criterion...")
             elif kind == "ranker":
                 ranker = value
+            elif kind == "checked":
+                checked += 1
+                progress.progress(checked / n, text=f"Searched {total:,} trials. Checking the {n} best matches: {checked} of {n} done")
             elif kind == "trial":
                 results.append(value)
-                progress.progress(len(results) / n, text=f"Searched {total:,} trials. Checking the {n} best matches: {len(results)} of {n} done")
+                if checked:
+                    progress.progress(len(results) / n, text=f"Ranking the {n} checked trials: {len(results)} of {n} done")
+                else:  # replays saved before the LoRA: checked and ranked in one step
+                    progress.progress(len(results) / n, text=f"Searched {total:,} trials. Checking the {n} best matches: {len(results)} of {n} done")
+            elif kind == "explanation":
+                next(r for r in results if r["trial"]["NCTID"] == value["trial_id"])["explanation"] = value["text"]
+                progress.progress(1.0, text="Writing the explanations for the top 10...")
         progress.empty()
-        results.sort(key=lambda x: -x["score"])
-        ss.results, ss.ranker, ss.total, ss.n = results, ranker, total, n
+        # Ties keep the filter's order, as in the evaluation.
+        results.sort(key=lambda x: (-x["score"], places.get(x["trial"]["NCTID"], 0)))
+        ss.results, ss.ranker, ss.total, ss.n, ss.filtered = results, ranker, total, n, filtered
         if mode == "Live" and known:
             REPLAYS.mkdir(exist_ok=True)
             events = [["read", ss.read_at, ss.read], *recorded]
@@ -403,7 +415,8 @@ if ss.get("stage") == "search":
     results, sents = ss.results, P.sentences(note)
     how = "fine-tuned LoRA" if ss.ranker.get("lora") else "TrialGPT's relevance and eligibility scores"
     st.subheader("Top 10 trials")
-    st.caption(f"Searched {ss.total:,} trials, checked the {ss.n} best matches, ranked by {how}.")
+    st.caption(f"Searched {ss.total:,} trials, checked the {ss.n} best matches "
+               f"({'embedding' if ss.filtered == 'embeddings' else 'word'} filter), ranked by {how}.")
     for i, r in enumerate(results[:10], 1):
         t = r["trial"]
         with st.expander(f"{i}. {t['brief_title']}", expanded=i <= 3):
@@ -414,6 +427,8 @@ if ss.get("stage") == "search":
                 continue
             if "p" in r:
                 st.caption("Model's confidence: eligible {:.0%} · excluded {:.0%} · not relevant {:.0%}".format(r["p"][2], r["p"][1], r["p"][0]))
+            if r.get("explanation"):
+                st.info(r["explanation"])
             for inc_exc in ("inclusion", "exclusion"):
                 criteria = P.matching.split_criteria(t[f"{inc_exc}_criteria"])
                 answers = r["matching"][inc_exc]

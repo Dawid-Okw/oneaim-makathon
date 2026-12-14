@@ -64,6 +64,16 @@ def test_filter_before_the_cut_and_age():
     assert child and all((trials.years(s.meta[t["NCTID"]]["min_age"]) or 0) <= 5 for t in child)
 
 
+def test_registry_age_replaces_the_text():
+    trial = {"NCTID": "N", "brief_title": "Heart valve", "diseases_list": [], "inclusion_criteria": "Aged 1 to 2 years"}
+    wrong = lambda age, **m: trials.TrialSet("x", "x", [trial], {"N": m}, "", 1).wrong_group("", trial, age, "M")
+    assert wrong(48)  # no limits in the registry: the text decides
+    assert not wrong(48, min_age="18 Years", max_age=None, sex="ALL")
+    assert wrong(17, min_age="18 Years") and wrong(48, min_age="18 Years", sex="FEMALE")
+    assert not wrong(65.9, max_age="65 Years") and wrong(66, max_age="65 Years")
+    assert wrong(0.5, max_age="1 Month")
+
+
 def test_saved_run(client, monkeypatch):
     monkeypatch.setattr(runs, "REPLAY_SECONDS", 0.01)
     note = P.examples()[MS]

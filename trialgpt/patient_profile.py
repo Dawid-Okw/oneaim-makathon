@@ -121,7 +121,8 @@ def explain(llm, note: str, extracted: dict) -> dict:
         old = re.match(r"[\s-]*old\b", note[span[1] :], re.I)  # "46-year" -> "46-year-old"
         age_text = note[span[0] : span[1] + (old.end() if old else 0)]
     model_age = answer["age_years"]
-    sex, model_sex = patient_sex(note), SEX.get(answer["sex"]["value"])
+    short = re.match(r"\s*(?:An?\s+)?\d{1,3}\s?y/?o\s+([MF])\b", note)  # "A 75 yo M", unknown to patient_sex()
+    sex, model_sex = patient_sex(note) or (short[1] if short else None), SEX.get(answer["sex"]["value"])
     return {
         "age": {
             "value": age if age is not None else model_age,  # in years, 0.5 = 6 months

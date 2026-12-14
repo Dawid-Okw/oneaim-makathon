@@ -140,6 +140,9 @@ class TestPipeline(unittest.TestCase):
         wanted = {"conditions": list_conditions(model, note), "age": 46, "sex": "M"}
         self.assertEqual(filter_input(profile), wanted)  # without family history
         self.assertTrue(profile["family_history"][0]["needs_review"])  # invented quote
+        silent = type("Silent", (), {"json": lambda *a: stated})()  # the model does not give the sex
+        short = explain(silent, "79 yo F with LDL", {"main_condition": "High LDL", "synonyms": [], "other_conditions": []})
+        self.assertEqual(short["sex"]["value"], "F")
         older = create_profile(model, "A 46-year-old man. " + note)
         self.assertEqual(older["age"]["evidence"][0]["text"], "46-year-old")
         model.explains = False  # the conditions survive a failed explanation
